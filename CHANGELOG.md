@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+- `scripts/validate.py` no longer marks a stream `deprecated` or re-stamps `last_verified` when a
+  probe fails; failures go to `validation-report.json`. HLS probes require an `#EXTM3U` playlist.
+  Timeouts for `ID`/`TH` feeds are recorded as `unreachable_from_runner`. New `--shard I/N`,
+  `--workers`, `--regional`, `--report` and `--input` options.
+- `.github/workflows/validate.yml` checks one shard (all URL types) per manual run and uploads
+  the report and a patch as an artifact instead of pushing to `main`.
+
 ### Added
 - `PLAYBACK.md`: how to play the streams reliably (live HLS and MJPEG ffmpeg flags, frozen
   versus slow feeds, night pictures) and known operator behaviour, from running the

@@ -246,13 +246,22 @@ PLAYBACK.md              # How to play the streams reliably; known operator beha
 data/                    # Per-country GeoJSON subsets (e.g. data/US.json)
 scripts/
   export_from_sqlite.py  # Build streams.geojson from a camera SQLite DB, with the publication policy
-  validate.py            # Probe stream URLs, update status/last_verified
+  validate.py            # Probe stream URLs; re-stamp last_verified only on success
   geocode_swc.py         # Legacy: SkylineWebcams geocoding (source retired in 4.0.0)
   regenerate_country_files.py  # Rebuild data/ from streams.geojson
   stats.py               # Print dataset statistics
 .github/workflows/
-  validate.yml           # Manual-trigger validation
+  validate.yml           # Manual-trigger validation, one shard per run, results as an artifact
 ```
+
+### Validation workflow
+
+`validate.yml` runs only when started by hand. Each run probes one fixed shard of about 1/14
+of the streams (all URL types), so 14 runs cover the whole file once; it never probes all
+6,903 in one run. A stream that answers is re-stamped with `last_verified`. A stream that
+fails is left unchanged and listed in `validation-report.json`; Indonesian and Thai timeouts
+are recorded as `unreachable_from_runner`, not as dead. Nothing is pushed: the report and a
+patch of the updated files are uploaded as a workflow artifact for review.
 
 ## Known limitations
 

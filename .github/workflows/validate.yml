@@ -1,16 +1,30 @@
-name: Validate Streams
+name: Validate Streams (manual, one shard per run)
+
+# Manual only. Each run probes one shard (about 1/14 of streams.geojson, all url_types),
+# so 14 runs cover every stream once. Nothing is pushed: the updated files and the
+# report are uploaded as an artifact for review. Failures never change a stream.
 
 on:
-  workflow_dispatch:       # Manual trigger
+  workflow_dispatch:
+    inputs:
+      shard_count:
+        description: "Split the file into this many shards"
+        default: "14"
+      shard:
+        description: "Shard to check (0..count-1). Empty = run number mod count"
+        default: ""
+      workers:
+        description: "Parallel probes"
+        default: "8"
 
 permissions:
-  contents: write  # the "Commit results" step pushes to main; the repo default token is read-only
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    
+    timeout-minutes: 90
+
     steps:
       - uses: actions/checkout@v7
 
@@ -19,26 +33,47 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install dependencies
-        run: pip install requests
+      - name: Pick shard
+        id: shard
+        env:
+          COUNT: ${{ inputs.shard_count }}
+          SHARD: ${{ inputs.shard }}
+          RUN: ${{ github.run_number }}
+        run: |
+          if [ -z "$SHARD" ]; then SHARD=$(( RUN % COUNT )); fi
+          echo "value=$SHARD/$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Checking shard $SHARD/$COUNT"
 
-      - name: Run validation (HLS streams only, limit to 500 per run)
-        run: python scripts/validate.py --type hls --limit 500
+      # Indonesian and Thai feeds often time out from GitHub's US/EU runners. validate.py
+      # records those as unreachable_from_runner and leaves the stream unchanged.
+      - name: Run validation (one shard, all url_types)
+        env:
+          SHARD: ${{ steps.shard.outputs.value }}
+          WORKERS: ${{ inputs.workers }}
+        run: >
+          python scripts/validate.py
+          --shard "$SHARD"
+          --workers "$WORKERS"
+          --regional ID,TH
+          --report validation-report.json
 
       - name: Regenerate country files
         run: python scripts/regenerate_country_files.py
 
       - name: Update stats
-        run: python scripts/stats.py
+        run: python scripts/stats.py | tee stats.txt
 
-      - name: Commit results
+      - name: Package changes for review
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add streams.geojson data/
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "chore: weekly stream validation $(date -u +%Y-%m-%d)"
-            git push
-          fi
+          git diff --stat -- streams.geojson data/ | tail -1
+          git diff --binary -- streams.geojson data/ > validation.patch
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-${{ github.run_number }}
+          path: |
+            validation-report.json
+            validation.patch
+            stats.txt
+          retention-days: 30
