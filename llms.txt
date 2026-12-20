@@ -16,6 +16,10 @@ Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learnin
 - Source metadata: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/sources.json
 - Pin a version by replacing `main` with a release tag (e.g. `v4.0.0`).
 
+## Playback
+Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, wall-clock timestamps for MJPEG, detect frozen pictures by frame progress, and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
+https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/PLAYBACK.md
+
 ## Licence
 Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep each feature's `attribution`. Scripts: MIT.
 
