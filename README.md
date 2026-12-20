@@ -1,14 +1,23 @@
 # Live Environment Streams
 
-A curated, agent-optimized GeoJSON dataset of public live camera streams from road authorities
-in the US, Indonesia, Thailand, Norway, Taiwan and Germany.
+A curated, agent-optimized GeoJSON dataset of public live camera streams, mostly from road
+authorities, in the US, Indonesia, Thailand, Norway, Taiwan and Germany.
 Originally created to power [twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive).
 
-**6,903 streams · 6 countries · 26 sources · all from public road authorities · every URL directly playable**
+**6,903 streams · 6 countries · 26 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
 
-Version 4.0.0 (2026-11-03) is a fresh export of the production camera pool. It lists only
-sources whose terms allow it (see [`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)), and only URLs
-with no tokens or signatures. SkylineWebcams and YouTube are gone. See [`CHANGELOG.md`](CHANGELOG.md).
+**Data freshness:** exported 2026-11-03 from the production camera pool. Every stream was in
+the validated pool on that date, but 1,308 of the 6,903 have no `last_verified` timestamp, and
+the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). See [Known limitations](#known-limitations).
+
+Version 4.0.0 (2026-11-03) is a fresh export of the production camera pool. Every source was
+reviewed against its operator's terms (see [`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)): 5 of the
+26 have an explicit licence or open-data terms; the other 21 are public-sector feeds with no
+terms found, listed provisionally because nothing we found forbids it. Only URLs with no tokens
+or signatures are included. Not every URL plays from everywhere: Indonesian and Thai feeds often
+time out from North America or Europe, the 8 `mp4` entries are short clips the operator
+refreshes rather than live streams, and Seattle DOT cuts viewers off after about 190 s (see
+[`PLAYBACK.md`](PLAYBACK.md)). SkylineWebcams and YouTube are gone. See [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Data quality
 
@@ -19,7 +28,7 @@ Not all streams are equal. The schema includes fields that tell you exactly what
 | `url_type` | `hls` (m3u8 manifest), `mjpeg` (multipart JPEG stream) or `mp4` (short clip the operator refreshes) |
 | `coordinates_quality` | Whether coordinates are camera-level (`exact`), city-level (`city`), or a capital fallback (`country_centroid`) |
 | `status` | `active` = in the production pipeline's validated pool on the export date |
-| `last_verified` | When the production pipeline last recorded a successful validation (may be weeks old; see Known limitations) |
+| `last_verified` | When the production pipeline last recorded a successful validation (may be months old; see Known limitations) |
 | `resolution` | Probed video resolution where known (e.g. `1280x720`) |
 | `source_url_requires` | Special handling needed; always `null` in this release |
 | `attribution` | The credit the source operator asks for. Keep it when you republish |
