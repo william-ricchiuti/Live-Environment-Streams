@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- `PLAYBACK.md`: how to play the streams reliably (live HLS and MJPEG ffmpeg flags, frozen
+  versus slow feeds, night pictures) and known operator behaviour, from running the
+  production pool 24/7. Linked from the README and `llms.txt`. No data changes.
+
 ## [4.0.0] - 2026-11-03
 
 A fresh export of the production camera pool. Every listed source was checked against its

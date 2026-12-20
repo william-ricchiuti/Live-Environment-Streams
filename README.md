@@ -42,6 +42,10 @@ usable = [
 Add `"mjpeg"` and `"mp4"` to the `url_type` filter if your pipeline handles them
 (for MJPEG, `ffprobe -f mpjpeg <url>`).
 
+**Before you build a player, read [`PLAYBACK.md`](PLAYBACK.md):** ffmpeg flags that keep live
+HLS and MJPEG flowing, how to tell a frozen feed from a slow one, and known operator limits
+(for example, Seattle DOT ends every viewer session after about 190 s).
+
 ## Quick start (no clone needed)
 
 ```python
@@ -228,6 +232,7 @@ LICENSE                  # CC BY 4.0 (data); scripts/LICENSE is MIT
 CITATION.cff             # How to cite the dataset
 sources.json             # Per-source metadata (licence, attribution, terms URL, counts)
 SOURCES-REVIEW.md        # Licence/terms finding for every source, included or excluded
+PLAYBACK.md              # How to play the streams reliably; known operator behaviour
 data/                    # Per-country GeoJSON subsets (e.g. data/US.json)
 scripts/
   export_from_sqlite.py  # Build streams.geojson from a camera SQLite DB, with the publication policy
