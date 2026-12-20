@@ -47,7 +47,7 @@ jobs:
           echo "value=$SHARD/$COUNT" >> "$GITHUB_OUTPUT"
           echo "Checking shard $SHARD/$COUNT"
 
-      # Indonesian, Thai and Taiwanese feeds often time out from GitHub's US/EU runners. validate.py
+      # Indonesian and Thai feeds often time out from GitHub's US/EU runners. validate.py
       # records those as unreachable_from_runner and leaves the stream unchanged.
       - name: Run validation (one shard, all url_types)
         env:
@@ -57,7 +57,7 @@ jobs:
           python scripts/validate.py
           --shard "$SHARD"
           --workers "$WORKERS"
-          --regional ID,TH,TW
+          --regional ID,TH
           --report validation-report.json
 
       - name: Upload report

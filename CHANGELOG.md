@@ -8,12 +8,12 @@
   to `validation-report.json`. HLS probes require an `#EXTM3U` playlist. MJPEG and MP4
   probes read a bounded amount (a JPEG frame or an `ftyp` box) and stop instead of waiting
   for the stream to end. No HTTP response at all (curl `000`) is classified before the HTTP
-  status, so it counts as `unreachable_from_runner` for `ID`/`TH`/`TW` feeds.
+  status, so it counts as `unreachable_from_runner` for `ID`/`TH` feeds.
   A TLS certificate that fails verification (curl exit 51, 60, 83 or 91) is `failed` for
   every country, not a reachability problem.
 - `scripts/test_validate.py`: offline tests of the probe outcomes against local mock servers;
   the workflow runs them before probing.
-  Timeouts for `ID`/`TH`/`TW` feeds are recorded as `unreachable_from_runner`. New `--shard I/N`,
+  Timeouts for `ID`/`TH` feeds are recorded as `unreachable_from_runner`. New `--shard I/N`,
   `--workers`, `--regional`, `--report` and `--input` options.
 - `.github/workflows/validate.yml` checks one shard (all URL types) per manual run, has
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.

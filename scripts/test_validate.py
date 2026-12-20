@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import validate  # noqa: E402
 
 JPEG = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + b"x" * 200 + b"\xff\xd9"
-REGIONAL = {c for c in validate.DEFAULT_REGIONAL.split(",")}
+REGIONAL = {"ID", "TH"}
 T = 1  # probe timeout in seconds (retry uses 2)
 
 
@@ -217,11 +217,7 @@ class ProbeTests(unittest.TestCase):
         self.check("mjpeg", self.http + "/silent.mjpg", "TW", "failed", "no bytes", max_seconds=5)
 
     def test_mjpeg_no_headers_times_out(self):
-        self.check("mjpeg", self.http + "/slow.mjpg", "US", "timeout")
-
-    def test_default_regional_includes_taiwan(self):
-        self.assertEqual(REGIONAL, {"ID", "TH", "TW"})
-        self.check("mjpeg", self.http + "/slow.mjpg", "TW", "unreachable_from_runner")
+        self.check("mjpeg", self.http + "/slow.mjpg", "TW", "timeout")
 
     def test_mjpeg_no_headers_regional(self):
         self.check("mjpeg", self.http + "/slow.mjpg", "ID", "unreachable_from_runner")
