@@ -46,6 +46,7 @@ usable = [
     and f["properties"]["coordinates_quality"] == "exact"
 ]
 # 6,389 streams; pass the URL straight to ffmpeg/ffprobe
+# (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
 Add `"mjpeg"` and `"mp4"` to the `url_type` filter if your pipeline handles them
@@ -255,8 +256,10 @@ scripts/
 
 ## Known limitations
 
-1. **Mostly traffic cameras, mostly the US.** 4.0.0 keeps only sources whose terms allow
-   listing them. Scenic networks and the opencctv aggregator were dropped, so Korea, Europe
+1. **Mostly traffic cameras, mostly the US.** 4.0.0 keeps only reviewed sources: 5 of the 26
+   have explicit licence or open-data terms, and 21 are public-sector feeds with no terms found,
+   listed provisionally (see 4). Scenic networks and the opencctv aggregator were dropped because
+   their terms do not allow listing them, so Korea, Europe
    (apart from Norway and Hesse) and most scenic views are gone for now.
 2. **Regional reachability.** Indonesian and Thai feeds are often slow or time out when
    fetched from North America or Europe, even though they play from the production server.

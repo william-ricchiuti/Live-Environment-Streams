@@ -3,11 +3,11 @@
 ## Purpose
 Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Version 4.0.0 (2026-11-03) is exported from the production camera pool behind twitch.tv/rainsomewherelive.
 
-**6,903 streams · 6 countries (US, ID, TH, NO, TW, DE) · 26 source families · all active · all public road-authority feeds**
+**6,903 streams · 6 countries (US, ID, TH, NO, TW, DE) · 26 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
 
 ## What changed in 4.0.0
 - No SkylineWebcams, YouTube or HTML-page URLs. Every `url` is a direct stream.
-- Only sources whose terms allow listing them (see `SOURCES-REVIEW.md`). No token or signed URLs.
+- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 26 have explicit licence or open-data terms; 21 are public-sector feeds with no terms found, listed provisionally. No token or signed URLs.
 - New `attribution` property; new `url_type` values `mjpeg` and `mp4`.
 
 ## Direct download (no clone)
@@ -35,7 +35,7 @@ usable = [f for f in streams
 
 ## Verification provenance
 
-`status: "active"` means the camera is in the validated pool of a production 24/7 streaming system, which plays and re-probes it with ffprobe. `last_verified` is the last validation that system recorded (ISO 8601 UTC). It can be weeks old for cameras that keep playing, and it is null for 1,308 streams. Dead, rejected and quarantined cameras are not exported.
+`status: "active"` means the camera is in the validated pool of a production 24/7 streaming system, which plays and re-probes it with ffprobe. `last_verified` is the last validation that system recorded (ISO 8601 UTC). It can be months old (oldest recorded: 2026-01-25) for cameras that keep playing, and it is null for 1,308 streams. Dead, rejected and quarantined cameras are not exported.
 
 ## Schema
 
