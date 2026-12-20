@@ -2,18 +2,22 @@
 """
 Probe stream URLs and report what was reachable from this machine.
 
-Requires: curl on PATH (no Python packages).
+Requires: curl on PATH (for HLS). No Python packages.
 
 This script never changes streams.geojson. `status` and `last_verified` keep meaning what
 the production pipeline recorded; a check from one machine (pass or fail) is not that.
 Every result goes to the report file only, for a person to review.
 
 Outcomes in the report:
-  ok                       answered correctly (HLS: 2xx and an #EXTM3U playlist; MJPEG/MP4: 2xx)
-  failed                   the server answered, but with an error or a non-playlist body
-  timeout                  no answer in time (after one retry with a longer timeout)
-  unreachable_from_runner  timeout or connection error for a stream in a --regional country;
-                           these feeds often time out outside Asia but play from there
+  ok                       answered correctly: HLS 2xx with an #EXTM3U playlist; MJPEG 2xx
+                           with a JPEG frame in the first bytes; MP4 2xx with an `ftyp` box
+  failed                   the server sent an HTTP response, but an error, an empty body or
+                           the wrong content (e.g. Iowa DOT's 204 for a camera that is off)
+  timeout                  no HTTP response in time (after one retry with a longer timeout)
+  unreachable              no HTTP response: DNS, refused, reset, TLS or garbled reply
+  unreachable_from_runner  timeout or unreachable for a stream in a --regional country;
+                           these feeds often time out outside Asia but play from there.
+                           A real HTTP response (e.g. 404) from them is still `failed`.
 
 Coverage: --shard I/N checks only the streams whose URL hashes to I (mod N). Shard
 membership is stable, so running shards 0..N-1 covers every stream once. The CI workflow
@@ -28,9 +32,14 @@ Usage:
 """
 
 import argparse
+import http.client
 import json
 import os
+import socket
 import subprocess
+import time
+import urllib.error
+import urllib.request
 import zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
@@ -42,7 +51,6 @@ DEFAULT_REGIONAL = "ID,TH"
 
 # curl exit codes that mean "could not reach the server" rather than "server said no".
 CURL_TIMEOUT = 28
-CURL_UNREACHABLE = {5, 6, 7, CURL_TIMEOUT, 35, 52, 56}
 USER_AGENT = "Live-Environment-Streams-validate/1.0"  # plain and honest, as PLAYBACK.md asks
 
 
@@ -63,41 +71,89 @@ def curl(url: str, timeout: int, want_body: bool) -> tuple[int, str, bytes]:
     return res.returncode, out[-3:].decode("ascii", "replace"), out[:-3]
 
 
-def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
-    """Return (outcome, detail) where outcome is ok / failed / timeout / unreachable."""
-    if url_type == "hls":
-        code, http, body = curl(url, timeout, want_body=True)
-        if code in CURL_UNREACHABLE and not http.startswith("2"):
-            return ("timeout" if code == CURL_TIMEOUT else "unreachable"), f"curl exit {code}"
-        if not http.startswith("2"):
-            return "failed", f"HTTP {http}"
-        if b"#EXTM3U" not in body[:1024]:
-            return "failed", f"HTTP {http} but body is not an HLS playlist"
-        return "ok", f"HTTP {http}"
+def no_response(curl_exit: int) -> str:
+    return "timeout" if curl_exit == CURL_TIMEOUT else "unreachable"
 
-    if url_type in ("mjpeg", "mp4"):
-        code, http, _ = curl(url, timeout, want_body=False)
-        # An MJPEG stream never ends, so curl stops at --max-time (exit 28) after a 2xx.
-        if http.startswith("2"):
-            return "ok", f"HTTP {http}"
-        if code in CURL_UNREACHABLE:
-            return ("timeout" if code == CURL_TIMEOUT else "unreachable"), f"curl exit {code}"
+
+def probe_hls(url: str, timeout: int) -> tuple[str, str]:
+    code, http, body = curl(url, timeout, want_body=True)
+    # curl prints 000 when no HTTP response arrived at all, whatever its exit code
+    # (timeout, refused, TLS failure, garbled reply). Classify that before HTTP status.
+    if http == "000" or not http.isdigit():
+        return no_response(code), f"no HTTP response (curl exit {code})"
+    if not http.startswith("2"):
         return "failed", f"HTTP {http}"
+    if not body:
+        return "failed", f"HTTP {http} with empty body"
+    if b"#EXTM3U" not in body[:1024]:
+        return "failed", f"HTTP {http} but body is not an HLS playlist"
+    return "ok", f"HTTP {http}"
 
+
+STREAM_READ_LIMIT = 256 * 1024  # stop after this many bytes even without a marker
+
+
+def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
+    """MJPEG/MP4: read a bounded amount and stop. Never waits for an endless stream to end."""
+    deadline = time.monotonic() + timeout
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        resp = urllib.request.urlopen(req, timeout=timeout)
+    except urllib.error.HTTPError as e:
+        return "failed", f"HTTP {e.code}"
+    except (socket.timeout, TimeoutError) as e:
+        return "timeout", f"no HTTP response ({e})"
+    except urllib.error.URLError as e:
+        if isinstance(e.reason, (socket.timeout, TimeoutError)):
+            return "timeout", f"no HTTP response ({e.reason})"
+        return "unreachable", f"no HTTP response ({e.reason})"
+    except (OSError, ValueError, http.client.HTTPException) as e:  # reset, garbled reply
+        return "unreachable", f"no HTTP response ({type(e).__name__}: {e})"
+
+    with resp:
+        status = resp.status
+        if not 200 <= status < 300:
+            return "failed", f"HTTP {status}"
+        buf = b""
+        try:
+            while len(buf) < STREAM_READ_LIMIT and time.monotonic() < deadline:
+                chunk = resp.read1(16384)
+                if not chunk:
+                    break
+                buf += chunk
+                if url_type == "mjpeg" and b"\xff\xd8" in buf:
+                    return "ok", f"HTTP {status}, JPEG frame after {len(buf)} bytes"
+                if url_type == "mp4" and len(buf) >= 12:
+                    break
+        except (OSError, http.client.HTTPException):  # incl. socket timeouts
+            pass  # judge what arrived before the stall
+
+    if url_type == "mp4":
+        if b"ftyp" in buf[:64]:
+            return "ok", f"HTTP {status}, MP4 header"
+        what = "no bytes" if not buf else "no MP4 ftyp box in the first bytes"
+        return "failed", f"HTTP {status} but {what} within {timeout}s"
+    what = "no bytes" if not buf else f"{len(buf)} bytes without a JPEG frame"
+    return "failed", f"HTTP {status} but {what} within {timeout}s"
+
+
+def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
+    """Return (outcome, detail): ok / failed / timeout / unreachable / skipped."""
+    if url_type == "hls":
+        return probe_hls(url, timeout)
+    if url_type in ("mjpeg", "mp4"):
+        return probe_stream(url_type, url, timeout)
     return "skipped", f"url_type {url_type!r} is not probed"
 
 
 def probe(props: dict, timeout: int, regional: set[str]) -> tuple[str, str]:
-    """Probe with one retry at double the timeout, and map regional misses."""
+    """Probe with one retry at double the timeout, and map regional no-response cases."""
     url_type, url = props.get("url_type", ""), props.get("url", "")
-    t = timeout if url_type == "hls" else min(timeout, 5)  # endless streams: 5 s is plenty
-    outcome, detail = probe_once(url_type, url, t)
+    outcome, detail = probe_once(url_type, url, timeout)
     if outcome in ("failed", "timeout", "unreachable"):
-        outcome, detail = probe_once(url_type, url, t * 2)
+        outcome, detail = probe_once(url_type, url, timeout * 2)
     if outcome in ("timeout", "unreachable") and props.get("country_code") in regional:
         return "unreachable_from_runner", detail
-    if outcome == "unreachable":
-        return "timeout", detail
     return outcome, detail
 
 
@@ -148,7 +204,7 @@ def main():
                         help="Only validate shard I of N (stable split by URL hash)")
     parser.add_argument("--limit", type=int, help="Max streams to validate (after filters)")
     parser.add_argument("--workers", type=int, default=8, help="Parallel probes (default 8)")
-    parser.add_argument("--timeout", type=int, default=10, help="HLS timeout in seconds")
+    parser.add_argument("--timeout", type=int, default=10, help="Per-probe timeout in seconds (retry uses double)")
     parser.add_argument("--regional", default=DEFAULT_REGIONAL,
                         help="Country codes whose timeouts count as unreachable_from_runner "
                              f"(default {DEFAULT_REGIONAL}; empty string for none)")

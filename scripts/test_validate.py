@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""
+Offline tests for validate.py against local mock servers (no internet needed).
+
+    python scripts/test_validate.py
+"""
+
+import http.server
+import socket
+import socketserver
+import sys
+import threading
+import time
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import validate  # noqa: E402
+
+JPEG = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00" + b"x" * 200 + b"\xff\xd9"
+REGIONAL = {"ID", "TH"}
+T = 1  # probe timeout in seconds (retry uses 2)
+
+
+class Handler(http.server.BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, *a):
+        pass
+
+    def _send(self, code, body=b"", ctype="text/plain"):
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        p = self.path
+        if p == "/good.m3u8":
+            self._send(200, b"#EXTM3U\n#EXT-X-VERSION:3\n", "application/vnd.apple.mpegurl")
+        elif p == "/html.m3u8":
+            self._send(200, b"<html>blocked</html>", "text/html")
+        elif p == "/missing.m3u8":
+            self._send(404)
+        elif p == "/nocontent.m3u8":  # what Iowa DOT's server sends for an offline camera
+            self.send_response(204)
+            self.end_headers()
+        elif p.startswith("/slow"):  # accepts, never answers
+            time.sleep(10)
+        elif p in ("/healthy.mjpg", "/silent.mjpg"):
+            self.send_response(200)
+            self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+            self.end_headers()
+            self.wfile.flush()
+            try:
+                if p == "/silent.mjpg":
+                    time.sleep(10)  # headers, then nothing
+                    return
+                for _ in range(100):  # endless for the probe's purposes
+                    self.wfile.write(b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + JPEG + b"\r\n")
+                    self.wfile.flush()
+                    time.sleep(0.2)
+            except OSError:
+                pass
+        elif p == "/clip.mp4":
+            self._send(200, b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 4000, "video/mp4")
+        elif p == "/notmp4.mp4":
+            self._send(200, b"<html>nope</html>" * 10, "text/html")
+        else:
+            self._send(404)
+
+
+class Garbage(socketserver.BaseRequestHandler):
+    """Accepts a connection and replies with bytes that are not HTTP (curl prints 000)."""
+
+    def handle(self):
+        try:
+            self.request.recv(4096)
+            self.request.sendall(b"\x15\x03\x01\x00\x02\x02\x28 not http at all\r\n\r\n")
+        except OSError:
+            pass
+
+
+class Empty(socketserver.BaseRequestHandler):
+    """Accepts a connection and closes it without a reply."""
+
+    def handle(self):
+        try:
+            self.request.recv(4096)
+        except OSError:
+            pass
+
+
+def start(server_cls, handler):
+    srv = server_cls(("127.0.0.1", 0), handler)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}"
+
+
+def closed_port_url():
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    port = s.getsockname()[1]
+    s.close()
+    return f"http://127.0.0.1:{port}/x"
+
+
+class ProbeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.servers = []
+        for server_cls, handler, attr in (
+            (http.server.ThreadingHTTPServer, Handler, "http"),
+            (socketserver.ThreadingTCPServer, Garbage, "garbage"),
+            (socketserver.ThreadingTCPServer, Empty, "empty"),
+        ):
+            srv, base = start(server_cls, handler)
+            cls.servers.append(srv)
+            setattr(cls, attr, base)
+
+    @classmethod
+    def tearDownClass(cls):
+        for srv in cls.servers:
+            srv.shutdown()
+
+    def check(self, url_type, url, country, want, detail_has=None, max_seconds=None):
+        props = {"url_type": url_type, "url": url, "country_code": country}
+        t0 = time.monotonic()
+        outcome, detail = validate.probe(props, T, REGIONAL)
+        took = time.monotonic() - t0
+        self.assertEqual(outcome, want, f"{url} -> {outcome} ({detail})")
+        if detail_has:
+            self.assertIn(detail_has, detail)
+        if max_seconds is not None:
+            self.assertLess(took, max_seconds, f"{url} took {took:.1f}s")
+        return detail
+
+    # HLS
+    def test_hls_good(self):
+        self.check("hls", self.http + "/good.m3u8", "US", "ok")
+
+    def test_hls_html_body_fails(self):
+        self.check("hls", self.http + "/html.m3u8", "US", "failed", "not an HLS playlist")
+
+    def test_hls_404_fails_even_when_regional(self):
+        self.check("hls", self.http + "/missing.m3u8", "TH", "failed", "HTTP 404")
+
+    def test_hls_204_empty_fails(self):
+        self.check("hls", self.http + "/nocontent.m3u8", "US", "failed", "HTTP 204 with empty body")
+
+    def test_hls_timeout_us(self):
+        self.check("hls", self.http + "/slow1.m3u8", "US", "timeout")
+
+    def test_hls_timeout_regional(self):
+        self.check("hls", self.http + "/slow2.m3u8", "ID", "unreachable_from_runner")
+
+    def test_hls_http000_garbage_regional(self):
+        d = self.check("hls", self.garbage + "/x.m3u8", "TH", "unreachable_from_runner")
+        self.assertIn("no HTTP response", d)
+
+    def test_hls_http000_empty_reply_regional(self):
+        self.check("hls", self.empty + "/x.m3u8", "TH", "unreachable_from_runner")
+
+    def test_hls_http000_refused_regional(self):
+        self.check("hls", closed_port_url(), "TH", "unreachable_from_runner")
+
+    def test_hls_http000_garbage_us(self):
+        self.check("hls", self.garbage + "/x.m3u8", "US", "unreachable", "no HTTP response")
+
+    # MJPEG
+    def test_mjpeg_healthy_endless_stream_is_ok_and_fast(self):
+        self.check("mjpeg", self.http + "/healthy.mjpg", "TW", "ok", "JPEG frame", max_seconds=1)
+
+    def test_mjpeg_silent_stream_fails(self):
+        self.check("mjpeg", self.http + "/silent.mjpg", "TW", "failed", "no bytes", max_seconds=5)
+
+    def test_mjpeg_no_headers_times_out(self):
+        self.check("mjpeg", self.http + "/slow.mjpg", "TW", "timeout")
+
+    def test_mjpeg_no_headers_regional(self):
+        self.check("mjpeg", self.http + "/slow.mjpg", "ID", "unreachable_from_runner")
+
+    def test_mjpeg_garbage_regional(self):
+        self.check("mjpeg", self.garbage + "/x", "TH", "unreachable_from_runner")
+
+    # MP4
+    def test_mp4_ok(self):
+        self.check("mp4", self.http + "/clip.mp4", "DE", "ok", "MP4 header")
+
+    def test_mp4_wrong_content_fails(self):
+        self.check("mp4", self.http + "/notmp4.mp4", "DE", "failed", "ftyp")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

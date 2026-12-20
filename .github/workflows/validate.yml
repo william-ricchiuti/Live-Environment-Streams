@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Test the checker offline (local mock servers)
+        run: python scripts/test_validate.py
+
       - name: Pick shard
         id: shard
         env:
