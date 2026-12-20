@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """
-Probe stream URLs and record what was reachable from this machine.
+Probe stream URLs and report what was reachable from this machine.
 
 Requires: curl on PATH (no Python packages).
 
-What a run changes in streams.geojson:
-  - A stream that answers correctly gets `last_verified` set to now (and `status: active`).
-  - A stream that fails is NOT changed. `status` and `last_verified` stay as they were.
-    Failures go to the report file only, for a person to review. One run from one place
-    is not enough evidence that a feed is dead.
+This script never changes streams.geojson. `status` and `last_verified` keep meaning what
+the production pipeline recorded; a check from one machine (pass or fail) is not that.
+Every result goes to the report file only, for a person to review.
 
 Outcomes in the report:
   ok                       answered correctly (HLS: 2xx and an #EXTM3U playlist; MJPEG/MP4: 2xx)
@@ -122,7 +120,7 @@ def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list)
         f"## Stream validation: {meta['scope']}",
         "",
         f"Checked {meta['checked']} of {meta['total']} streams on {meta['started']}.",
-        "Failures below did not change `streams.geojson`; only `ok` streams were re-stamped.",
+        "Report only: `streams.geojson` was not changed, whatever the outcome.",
         "",
         "| Outcome | Count |",
         "|---|---|",
@@ -143,7 +141,7 @@ def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list)
 def main():
     parser = argparse.ArgumentParser(description="Validate stream URLs")
     parser.add_argument("--input", type=Path, default=DEFAULT_GEOJSON,
-                        help="GeoJSON file to read and update (default: streams.geojson)")
+                        help="GeoJSON file to read (default: streams.geojson); never written")
     parser.add_argument("--source", help="Only validate this source_family")
     parser.add_argument("--type", help="Only validate this url_type")
     parser.add_argument("--shard", type=parse_shard, metavar="I/N",
@@ -214,19 +212,12 @@ def main():
         p = feat["properties"]
         counts[outcome] += 1
         by_type.setdefault(p.get("url_type"), Counter())[outcome] += 1
-        if outcome == "ok":
-            p["status"] = "active"
-            p["last_verified"] = started
         rows.append({
             "outcome": outcome, "detail": detail, "name": p.get("name"),
             "url": p.get("url"), "url_type": p.get("url_type"),
             "country_code": p.get("country_code"), "source_family": p.get("source_family"),
             "last_verified": p.get("last_verified"),
         })
-
-    if counts["ok"]:
-        with open(args.input, "w") as f:
-            f.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     meta = {"scope": scope, "started": started, "checked": len(targets),
             "total": len(features), "regional": sorted(regional), "counts": dict(counts)}
@@ -241,7 +232,7 @@ def main():
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(md)
     print(f"Report: {args.report}")
-    print(f"Re-stamped {counts['ok']} streams in {args.input}; failures left unchanged.")
+    print(f"{args.input} was not changed.")
 
 
 if __name__ == "__main__":

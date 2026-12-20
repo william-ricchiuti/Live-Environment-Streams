@@ -5,5 +5,3 @@ __pycache__/
 *.tmp
 *.log
 validation-report.json
-validation.patch
-stats.txt

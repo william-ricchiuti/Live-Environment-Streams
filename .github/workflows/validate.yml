@@ -1,8 +1,8 @@
 name: Validate Streams (manual, one shard per run)
 
 # Manual only. Each run probes one shard (about 1/14 of streams.geojson, all url_types),
-# so 14 runs cover every stream once. Nothing is pushed: the updated files and the
-# report are uploaded as an artifact for review. Failures never change a stream.
+# so 14 runs cover every stream once. Report only: streams.geojson and data/ are never
+# changed. The report is uploaded as an artifact for review; nothing is pushed.
 
 on:
   workflow_dispatch:
@@ -57,23 +57,10 @@ jobs:
           --regional ID,TH
           --report validation-report.json
 
-      - name: Regenerate country files
-        run: python scripts/regenerate_country_files.py
-
-      - name: Update stats
-        run: python scripts/stats.py | tee stats.txt
-
-      - name: Package changes for review
-        run: |
-          git diff --stat -- streams.geojson data/ | tail -1
-          git diff --binary -- streams.geojson data/ > validation.patch
-
-      - name: Upload results
-        uses: actions/upload-artifact@v4
+      - name: Upload report
+        uses: actions/upload-artifact@v7
         with:
           name: validation-${{ github.run_number }}
-          path: |
-            validation-report.json
-            validation.patch
-            stats.txt
+          path: validation-report.json
+          if-no-files-found: error
           retention-days: 30
