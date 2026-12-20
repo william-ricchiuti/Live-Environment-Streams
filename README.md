@@ -260,7 +260,7 @@ scripts/
 of the streams (all URL types), so 14 runs cover the whole file once; it never probes all
 6,903 in one run. It is report only: no stream is changed, whatever the outcome, so
 `status` and `last_verified` keep meaning what the production pipeline recorded. Results go
-to `validation-report.json`; Indonesian and Thai timeouts are recorded as
+to `validation-report.json`; Indonesian, Thai and Taiwanese timeouts are recorded as
 `unreachable_from_runner`, not as dead. Nothing is pushed: the report is uploaded as a
 workflow artifact for review.
 

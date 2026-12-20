@@ -16,7 +16,7 @@ Outcomes in the report:
   timeout                  no HTTP response in time (after one retry with a longer timeout)
   unreachable              no HTTP response: DNS, refused, reset, TLS or garbled reply
   unreachable_from_runner  timeout or unreachable for a stream in a --regional country;
-                           these feeds often time out outside Asia but play from there.
+                           these feeds often time out from outside Asia but play from there.
                            A real HTTP response (e.g. 404) from them is still `failed`.
 
 Coverage: --shard I/N checks only the streams whose URL hashes to I (mod N). Shard
@@ -47,7 +47,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_GEOJSON = Path(__file__).parent.parent / "streams.geojson"
-DEFAULT_REGIONAL = "ID,TH"
+DEFAULT_REGIONAL = "ID,TH,TW"  # TW: Keelung MJPEG timed out from a GitHub runner (run 50679126889)
 
 # curl exit codes that mean "could not reach the server" rather than "server said no".
 CURL_TIMEOUT = 28
