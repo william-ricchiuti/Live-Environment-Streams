@@ -14,7 +14,8 @@ Outcomes in the report:
   failed                   the server sent an HTTP response, but an error, an empty body or
                            the wrong content (e.g. Iowa DOT's 204 for a camera that is off)
   timeout                  no HTTP response in time (after one retry with a longer timeout)
-  unreachable              no HTTP response: DNS, refused, reset, TLS or garbled reply
+  unreachable              no HTTP response: DNS, refused, reset, TLS handshake or garbled
+                           reply. A TLS certificate that fails verification is `failed`.
   unreachable_from_runner  timeout or unreachable for a stream in a --regional country;
                            these feeds often time out from outside Asia but play from there.
                            A real HTTP response (e.g. 404) from them is still `failed`.
@@ -36,6 +37,7 @@ import http.client
 import json
 import os
 import socket
+import ssl
 import subprocess
 import time
 import urllib.error
@@ -51,6 +53,11 @@ DEFAULT_REGIONAL = "ID,TH,TW"  # TW: Keelung MJPEG timed out from a GitHub runne
 
 # curl exit codes that mean "could not reach the server" rather than "server said no".
 CURL_TIMEOUT = 28
+# curl exits where the server answered but its TLS certificate failed verification:
+# 51 peer certificate / hostname not OK, 60 unknown or self-signed CA, 83 issuer check,
+# 91 bad certificate status (OCSP). A server-side fault, not a reachability problem.
+# (58 and 77 are about our own client cert / CA bundle, so they are not listed.)
+CURL_CERT_ERRORS = {51, 60, 83, 91}
 USER_AGENT = "Live-Environment-Streams-validate/1.0"  # plain and honest, as PLAYBACK.md asks
 
 
@@ -79,6 +86,8 @@ def probe_hls(url: str, timeout: int) -> tuple[str, str]:
     code, http, body = curl(url, timeout, want_body=True)
     # curl prints 000 when no HTTP response arrived at all, whatever its exit code
     # (timeout, refused, TLS failure, garbled reply). Classify that before HTTP status.
+    if code in CURL_CERT_ERRORS:
+        return "failed", f"TLS certificate error (curl exit {code})"
     if http == "000" or not http.isdigit():
         return no_response(code), f"no HTTP response (curl exit {code})"
     if not http.startswith("2"):
@@ -103,7 +112,11 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
         return "failed", f"HTTP {e.code}"
     except (socket.timeout, TimeoutError) as e:
         return "timeout", f"no HTTP response ({e})"
+    except ssl.SSLCertVerificationError as e:
+        return "failed", f"TLS certificate error ({e.verify_message or e})"
     except urllib.error.URLError as e:
+        if isinstance(e.reason, ssl.SSLCertVerificationError):
+            return "failed", f"TLS certificate error ({e.reason.verify_message or e.reason})"
         if isinstance(e.reason, (socket.timeout, TimeoutError)):
             return "timeout", f"no HTTP response ({e.reason})"
         return "unreachable", f"no HTTP response ({e.reason})"

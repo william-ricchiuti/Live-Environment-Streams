@@ -9,6 +9,8 @@
   probes read a bounded amount (a JPEG frame or an `ftyp` box) and stop instead of waiting
   for the stream to end. No HTTP response at all (curl `000`) is classified before the HTTP
   status, so it counts as `unreachable_from_runner` for `ID`/`TH`/`TW` feeds.
+  A TLS certificate that fails verification (curl exit 51, 60, 83 or 91) is `failed` for
+  every country, not a reachability problem.
 - `scripts/test_validate.py`: offline tests of the probe outcomes against local mock servers;
   the workflow runs them before probing.
   Timeouts for `ID`/`TH`/`TW` feeds are recorded as `unreachable_from_runner`. New `--shard I/N`,

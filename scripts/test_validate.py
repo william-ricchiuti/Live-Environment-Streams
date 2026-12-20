@@ -7,7 +7,11 @@ Offline tests for validate.py against local mock servers (no internet needed).
 
 import http.server
 import socket
+import shutil
 import socketserver
+import ssl
+import subprocess
+import tempfile
 import sys
 import threading
 import time
@@ -99,6 +103,24 @@ def start(server_cls, handler):
     return srv, f"http://127.0.0.1:{srv.server_address[1]}"
 
 
+def start_self_signed_tls():
+    """HTTPS copy of the mock server with a self-signed certificate, or None without openssl."""
+    if not shutil.which("openssl"):
+        return None, None, None
+    tmp = tempfile.TemporaryDirectory()
+    cert, key = f"{tmp.name}/cert.pem", f"{tmp.name}/key.pem"
+    subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                    "-subj", "/CN=127.0.0.1", "-keyout", key, "-out", cert],
+                   check=True, capture_output=True)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    ctx.load_cert_chain(cert, key)
+    srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"https://127.0.0.1:{srv.server_address[1]}", tmp
+
+
 def closed_port_url():
     s = socket.socket()
     s.bind(("127.0.0.1", 0))
@@ -119,6 +141,9 @@ class ProbeTests(unittest.TestCase):
             srv, base = start(server_cls, handler)
             cls.servers.append(srv)
             setattr(cls, attr, base)
+        tls, cls.tls_base, cls._tmp = start_self_signed_tls()
+        if tls:
+            cls.servers.append(tls)
 
     @classmethod
     def tearDownClass(cls):
@@ -168,6 +193,21 @@ class ProbeTests(unittest.TestCase):
 
     def test_hls_http000_garbage_us(self):
         self.check("hls", self.garbage + "/x.m3u8", "US", "unreachable", "no HTTP response")
+
+    # TLS certificate errors are failed for every country, never unreachable_from_runner
+    def tls_url(self):
+        if not self.tls_base:
+            self.skipTest("openssl not available")
+        return self.tls_base
+
+    def test_hls_self_signed_cert_fails_regional(self):
+        self.check("hls", self.tls_url() + "/good.m3u8", "TH", "failed", "TLS certificate error")
+
+    def test_hls_self_signed_cert_fails_us(self):
+        self.check("hls", self.tls_url() + "/good.m3u8", "US", "failed", "TLS certificate error")
+
+    def test_mjpeg_self_signed_cert_fails_regional(self):
+        self.check("mjpeg", self.tls_url() + "/healthy.mjpg", "ID", "failed", "TLS certificate error")
 
     # MJPEG
     def test_mjpeg_healthy_endless_stream_is_ok_and_fast(self):
