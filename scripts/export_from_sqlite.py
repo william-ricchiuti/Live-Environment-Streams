@@ -118,8 +118,10 @@ SAFE_QUERY_KEYS = frozenset()
 PRIVATE_HOST_SUFFIXES = (".local", ".internal", ".lan", ".home", ".localdomain", ".localhost")
 
 # Path fragments that indicate session-bound or credential-bearing URLs
-# (Wowza per-session chunklists, bearer path segments, JWTs).
-AUTH_PATH_RE = re.compile(r"(chunklist_w\d+|/bearer/|/eyJ[A-Za-z0-9_-]{10,})", re.IGNORECASE)
+# (Wowza per-session chunklists, bearer path segments, JWTs, /token=.../ segments).
+AUTH_PATH_RE = re.compile(
+    r"(chunklist_w\d+|/bearer/|/eyJ[A-Za-z0-9_-]{10,}"
+    r"|/(token|hdntl|hdnts|sig|signature|auth|key|expires?|exp)=)", re.IGNORECASE)
 
 # Producer-specific family names folded into one published family.
 FAMILY_ALIASES = {
@@ -411,13 +413,16 @@ def main():
 
     now = datetime.now(timezone.utc).timestamp()
     data, total, excluded = build(args.db, now)
+    if not data["features"]:
+        sys.exit(f"no stream passed the policy ({total} rows read); {args.out} not written")
 
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if args.out == "-":
         sys.stdout.write(text)
     else:
-        with open(args.out, "w", encoding="utf-8") as f:
-            f.write(text)
+        tmp = Path(f"{args.out}.tmp")
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(args.out)
 
     print(f"rows selected: {total}", file=sys.stderr)
     print(f"features written: {len(data['features'])}", file=sys.stderr)

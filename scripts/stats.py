@@ -14,7 +14,7 @@ GEOJSON_PATH = Path(__file__).parent.parent / "streams.geojson"
 
 
 def main():
-    with open(GEOJSON_PATH) as f:
+    with open(GEOJSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
 
     features = data["features"]

@@ -7,8 +7,9 @@ Usage:
 """
 
 import json
-import os
+import re
 import shutil
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,28 +18,32 @@ DATA_DIR = Path(__file__).parent.parent / "data"
 
 
 def main():
-    with open(GEOJSON_PATH) as f:
+    with open(GEOJSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
 
     # Group features by country code
     by_country = defaultdict(list)
     for feat in data["features"]:
-        cc = feat["properties"].get("country_code", "XX")
+        cc = feat["properties"].get("country_code")
+        if not re.fullmatch(r"[A-Z]{2}", cc or ""):
+            raise SystemExit(f"bad country_code {cc!r} on {feat['properties'].get('name')!r}; data/ not changed")
         by_country[cc].append(feat)
 
-    # Clear and rebuild data/
-    if DATA_DIR.exists():
-        shutil.rmtree(DATA_DIR)
-    DATA_DIR.mkdir()
-
+    # Build the new files beside data/, then swap, so a failure never leaves data/ empty
+    new_dir = Path(tempfile.mkdtemp(prefix="data-new-", dir=DATA_DIR.parent))
+    new_dir.chmod(0o755)
     for cc, features in sorted(by_country.items()):
         country_data = {
             "type": "FeatureCollection",
             "features": features
         }
-        outpath = DATA_DIR / f"{cc}.json"
-        with open(outpath, "w") as f:
+        outpath = new_dir / f"{cc}.json"
+        with open(outpath, "w", encoding="utf-8") as f:
             json.dump(country_data, f, indent=2, ensure_ascii=False)
+
+    if DATA_DIR.exists():
+        shutil.rmtree(DATA_DIR)
+    new_dir.rename(DATA_DIR)
 
     print(f"Generated {len(by_country)} country files in data/")
     print(f"Total streams: {len(data['features'])}")

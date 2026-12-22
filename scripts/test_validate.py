@@ -209,6 +209,25 @@ class ProbeTests(unittest.TestCase):
     def test_mjpeg_self_signed_cert_fails_regional(self):
         self.check("mjpeg", self.tls_url() + "/healthy.mjpg", "ID", "failed", "TLS certificate error")
 
+    def test_malformed_url_fails_even_when_regional(self):
+        for url_type in ("hls", "mjpeg"):
+            self.check(url_type, self.http + "/a b.m3u8", "TH", "failed", "malformed URL")
+
+    # Command line
+    def run_cli(self, *args):
+        script = Path(validate.__file__)
+        return subprocess.run([sys.executable, str(script), "--dry-run", *args],
+                              capture_output=True, text=True)
+
+    def test_filter_that_matches_nothing_is_an_error(self):
+        res = self.run_cli("--source", "no_such_source")
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("no stream matches", res.stderr)
+
+    def test_limit_must_be_positive(self):
+        self.assertEqual(self.run_cli("--limit", "0").returncode, 2)
+        self.assertEqual(self.run_cli("--limit", "3").returncode, 0)
+
     # MJPEG
     def test_mjpeg_healthy_endless_stream_is_ok_and_fast(self):
         self.check("mjpeg", self.http + "/healthy.mjpg", "TW", "ok", "JPEG frame", max_seconds=1)

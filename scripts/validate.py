@@ -10,12 +10,15 @@ Every result goes to the report file only, for a person to review.
 
 Outcomes in the report:
   ok                       answered correctly: HLS 2xx with an #EXTM3U playlist; MJPEG 2xx
-                           with a JPEG frame in the first bytes; MP4 2xx with an `ftyp` box
+                           with a JPEG frame in the first bytes; MP4 2xx with an `ftyp` box.
+                           It does not prove that live video plays: a finished recording, a
+                           frozen picture or a playlist with missing segments is also `ok`
   failed                   the server sent an HTTP response, but an error, an empty body or
                            the wrong content (e.g. Iowa DOT's 204 for a camera that is off)
   timeout                  no HTTP response in time (after one retry with a longer timeout)
   unreachable              no HTTP response: DNS, refused, reset, TLS handshake or garbled
-                           reply. A TLS certificate that fails verification is `failed`.
+                           reply. A TLS certificate that fails verification is `failed`,
+                           and so is a malformed URL.
   unreachable_from_runner  timeout or unreachable for a stream in a --regional country;
                            these feeds often time out outside Asia but play from there.
                            A real HTTP response (e.g. 404) from them is still `failed`.
@@ -29,7 +32,7 @@ Usage:
     python scripts/validate.py --shard 3/14 --dry-run        # Plan for one shard
     python scripts/validate.py --shard 3/14                  # Probe one shard
     python scripts/validate.py --type mjpeg --limit 5        # Small sample of one type
-    python scripts/validate.py --source vegvesen             # One source family
+    python scripts/validate.py --source vegvesen_video       # One source family
 """
 
 import argparse
@@ -58,6 +61,7 @@ CURL_TIMEOUT = 28
 # 91 bad certificate status (OCSP). A server-side fault, not a reachability problem.
 # (58 and 77 are about our own client cert / CA bundle, so they are not listed.)
 CURL_CERT_ERRORS = {51, 60, 83, 91}
+CURL_BAD_URL = 3  # malformed URL (e.g. a raw space): no request was sent
 USER_AGENT = "Live-Environment-Streams-validate/1.0"  # plain and honest, as PLAYBACK.md asks
 
 
@@ -86,6 +90,8 @@ def probe_hls(url: str, timeout: int) -> tuple[str, str]:
     code, http, body = curl(url, timeout, want_body=True)
     # curl prints 000 when no HTTP response arrived at all, whatever its exit code
     # (timeout, refused, TLS failure, garbled reply). Classify that before HTTP status.
+    if code == CURL_BAD_URL:
+        return "failed", "malformed URL"
     if code in CURL_CERT_ERRORS:
         return "failed", f"TLS certificate error (curl exit {code})"
     if http == "000" or not http.isdigit():
@@ -112,6 +118,8 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
         return "failed", f"HTTP {e.code}"
     except (socket.timeout, TimeoutError) as e:
         return "timeout", f"no HTTP response ({e})"
+    except http.client.InvalidURL:
+        return "failed", "malformed URL"
     except ssl.SSLCertVerificationError as e:
         return "failed", f"TLS certificate error ({e.verify_message or e})"
     except urllib.error.URLError as e:
@@ -184,6 +192,16 @@ def parse_shard(text: str) -> tuple[int, int]:
     return i, n
 
 
+def positive_int(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("use a whole number")
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
+
+
 def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list) -> str:
     lines = [
         f"## Stream validation: {meta['scope']}",
@@ -215,7 +233,7 @@ def main():
     parser.add_argument("--type", help="Only validate this url_type")
     parser.add_argument("--shard", type=parse_shard, metavar="I/N",
                         help="Only validate shard I of N (stable split by URL hash)")
-    parser.add_argument("--limit", type=int, help="Max streams to validate (after filters)")
+    parser.add_argument("--limit", type=positive_int, help="Max streams to validate (after filters)")
     parser.add_argument("--workers", type=int, default=8, help="Parallel probes (default 8)")
     parser.add_argument("--timeout", type=int, default=10, help="Per-probe timeout in seconds (retry uses double)")
     parser.add_argument("--regional", default=DEFAULT_REGIONAL,
@@ -228,7 +246,7 @@ def main():
 
     regional = {c.strip().upper() for c in args.regional.split(",") if c.strip()}
 
-    with open(args.input) as f:
+    with open(args.input, encoding="utf-8") as f:
         data = json.load(f)
     features = data["features"]
 
@@ -242,6 +260,8 @@ def main():
         if args.shard and shard_of(p.get("url", ""), args.shard[1]) != args.shard[0]:
             continue
         targets.append(feat)
+    if not targets:
+        parser.error("no stream matches these filters (source names are the keys of sources.json)")
     if args.limit:
         targets = targets[:args.limit]
 
@@ -291,14 +311,14 @@ def main():
     meta = {"scope": scope, "started": started, "checked": len(targets),
             "total": len(features), "regional": sorted(regional), "counts": dict(counts)}
     problems = [r for r in rows if r["outcome"] != "ok"]
-    with open(args.report, "w") as f:
+    with open(args.report, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "results": rows}, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
     md = summary_markdown(meta, counts, by_type, problems)
     print("\n" + md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(md)
     print(f"Report: {args.report}")
     print(f"{args.input} was not changed.")
