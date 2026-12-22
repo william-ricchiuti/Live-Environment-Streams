@@ -81,7 +81,10 @@ PUBLISHED_FAMILIES = {
     "ladotd_511": ("Louisiana DOTD (511LA)", ("dotd.la.gov",)),
     "deldot": ("DelDOT (Delaware Department of Transportation)", ("deldot.gov",)),
     "vegvesen_video": ("Statens vegvesen (NLOD)", ("kamera.vegvesen.no",)),
-    "tdx_city_cctv": ("Keelung City Government via TDX (OGDL-Taiwan-1.0)", ("cctv.klcg.gov.tw",)),
+    "tdx_city_cctv": (
+        "Department of Transportation, Keelung City Government, 2026, "
+        "CCTV static information (OGDL-Taiwan-1.0, https://data.gov.tw/en/license)",
+        ("cctv.klcg.gov.tw",)),
     "trafficvision": ("Department of Highways, Thailand", ("highwaytraffic.go.th",)),
     "hessen_mobil": ("Hessen Mobil", ("verkehrsservice.hessen.de",)),
     "atcs-bandung": ("Dinas Perhubungan Bandung (Indonesia)", ("bandung.go.id",)),

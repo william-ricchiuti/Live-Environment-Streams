@@ -13,8 +13,8 @@ the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). See [Known li
 Version 4.0.0 (2026-11-03) was a fresh export of the production camera pool; the corrections
 made since are in [`CHANGELOG.md`](CHANGELOG.md). We looked for each operator's terms (see
 [`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)): 5 of the 24 sources have an explicit licence or
-open-data terms. For the other 19 we found no reuse terms, and they are listed provisionally.
-That is not permission: check with the operator before you reuse the video. Only URLs with no
+open-data terms. The other 19 are listed provisionally: for 6 we found no reuse terms, for 12 we
+could not read the operator's own camera page, and Virginia is unclear. That is not permission: check with the operator before you reuse the video. Only URLs with no
 tokens or signatures are included. Not every URL plays from everywhere: Indonesian and Thai feeds often
 time out from North America or Europe, the 8 `mp4` entries are short clips the operator
 refreshes rather than live streams, and Seattle DOT cuts viewers off after about 190 s (see
@@ -32,7 +32,7 @@ Not all streams are equal. The schema includes fields that tell you exactly what
 | `last_verified` | When the production pipeline last recorded a successful validation (may be months old; see Known limitations) |
 | `resolution` | Probed video resolution where known (e.g. `1280x720`) |
 | `source_url_requires` | Special handling needed; always `null` in this release |
-| `attribution` | The credit the source operator asks for. Keep it when you republish |
+| `attribution` | Suggested credit for the operator; some licences require it (see [Attribution](#attribution)). Keep it when you republish |
 
 Unlike most webcam lists, `active` here is not a one-time HTTP 200 check. It means the camera is
 in the validated pool of a production streaming system that plays these feeds 24/7.
@@ -153,7 +153,7 @@ Each `Feature` in `streams.geojson`:
 | `status` | string | `active` |
 | `last_verified` | string/null | ISO 8601 UTC timestamp of the last recorded validation |
 | `source_url_requires` | null | Kept for compatibility; `null` for every stream in 4.0.0 |
-| `attribution` | string | Credit requested by the source operator |
+| `attribution` | string | Suggested credit for the operator |
 
 ### Environment values
 
@@ -185,21 +185,21 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Source | Streams | Operator | Licence / basis |
 |--------|--------:|----------|-----------------|
-| caltrans | 1,675 | California DOT | Public domain |
-| vdot | 1,174 | Virginia DOT | Public sector, no terms found |
+| caltrans | 1,675 | California DOT | Public domain in general |
+| vdot | 1,174 | Virginia DOT | Public sector, unclear (see review) |
 | mndot | 973 | Minnesota DOT | Public sector, no terms found |
 | iowa_dot | 543 | Iowa DOT | CC BY 4.0 |
 | mdsha | 404 | Maryland SHA (CHART) | MD iMAP open data |
 | seattle_sdot | 341 | Seattle DOT | Public sector, no terms found |
 | ladotd_511 | 330 | Louisiana DOTD | Public sector, no terms found |
 | deldot | 260 | Delaware DOT | Public sector, no terms found |
-| trafficvision | 155 | Thailand Department of Highways | Public sector, no terms found |
+| trafficvision | 155 | Thailand Department of Highways | Public sector, terms not read |
 | vegvesen_video | 106 | Statens vegvesen (Norway) | NLOD |
-| tdx_city_cctv | 63 | Keelung City via Taiwan TDX | OGDL-Taiwan 1.0 |
-| hessen_mobil | 8 | Hessen Mobil (Germany) | Public sector, no terms found |
-| 12 Indonesian city families (`atcs-*`, `cctv-*`) | 587 | City transport offices | Public sector, no terms found |
+| tdx_city_cctv | 63 | Keelung City, Taiwan | OGDL-Taiwan 1.0 (48 of 63 confirmed) |
+| hessen_mobil | 8 | Hessen Mobil (Germany) | Public sector, terms not read |
+| 12 Indonesian city families (`atcs-*`, `cctv-*`) | 587 | City transport offices | Public sector, no terms found (2) or not read (10) |
 
-Full per-source metadata (licence, attribution, terms URL, counts) is in `sources.json`.
+Full per-source metadata (licence, attribution, terms URL, what we found and when, counts) is in `sources.json`.
 Why each source is in or out: `SOURCES-REVIEW.md`.
 
 ## Country coverage
@@ -217,7 +217,10 @@ Why each source is in or out: `SOURCES-REVIEW.md`.
 
 - **Data** (`streams.geojson`, `data/`, `sources.json`): [CC BY 4.0](LICENSE). Credit
   "Live Environment Streams (William Ricchiuti)" **and** keep each stream's `attribution`
-  field. Some upstream licences (NLOD, CC BY 4.0, MD iMAP) require that operator credit.
+  field. Some upstream licences (NLOD, OGDL-Taiwan, CC BY 4.0, MD iMAP) require that operator credit.
+  CC BY 4.0 covers what this project adds: the selection, structure and labels. Camera names,
+  positions and URLs come from the operators, most of whom publish no reuse licence, and it
+  grants no right to the video.
 - **Scripts** (`scripts/`): [MIT](scripts/LICENSE).
 - **Citation:** see [`CITATION.cff`](CITATION.cff), or use GitHub's "Cite this repository" button.
 
@@ -226,7 +229,8 @@ Why each source is in or out: `SOURCES-REVIEW.md`.
 When you republish or display these streams, credit the operator given in each feature's
 `attribution` field. Licences that require it:
 - **Statens vegvesen:** NLOD. Cite Statens vegvesen as the source.
-- **Taiwan TDX / Keelung City Government:** Open Government Data License v1.0. Name the data provider.
+- **Keelung City Government (Taiwan):** Open Government Data License v1.0. Give the provider, year,
+  dataset and licence link, as the `attribution` field does.
 - **Iowa DOT:** CC BY 4.0. Credit the Iowa Department of Transportation.
 - **Maryland:** MD iMAP. Derived data must credit the State of Maryland.
 
@@ -266,7 +270,7 @@ workflow artifact for review.
 ## Known limitations
 
 1. **Mostly traffic cameras, mostly the US.** Only reviewed sources are listed: 5 of the 24
-   have explicit licence or open-data terms, and 19 are public-sector feeds with no terms found,
+   have explicit licence or open-data terms, and 19 are public-sector feeds with no known reuse terms,
    listed provisionally (see 4). Scenic networks and the opencctv aggregator were dropped because
    their terms do not allow listing them, so Korea, Europe
    (apart from Norway and Hesse) and most scenic views are gone for now.

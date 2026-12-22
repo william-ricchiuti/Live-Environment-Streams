@@ -7,7 +7,7 @@ Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learnin
 
 ## What changed in 4.0.0
 - No SkylineWebcams, YouTube or HTML-page URLs. Every `url` is a direct stream.
-- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 24 have explicit licence or open-data terms; 19 are public-sector feeds with no terms found, listed provisionally. That is not permission to reuse the video. No token or signed URLs.
+- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 24 have explicit licence or open-data terms; 19 are public-sector feeds with no known reuse terms, listed provisionally (`terms_result` in `sources.json` says why). That is not permission to reuse the video. No token or signed URLs.
 - New `attribution` property; new `url_type` values `mjpeg` and `mp4`.
 
 ## Direct download (no clone)
@@ -21,7 +21,7 @@ Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_
 https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/PLAYBACK.md
 
 ## Licence
-Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep each feature's `attribution`. Scripts: MIT.
+Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep each feature's `attribution`. CC BY 4.0 covers what this project adds: the selection, structure and labels. It grants no right to the operators' data or video. Scripts: MIT.
 
 ## Recommended filter
 
@@ -58,27 +58,27 @@ Each Feature:
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
-  - `attribution` (string): Credit requested by the operator. Keep it when republishing.
+  - `attribution` (string): Suggested credit for the operator; some licences require it. Keep it when republishing.
 
 ## Source Family Index
 
 | source_family | Operator | Streams | License |
 |---------------|----------|---------|---------|
-| caltrans | California DOT | 1,675 | public domain |
-| vdot | Virginia DOT | 1,174 | public sector, no terms found |
+| caltrans | California DOT | 1,675 | public domain in general |
+| vdot | Virginia DOT | 1,174 | public sector, unclear |
 | mndot | Minnesota DOT | 973 | public sector, no terms found |
 | iowa_dot | Iowa DOT | 543 | CC BY 4.0 |
 | mdsha | Maryland SHA | 404 | MD iMAP open data (credit State of Maryland) |
 | seattle_sdot | Seattle DOT | 341 | public sector, no terms found |
 | ladotd_511 | Louisiana DOTD | 330 | public sector, no terms found |
 | deldot | Delaware DOT | 260 | public sector, no terms found |
-| trafficvision | Thailand Dept. of Highways | 155 | public sector, no terms found |
+| trafficvision | Thailand Dept. of Highways | 155 | public sector, terms not read |
 | vegvesen_video | Statens vegvesen (Norway) | 106 | NLOD |
-| tdx_city_cctv | Keelung City via Taiwan TDX | 63 | OGDL-Taiwan 1.0 |
-| hessen_mobil | Hessen Mobil (Germany) | 8 | public sector, no terms found |
-| atcs-* / cctv-* | Indonesian city transport offices (12 families) | 587 | public sector, no terms found |
+| tdx_city_cctv | Keelung City, Taiwan | 63 | OGDL-Taiwan 1.0 (48 of 63 confirmed) |
+| hessen_mobil | Hessen Mobil (Germany) | 8 | public sector, terms not read |
+| atcs-* / cctv-* | Indonesian city transport offices (12 families) | 587 | public sector, no terms found (2) or not read (10) |
 
-Full metadata in `sources.json` (license, attribution, terms_url, stream/active counts).
+Full metadata in `sources.json` (license, attribution, terms_url, terms_result, terms_checked, stream/active counts).
 
 ## Agent query patterns
 
@@ -86,7 +86,7 @@ Full metadata in `sources.json` (license, attribution, terms_url, stream/active 
 2. **Coordinates are camera-level for 95% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).
-5. **Keep attribution.** Each feature's `attribution` is the credit its operator asks for.
+5. **Keep attribution.** Each feature's `attribution` is the suggested credit for its operator, and some licences require it.
 
 ## Quick recipes
 

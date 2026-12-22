@@ -8,6 +8,14 @@
   wrong. The terms are quoted in `SOURCES-REVIEW.md`, and the export script now excludes both.
 
 ### Changed
+- **Licence notes corrected.** The Taiwan link pointed to a railway dataset; it now points to
+  Keelung City's camera dataset, and the credit has the parts its licence asks for. Iowa and
+  Norway cite the page that carries the licence. California is "public domain in general".
+  Virginia is marked unclear, because VDOT uses user agreements for its other video feeds. Sources
+  whose own page we could not read now say so instead of "no terms found".
+- `sources.json` has `terms_result` and `terms_checked`, and `terms_url` is `null` where there is no
+  terms page to link.
+- `attribution` is described as a suggested credit, and the CC BY 4.0 scope is stated.
 - `scripts/validate.py` is report only: it no longer writes `streams.geojson` (it used to mark
   failures `deprecated` and re-stamp `last_verified` on every probe, pass or fail). Results go
   to `validation-report.json`. HLS probes require an `#EXTM3U` playlist. MJPEG and MP4

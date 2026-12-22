@@ -5,15 +5,17 @@ source: may its public stream URL, camera name and coordinates be listed in a
 public GeoJSON file? This is a good-faith review of each operator's published
 terms. It is not legal advice.
 
-**Rule:** a source is published only if it is cleared. Anything we could not
-clear is left out. `scripts/export_from_sqlite.py` enforces this with an
+**Rule:** a source is published only if it is on the list below. `scripts/export_from_sqlite.py` enforces this with an
 allowlist, so a source nobody has reviewed is never exported.
 
 Verdicts:
 - **Cleared:** an explicit open licence or public-domain statement.
-- **Cleared (provisional):** a public-sector operator that publishes the feed
-  for the public, with no terms found either way. These rest on finding no
-  restriction. If an operator objects, we remove it.
+- **Provisional:** a public-sector operator that publishes the feed for the
+  public, where we found no reuse terms. That is not permission. If an operator
+  objects, we remove it.
+- **Provisional, not read:** the same, but we could not read the operator's own
+  camera page, so terms may exist. `sources.json` gives the result and the date
+  for every source (`terms_result`, `terms_checked`).
 - **Excluded:** the terms forbid listing or redistribution, the content is
   commercial or re-hosted, or we could not clear it.
 
@@ -27,19 +29,20 @@ written permission. The two sources are now excluded and their rows removed.
 
 | Family | Operator | Verdict | Licence / basis | Attribution | Terms read |
 |---|---|---|---|---|---|
-| `caltrans` (incl. district and OpenTrafficCamMap rows) | Caltrans | Cleared | Caltrans Conditions of Use: site information is public domain | Caltrans | https://dot.ca.gov/conditions-of-use |
-| `iowa_dot` | Iowa DOT | Cleared | Open-data camera dataset listed as CC BY 4.0 | Iowa Department of Transportation | https://iowadot.gov/policies-statements/terms-use |
-| `mdsha` | MDOT SHA (CHART) | Cleared | MD iMAP: free redistribution, derived data must credit the State | State of Maryland | https://catalog.data.gov/dataset/md-imap-maryland-traffic-cameras-traffic-cameras |
-| `vegvesen_video` | Statens vegvesen | Cleared | NLOD (Norwegian Licence for Open Government Data) | Statens vegvesen | https://dataut.vegvesen.no/en/dataset/webkamera |
-| `tdx_city_cctv` | Keelung City Government via TDX | Cleared | Open Government Data License v1.0 (Taiwan), as listed for TDX datasets | Keelung City Government via TDX | https://data.gov.tw/en/datasets/161157 |
-| `vdot` | Virginia DOT | Cleared (provisional) | No current terms found; a 2001 VDOT policy asks for VDOT credit | VDOT | https://511.vdot.virginia.gov/ |
-| `mndot` | MnDOT | Cleared (provisional) | No terms found | MnDOT | https://511mn.org |
-| `seattle_sdot` | Seattle DOT | Cleared (provisional) | City open-data camera layer, licence not specified | City of Seattle DOT | Seattle open-data portal |
-| `ladotd_511` | Louisiana DOTD | Cleared (provisional) | 511LA disclaimer covers only accuracy | Louisiana DOTD (511LA) | https://511la.org/about/disclaimer |
-| `deldot` | DelDOT | Cleared (provisional) | No terms found | DelDOT | https://deldot.gov |
-| `trafficvision` | Thailand Department of Highways | Cleared (provisional) | No terms found | Department of Highways, Thailand | https://www.highwaytraffic.go.th |
-| `hessen_mobil` (was mislabelled `autobahn_nrw`) | Hessen Mobil | Cleared (provisional) | No licence found; site was unreadable (TLS error) | Hessen Mobil | https://www.verkehrsservice.hessen.de |
-| `atcs-*`, `cctv-*` (Indonesian cities) | Municipal transport offices (Dinas Perhubungan) | Cleared (provisional) | Published for the public, no terms found | Dinas Perhubungan of the city | none found |
+| `caltrans` (incl. district and OpenTrafficCamMap rows) | Caltrans | Cleared | Caltrans Conditions of Use: site information is public domain "in general", "unless otherwise indicated". The camera page also prohibits "usage that risks degrading the availability of the CCTV streaming service" | Caltrans | https://dot.ca.gov/conditions-of-use, https://cwwp2.dot.ca.gov/closed-circuit-television-cameras.html |
+| `iowa_dot` | Iowa DOT | Cleared | "Traffic Cameras" open dataset, CC BY 4.0, which includes the video URLs | Iowa Department of Transportation | https://data.iowadot.gov/datasets/c4063f200a7b4da5826e2ac86c677cf5_0/about |
+| `mdsha` | MDOT SHA (CHART) | Cleared | MD iMAP: free redistribution if the metadata entry is kept; derived data must credit the State | State of Maryland | https://catalog.data.gov/dataset/md-imap-maryland-traffic-cameras-traffic-cameras |
+| `vegvesen_video` | Statens vegvesen | Cleared | NLOD (Norwegian Licence for Open Government Data), for the DATEX service that publishes the cameras. Video is not named | Statens vegvesen | https://www.vegvesen.no/en/fag/technology/open-data/a-selection-of-open-data/what-is-datex/, https://dataut.vegvesen.no/en/dataset/webkamera |
+| `tdx_city_cctv` | Keelung City Government | Cleared (48 of 63) | Open Government Data License v1.0 (Taiwan), for the city's "CCTV static information" dataset. 48 of the 63 streams are in it; the other 15 are provisional | Department of Transportation, Keelung City Government, with year, dataset and licence link | https://data.gov.tw/en/datasets/59458 |
+| `vdot` | Virginia DOT | Provisional, unclear | No terms on the 511 site; a 2001 VDOT policy asks for VDOT credit. VDOT gives out its subscription and API video feeds under user agreements. We don't know whether those reach these public URLs, and could not read VDOT's current media page | VDOT | https://511.vdot.virginia.gov/, https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm, https://rm3p.ritis.org/resources/ |
+| `mndot` | MnDOT | Provisional | No camera-video terms found. The 511 data feeds have terms, which don't mention cameras | MnDOT | https://511mn.org, http://www.dot.state.mn.us/metro/developer.html |
+| `seattle_sdot` | Seattle DOT | Provisional | City open-data camera layer, accuracy disclaimer only | City of Seattle DOT | https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::traffic-cameras |
+| `ladotd_511` | Louisiana DOTD | Provisional | 511LA disclaimer covers only accuracy | Louisiana DOTD (511LA) | https://511la.org/about/disclaimer |
+| `deldot` | DelDOT | Provisional | Policy page covers privacy only; no reuse terms found | DelDOT | https://deldot.gov/About/policy/index.shtml?dc=privacypolicy |
+| `trafficvision` | Thailand Department of Highways | Provisional, not read | We could not read the camera site's terms | Department of Highways, Thailand | none |
+| `hessen_mobil` (was mislabelled `autobahn_nrw`) | Hessen Mobil | Provisional, not read | We could not read the camera site's terms | Hessen Mobil | none |
+| `cctv-jogjakota`, `atcs-palembang` | City of Yogyakarta, City of Palembang | Provisional | The city's camera portal shows no terms | Dinas Perhubungan of the city | the two portals |
+| the other `atcs-*`, `cctv-*` (10 Indonesian cities) | Municipal transport offices (Dinas Perhubungan) | Provisional, not read | A search found no terms, but the city's own camera portal has not been read | Dinas Perhubungan of the city | none |
 
 Every published family has a fixed list of its own stream hosts in the export script. Rows
 outside it are left out: 107 rows in all. That covers `atcs-surakarta` and

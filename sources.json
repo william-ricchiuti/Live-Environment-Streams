@@ -3,7 +3,7 @@
     "full_name": "California Department of Transportation (Caltrans)",
     "country": "US",
     "license_type": "public_domain",
-    "license": "Caltrans Conditions of Use (public domain)",
+    "license": "Caltrans Conditions of Use (public domain in general, unless otherwise indicated)",
     "attribution": "Caltrans (California Department of Transportation)",
     "url_types": [
       "hls"
@@ -11,25 +11,29 @@
     "refresh_method": "static",
     "website": "https://cwwp2.dot.ca.gov",
     "terms_url": "https://dot.ca.gov/conditions-of-use",
+    "terms_result": "permits",
+    "terms_checked": "2026-12-22",
     "stream_count": 1675,
     "active_count": 1675,
-    "notes": "CCTV streams from Caltrans CWWP2. Includes rows previously labelled Caltrans_D01..D12 and OpenTrafficCamMap."
+    "notes": "Conditions of Use: site information is in the public domain \"in general\", \"unless otherwise indicated\". Camera video is not named. The camera page (https://cwwp2.dot.ca.gov/closed-circuit-television-cameras.html) adds: \"Usage that risks degrading the availability of the CCTV streaming service is prohibited.\""
   },
   "vdot": {
     "full_name": "Virginia Department of Transportation",
     "country": "US",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "none found; user agreements exist for other VDOT video feeds",
     "attribution": "VDOT (Virginia Department of Transportation)",
     "url_types": [
       "hls"
     ],
     "refresh_method": "static",
     "website": "https://511.vdot.virginia.gov",
-    "terms_url": "https://511.vdot.virginia.gov",
+    "terms_url": null,
+    "terms_result": "unclear",
+    "terms_checked": "2026-12-22",
     "stream_count": 1174,
     "active_count": 1174,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Credit VDOT."
+    "notes": "No reuse terms on 511.vdot.virginia.gov. VDOT does hand out its subscription and API video feeds under user agreements (https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm, https://rm3p.ritis.org/resources/). Whether those reach these public URLs is not known, and VDOT's current media page has not been read. Credit VDOT."
   },
   "mndot": {
     "full_name": "Minnesota Department of Transportation",
@@ -42,10 +46,12 @@
     ],
     "refresh_method": "static",
     "website": "https://511mn.org",
-    "terms_url": "https://511mn.org",
+    "terms_url": null,
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 973,
     "active_count": 973,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md)."
+    "notes": "No camera-video terms found on 511mn.org. MnDOT does publish terms for its 511 data feeds (http://www.dot.state.mn.us/metro/developer.html); they do not mention cameras."
   },
   "iowa_dot": {
     "full_name": "Iowa Department of Transportation",
@@ -58,10 +64,12 @@
     ],
     "refresh_method": "static",
     "website": "https://www.511ia.org",
-    "terms_url": "https://iowadot.gov/policies-statements/terms-use",
+    "terms_url": "https://data.iowadot.gov/datasets/c4063f200a7b4da5826e2ac86c677cf5_0/about",
+    "terms_result": "permits",
+    "terms_checked": "2026-12-22",
     "stream_count": 543,
     "active_count": 543,
-    "notes": "Use under the open-data dataset licence; the website itself has separate terms."
+    "notes": "The \"Traffic Cameras\" dataset is CC BY 4.0 and includes the \"motion video URL where available\". The Iowa DOT website itself has separate terms."
   },
   "mdsha": {
     "full_name": "Maryland DOT State Highway Administration (CHART)",
@@ -75,9 +83,11 @@
     "refresh_method": "static",
     "website": "https://chart.maryland.gov",
     "terms_url": "https://catalog.data.gov/dataset/md-imap-maryland-traffic-cameras-traffic-cameras",
+    "terms_result": "permits",
+    "terms_checked": "2026-12-22",
     "stream_count": 404,
     "active_count": 404,
-    "notes": "Derived data must credit the State of Maryland."
+    "notes": "May be distributed freely if the metadata entry is not modified or deleted. Derived data must credit the State of Maryland. Covers the locations and feed links; footage is not mentioned."
   },
   "seattle_sdot": {
     "full_name": "Seattle Department of Transportation",
@@ -90,10 +100,12 @@
     ],
     "refresh_method": "static",
     "website": "https://web.seattle.gov/travelers/",
-    "terms_url": "https://data.seattle.gov",
+    "terms_url": "https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::traffic-cameras",
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 341,
     "active_count": 341,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md)."
+    "notes": "The open-data camera layer carries only an accuracy disclaimer. No reuse terms found."
   },
   "ladotd_511": {
     "full_name": "Louisiana Department of Transportation and Development (511LA)",
@@ -107,9 +119,11 @@
     "refresh_method": "static",
     "website": "https://www.511la.org",
     "terms_url": "https://511la.org/about/disclaimer",
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 330,
     "active_count": 330,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Includes rows previously labelled ladot, ladot_probe and Louisiana_DOT."
+    "notes": "The disclaimer covers accuracy only. Includes rows previously labelled ladot, ladot_probe and Louisiana_DOT."
   },
   "deldot": {
     "full_name": "Delaware Department of Transportation",
@@ -122,32 +136,36 @@
     ],
     "refresh_method": "static",
     "website": "https://deldot.gov",
-    "terms_url": "https://deldot.gov",
+    "terms_url": "https://deldot.gov/About/policy/index.shtml?dc=privacypolicy",
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 260,
     "active_count": 260,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md)."
+    "notes": "The policy page covers privacy and monitoring only. No reuse terms found."
   },
   "trafficvision": {
     "full_name": "Thailand Department of Highways",
     "country": "TH",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Department of Highways, Thailand",
     "url_types": [
       "hls"
     ],
     "refresh_method": "static",
     "website": "https://www.highwaytraffic.go.th",
-    "terms_url": "https://www.highwaytraffic.go.th",
+    "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 155,
     "active_count": 155,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Asia."
+    "notes": "The camera site's own terms could not be read (https://www.highwaytraffic.go.th). Feeds can be slow or unreachable from outside Asia."
   },
   "atcs-denpasar": {
     "full_name": "Denpasar city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Denpasar (Indonesia)",
     "url_types": [
       "hls"
@@ -155,9 +173,11 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 153,
     "active_count": 153,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "vegvesen_video": {
     "full_name": "Statens vegvesen (Norwegian Public Roads Administration)",
@@ -170,10 +190,12 @@
     ],
     "refresh_method": "static",
     "website": "https://www.vegvesen.no",
-    "terms_url": "https://dataut.vegvesen.no/en/dataset/webkamera",
+    "terms_url": "https://www.vegvesen.no/en/fag/technology/open-data/a-selection-of-open-data/what-is-datex/",
+    "terms_result": "permits",
+    "terms_checked": "2026-12-22",
     "stream_count": 106,
     "active_count": 106,
-    "notes": "Cite Statens vegvesen as the source."
+    "notes": "NLOD covers the DATEX service that publishes the cameras; the camera dataset is https://dataut.vegvesen.no/en/dataset/webkamera. Neither page names video. Cite the Norwegian Public Roads Administration (Statens vegvesen) as the source."
   },
   "cctv-jogjakota": {
     "full_name": "Kota Yogyakarta city transport office (Dinas Perhubungan), Indonesia",
@@ -187,15 +209,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 87,
     "active_count": 87,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "The city's camera portal shows no terms. Feeds can be slow or unreachable from outside Indonesia."
   },
   "atcs-pekanbaru": {
     "full_name": "Pekanbaru city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Pekanbaru (Indonesia)",
     "url_types": [
       "hls"
@@ -203,31 +227,35 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 75,
     "active_count": 75,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "tdx_city_cctv": {
     "full_name": "Keelung City Government via Taiwan TDX",
     "country": "TW",
     "license_type": "open_data",
     "license": "Open Government Data License v1.0 (Taiwan)",
-    "attribution": "Keelung City Government via TDX (OGDL-Taiwan-1.0)",
+    "attribution": "Department of Transportation, Keelung City Government, 2026, CCTV static information (OGDL-Taiwan-1.0, https://data.gov.tw/en/license)",
     "url_types": [
       "mjpeg"
     ],
     "refresh_method": "static",
     "website": "https://tdx.transportdata.tw",
-    "terms_url": "https://data.gov.tw/en/datasets/161157",
+    "terms_url": "https://data.gov.tw/en/datasets/59458",
+    "terms_result": "permits",
+    "terms_checked": "2026-12-22",
     "stream_count": 63,
     "active_count": 63,
-    "notes": "MJPEG streams (url_type mjpeg). Licence as listed for TDX datasets on data.gov.tw."
+    "notes": "MJPEG streams (url_type mjpeg). Keelung City's \"CCTV static information\" dataset. 48 of the 63 streams were found in it on 2026-12-22; the other 15 were not. The licence requires the credit in full."
   },
   "atcs-cianjur": {
     "full_name": "Cianjur city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Cianjur (Indonesia)",
     "url_types": [
       "hls"
@@ -235,15 +263,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 56,
     "active_count": 56,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "cctv-magelang": {
     "full_name": "Magelang city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Magelang (Indonesia)",
     "url_types": [
       "hls"
@@ -251,15 +281,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 45,
     "active_count": 45,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "cctv-wonosobo": {
     "full_name": "Wonosobo city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Wonosobo (Indonesia)",
     "url_types": [
       "hls"
@@ -267,15 +299,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 41,
     "active_count": 41,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "atcs-bandung": {
     "full_name": "Bandung city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Bandung (Indonesia)",
     "url_types": [
       "hls"
@@ -283,9 +317,11 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 36,
     "active_count": 36,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "atcs-palembang": {
     "full_name": "Palembang city transport office (Dinas Perhubungan), Indonesia",
@@ -299,15 +335,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "none_found",
+    "terms_checked": "2026-12-22",
     "stream_count": 31,
     "active_count": 31,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "The city's camera portal shows no terms. Feeds can be slow or unreachable from outside Indonesia."
   },
   "cctv-kebumen": {
     "full_name": "Kebumen city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Kebumen (Indonesia)",
     "url_types": [
       "hls"
@@ -315,15 +353,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 24,
     "active_count": 24,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "cctv-cirebon": {
     "full_name": "Cirebon city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Cirebon (Indonesia)",
     "url_types": [
       "hls"
@@ -331,15 +371,17 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 18,
     "active_count": 18,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "atcs-tasikmalaya": {
     "full_name": "Tasikmalaya city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Tasikmalaya (Indonesia)",
     "url_types": [
       "hls"
@@ -347,31 +389,35 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 14,
     "active_count": 14,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "hessen_mobil": {
     "full_name": "Hessen Mobil (Hesse road authority)",
     "country": "DE",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Hessen Mobil",
     "url_types": [
       "mp4"
     ],
     "refresh_method": "static",
     "website": "https://www.verkehrsservice.hessen.de",
-    "terms_url": "https://www.verkehrsservice.hessen.de",
+    "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 8,
     "active_count": 8,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Short MP4 clips refreshed by the operator (url_type mp4). Previously mislabelled autobahn_nrw."
+    "notes": "The camera site's terms could not be read. Short MP4 clips refreshed by the operator (url_type mp4). Previously mislabelled autobahn_nrw."
   },
   "cctv-padang": {
     "full_name": "Padang city transport office (Dinas Perhubungan), Indonesia",
     "country": "ID",
     "license_type": "public_sector_unspecified",
-    "license": "none found",
+    "license": "not known",
     "attribution": "Dinas Perhubungan Padang (Indonesia)",
     "url_types": [
       "hls"
@@ -379,8 +425,10 @@
     "refresh_method": "static",
     "website": null,
     "terms_url": null,
+    "terms_result": "not_read",
+    "terms_checked": "2026-12-22",
     "stream_count": 7,
     "active_count": 7,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
+    "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   }
 }

@@ -83,6 +83,8 @@ Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjp
 
 ## Being a good client
 
+- California: Caltrans prohibits use "that risks degrading the availability of the CCTV streaming
+  service". Don't pull many of its cameras at once.
 - Keep one connection per camera. Don't reconnect in a loop to extend a session an operator
   limits (see Seattle above).
 - Send a plain, honest User-Agent.
