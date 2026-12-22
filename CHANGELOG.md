@@ -67,11 +67,14 @@
   `/token=…/`-style path segments are rejected.
 - `regenerate_country_files.py` builds the new files before it replaces `data/`.
 - Files are read and written as UTF-8 on every system.
+- `PLAYBACK.md`: every command has a timeout; the MJPEG section covers an ffmpeg bug that makes
+  recordings too fast; the notes on `-re`, `-reconnect` and frozen pictures are corrected.
+- The README's code blocks run in the order they appear, and it says where the undated cameras are.
 
 ### Housekeeping
 - `scripts/geocode_swc.py` is gone; its source was retired in 4.0.0.
-- 2.0.0 removed 62 `wzmedia.dot.ca.gov` URLs that answered 403. 59 of them came back in 4.0.0,
-  after the production pipeline had validated them again.
+- 2.0.0 removed 62 `wzmedia.dot.ca.gov` URLs that answered 403. 59 of them are back (one
+  since 3.0.0, the rest since 4.0.0), after the production pipeline had validated them again.
 
 ## [4.0.0] - 2026-11-03
 

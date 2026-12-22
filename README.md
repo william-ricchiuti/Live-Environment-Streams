@@ -1,24 +1,40 @@
 # Live Environment Streams
 
-A curated, agent-optimized GeoJSON dataset of public live camera streams, mostly from road
-authorities, in the US, Indonesia, Thailand, Norway, Taiwan and Germany.
+A curated GeoJSON dataset of public live camera streams, mostly from road authorities, in the US,
+Indonesia, Thailand, Norway, Taiwan and Germany, with a guide for AI agents in
+[`llms.txt`](llms.txt).
 Originally created to power [twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive).
 
 **6,619 streams · 6 countries · 24 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
 
 **Data freshness:** exported 2026-11-03 from the production camera pool. Every stream was in
 the validated pool on that date, but 1,308 of the 6,619 have no `last_verified` timestamp, and
-the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). See [Known limitations](#known-limitations).
+the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). Nearly all the missing ones are
+in Virginia (1,052 of 1,174) and Maryland (254 of 404). See [Known limitations](#known-limitations).
 
 Version 4.0.0 (2026-11-03) was a fresh export of the production camera pool; the corrections
 made since are in [`CHANGELOG.md`](CHANGELOG.md). We looked for each operator's terms (see
 [`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)): 5 of the 24 sources have an explicit licence or
 open-data terms. The other 19 are listed provisionally: for 6 we found no reuse terms, for 12 we
-could not read the operator's own camera page, and Virginia is unclear. That is not permission: check with the operator before you reuse the video. Only URLs with no
-tokens or signatures are included. Not every URL plays from everywhere: Indonesian and Thai feeds often
-time out from North America or Europe, the 8 `mp4` entries are short clips the operator
+could not read the operator's own camera page, and Virginia is unclear. That is not permission:
+check with the operator before you reuse the video. Only URLs with no tokens or signatures are
+included. Not every URL plays from everywhere: Indonesian and Thai feeds often time out from North America or Europe, the 8 `mp4` entries are short clips the operator
 refreshes rather than live streams, and Seattle DOT cuts viewers off after about 190 s (see
 [`PLAYBACK.md`](PLAYBACK.md)). SkylineWebcams and YouTube are gone. See [`CHANGELOG.md`](CHANGELOG.md).
+
+## Quick start (no clone needed)
+
+```python
+import json, urllib.request
+
+URL = "https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson"
+streams = json.load(urllib.request.urlopen(URL))["features"]
+
+# One country only (smaller download): https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/NO.json
+```
+
+To pin a version, put a release tag in the URL instead of `main`. Don't pin `v4.0.0`: it still
+lists the 283 Hawaii and Salatiga streams removed since (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Data quality
 
@@ -37,7 +53,8 @@ Not all streams are equal. The schema includes fields that tell you exactly what
 Unlike most webcam lists, `active` here is not a one-time HTTP 200 check. It means the camera is
 in the validated pool of a production streaming system that plays these feeds 24/7.
 
-**Recommended query for agent pipelines.** This returns direct video URLs with camera-level positions:
+**Recommended query for agent pipelines.** With `streams` loaded as in the quick start, this returns
+direct video URLs with camera-level positions:
 
 ```python
 usable = [
@@ -50,6 +67,9 @@ usable = [
 # (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
+To leave out cameras with no recent check, also require `last_verified` (an ISO date, so
+`f["properties"]["last_verified"] and f["properties"]["last_verified"] >= "2026-08-05"` works).
+
 Add `"mjpeg"` and `"mp4"` to the `url_type` filter if your pipeline handles them
 (for MJPEG, `ffprobe -f mpjpeg <url>`).
 
@@ -57,30 +77,14 @@ Add `"mjpeg"` and `"mp4"` to the `url_type` filter if your pipeline handles them
 HLS and MJPEG flowing, how to tell a frozen feed from a slow one, and known operator limits
 (for example, Seattle DOT ends every viewer session after about 190 s).
 
-## Quick start (no clone needed)
-
-```python
-import json, urllib.request
-
-URL = "https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson"
-streams = json.load(urllib.request.urlopen(URL))["features"]
-
-# One country only (smaller download): https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/NO.json
-```
-
-To pin a version, put a release tag in the URL instead of `main`. Don't pin `v4.0.0`: it still
-lists the 283 Hawaii and Salatiga streams removed since (see [`CHANGELOG.md`](CHANGELOG.md)).
-
 ## Usage
 
+With `streams` loaded as in the quick start (or from a clone, with
+`json.load(open("streams.geojson", encoding="utf-8"))["features"]`):
+
 ```python
-import json
 import random
 
-with open("streams.geojson", "r") as f:
-    data = json.load(f)
-
-streams = data["features"]
 selected = random.choice(streams)
 props = selected["properties"]
 coords = selected["geometry"]["coordinates"]

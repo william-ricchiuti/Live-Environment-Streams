@@ -17,7 +17,7 @@ Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learnin
 - To pin a version, replace `main` with a release tag. Don't pin `v4.0.0`: it still lists 283 streams removed since for licence reasons.
 
 ## Playback
-Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, wall-clock timestamps for MJPEG, detect frozen pictures by frame progress, and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
+Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, always set `-rw_timeout`, use wall-clock timestamps for MJPEG, detect a frozen picture by comparing frames (not by counting them), and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
 https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/PLAYBACK.md
 
 ## Licence
@@ -26,6 +26,10 @@ Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep 
 ## Recommended filter
 
 ```python
+import json, urllib.request
+URL = "https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson"
+streams = json.load(urllib.request.urlopen(URL))["features"]
+
 usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
@@ -91,6 +95,7 @@ Full metadata in `sources.json` (license, attribution, terms_url, terms_result, 
 ## Quick recipes
 
 ```python
+# `streams` as loaded under "Recommended filter"
 # HD streams for vision pipelines
 hd = [f for f in streams if f["properties"]["resolution"]
       and int(f["properties"]["resolution"].split("x")[1]) >= 720]
