@@ -5,3 +5,6 @@ __pycache__/
 *.tmp
 *.log
 validation-report.json
+*.db
+*.sqlite
+*.sqlite3

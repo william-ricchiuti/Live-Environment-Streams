@@ -7,17 +7,21 @@ Notes are dated where they describe an operator's behaviour, because operators c
 
 ## HLS (`url_type: hls`)
 
-**Don't use `-re` on a live input.** `-re` means "read at native frame rate" and gives ffmpeg
-no catch-up allowance. A live camera already arrives in real time, and the startup cost
-(connect, probe, first segment: 4–23 s on some highway cameras) is then carried for the
-whole session. Use instead (ffmpeg ≥ 6.1):
+**Don't use `-re` on a live input.** `-re` means "read at native frame rate" and keeps
+only about half a second in hand. A live camera already arrives in real time, so every slow
+segment fetch becomes a gap. Use instead (ffmpeg ≥ 6.1):
 
 ```bash
 ffmpeg -readrate 1.0 -readrate_initial_burst 30 \
-       -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 \
+       -rw_timeout 15000000 \
        -i "<url>" ...
 ```
 
+- **Always set a timeout.** Without `-rw_timeout` (in microseconds; this is 15 s), ffmpeg waits as
+  long as a silent server does, with no error.
+- ffmpeg's `-reconnect…` options do not re-request HLS playlists or segments that fail. (`-seg_max_retry`
+  does, for segments.) When ffmpeg exits, start it again from your own loop, with a pause between
+  tries. Don't rely on the exit code: ffmpeg can end with 0 after a timeout.
 - `-readrate_initial_burst N` is not a startup budget. It lets ffmpeg read up to N seconds
   ahead of real time for the whole session. With 30 the reader is a segment or two ahead
   when the next segment fetch starts. With 5 it is not, and every fetch (2.7–6 s on the Thai
@@ -40,8 +44,18 @@ MJPEG carries no timestamps. Stamp frames on arrival and don't pace the input:
 
 ```bash
 ffmpeg -use_wallclock_as_timestamps 1 -fflags +genpts+discardcorrupt \
-       -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 \
+       -rw_timeout 15000000 -reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5 \
        -thread_queue_size 512 -i "<url>" ...
+```
+
+**If a recording plays too fast, it is an ffmpeg bug**
+([ticket 11268](https://ffmpeg.org/pipermail/ffmpeg-trac/2025-July/074014.html)): some versions, 6.1.1 (Ubuntu 24.04) among
+them, treat every MJPEG stream as 25 frames a second when they re-encode it. 11 s of a camera that
+sends 5 frames a second became 2.2 s in our test. FFmpeg's changelog lists the fix in 6.1.3 and
+7.1.2. On an older version, add this before the output file:
+
+```bash
+-vf "setpts=(RTCTIME-RTCSTART)/(TB*1000000)" -fps_mode vfr
 ```
 
 Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjpeg`). If
@@ -50,9 +64,10 @@ Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjp
 ## Telling a dead feed from a slow one
 
 - **The picture can stop while the connection stays open.** HTTP keeps answering, segments
-  may keep arriving, but the frame stops changing. Watch frame progress (or a frame hash),
-  not the socket. Production gives a new source 60 s to start, then drops it when its frame
-  count has not moved for 45 s.
+  may keep arriving, but the frame stops changing. Watch the frames, not the
+  socket. Two faults need two checks. Frames stop arriving: count them (production gives a new
+  source 60 s to start, then drops it when the count has not moved for 45 s). The same picture
+  repeats: the count keeps rising, so compare frame hashes or use ffmpeg's `freezedetect` filter.
 - **Freezes are normal at a low rate.** Across the pool, a few cameras freeze each day.
   Count freezes per camera before you blame a source.
 - **Regional reachability.** Indonesian and Thai hosts are often slow or time out from North
@@ -64,7 +79,7 @@ Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjp
 | Source | Behaviour | Since |
 |---|---|---|
 | `seattle_sdot` | Video edge answers HTTP 403 to every viewer after ~190 s (reproduced from two networks). Plan visits under ~3 min; it is the operator's limit, not a broken camera. | 2026-11 |
-| `hessen_mobil` | The operator's website had a TLS error when we reviewed its terms; the streams themselves play. | 2026-11 |
+| `hessen_mobil` | We could not read the operator's terms (TLS error); the streams themselves played. | 2026-11 |
 | ALDOT (not listed) | Streams are FairPlay `SAMPLE-AES` encrypted; unplayable without a licence server. Dropped in 4.0.0. | 2026-11 |
 | SkylineWebcams (not listed) | Blocks server access; page URLs need tokens that expire within hours. | 2026-06 |
 | YouTube (not listed) | Server-side extraction is blocked by attestation (PO token / IP reputation), not by cookies. Logging in again does not fix it. | 2026-09 |
@@ -83,6 +98,8 @@ Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjp
 
 ## Being a good client
 
+- California: Caltrans prohibits use "that risks degrading the availability of the CCTV streaming
+  service". Don't pull many of its cameras at once.
 - Keep one connection per camera. Don't reconnect in a loop to extend a session an operator
   limits (see Seattle above).
 - Send a plain, honest User-Agent.

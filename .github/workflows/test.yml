@@ -1,0 +1,26 @@
+name: Tests
+
+# Offline: no camera is contacted.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Published data and the totals in the docs
+        run: python scripts/test_dataset.py
+      - name: Export script
+        run: python scripts/test_export.py
+      - name: Stream checker, against local mock servers
+        run: python scripts/test_validate.py

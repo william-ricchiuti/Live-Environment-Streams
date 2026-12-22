@@ -1,36 +1,40 @@
 # Live Environment Streams — LLM Guide
 
 ## Purpose
-Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Version 4.0.0 (2026-11-03) is exported from the production camera pool behind twitch.tv/rainsomewherelive.
+Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Exported on 2026-11-03 (version 4.0.0) from the production camera pool behind twitch.tv/rainsomewherelive, and corrected since.
 
-**6,903 streams · 6 countries (US, ID, TH, NO, TW, DE) · 26 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
+**6,619 streams · 6 countries (US, ID, TH, NO, TW, DE) · 24 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
 
 ## What changed in 4.0.0
 - No SkylineWebcams, YouTube or HTML-page URLs. Every `url` is a direct stream.
-- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 26 have explicit licence or open-data terms; 21 are public-sector feeds with no terms found, listed provisionally. No token or signed URLs.
+- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 24 have explicit licence or open-data terms; 19 are public-sector feeds with no known reuse terms, listed provisionally (`terms_result` in `sources.json` says why). That is not permission to reuse the video. No token or signed URLs.
 - New `attribution` property; new `url_type` values `mjpeg` and `mp4`.
 
 ## Direct download (no clone)
 - All streams: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson
 - One country: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/<ISO2>.json (US, ID, TH, NO, TW, DE)
 - Source metadata: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/sources.json
-- Pin a version by replacing `main` with a release tag (e.g. `v4.0.0`).
+- To pin a version, replace `main` with a release tag newer than `v4.0.0`, or a commit hash. `v4.0.0` still lists 283 streams removed since for licence reasons.
 
 ## Playback
-Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, wall-clock timestamps for MJPEG, detect frozen pictures by frame progress, and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
+Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, always set `-rw_timeout`, use wall-clock timestamps for MJPEG, detect a frozen picture by comparing frames (not by counting them), and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
 https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/PLAYBACK.md
 
 ## Licence
-Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep each feature's `attribution`. Scripts: MIT.
+Data: CC BY 4.0. Credit "Live Environment Streams (William Ricchiuti)" and keep each feature's `attribution`. CC BY 4.0 covers what this project adds: the selection, structure and labels. It grants no right to the operators' data or video. Scripts: MIT.
 
 ## Recommended filter
 
 ```python
+import json, urllib.request
+URL = "https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson"
+streams = json.load(urllib.request.urlopen(URL))["features"]
+
 usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,389 streams
+# 6,262 streams
 ```
 
 ## Verification provenance
@@ -45,53 +49,53 @@ Each Feature:
 - `geometry`: Point with `[longitude, latitude]`.
 - `properties`:
   - `name` (string): Camera descriptive name.
-  - `display_name` (string): Human-readable location label.
+  - `display_name` (string): Label for display. US: the camera name; elsewhere: the city or region.
   - `url` (string): Direct stream URL.
   - `country_code` (string): ISO 3166-1 alpha-2.
-  - `environment` (string): `traffic` (6,893), `landmark`, `lake`.
+  - `environment` (string): `traffic` (6,566), `urban` (53: squares, parks, clinics, markets and offices in Indonesia).
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low` (production scoring tier).
   - `scene_type` (string): Granular scene label.
-  - `url_type` (string): `hls` = .m3u8 manifest (6,832). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
-  - `resolution` (string|null): Probed `WxH` where known; 1,028 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = operator position not shared by 3+ cameras (6,453). `city` = position shared by 3+ cameras (449). `country_centroid` = fallback (1).
+  - `url_type` (string): `hls` = .m3u8 manifest (6,548). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
+  - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
+  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,326). `city` = position shared by 3+ cameras, or only the town is known (293; 28 of them are Shreveport cameras placed on the city point, true position unknown). `country_centroid` = country-level fallback (none in this release).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
-  - `attribution` (string): Credit requested by the operator. Keep it when republishing.
+  - `attribution` (string): Suggested credit for the operator; some licences require it. Keep it when republishing.
 
 ## Source Family Index
 
 | source_family | Operator | Streams | License |
 |---------------|----------|---------|---------|
-| caltrans | California DOT | 1,676 | public domain |
-| vdot | Virginia DOT | 1,174 | public sector, no terms found |
+| caltrans | California DOT | 1,675 | public domain in general |
+| vdot | Virginia DOT | 1,174 | public sector, unclear |
 | mndot | Minnesota DOT | 973 | public sector, no terms found |
 | iowa_dot | Iowa DOT | 543 | CC BY 4.0 |
 | mdsha | Maryland SHA | 404 | MD iMAP open data (credit State of Maryland) |
 | seattle_sdot | Seattle DOT | 341 | public sector, no terms found |
 | ladotd_511 | Louisiana DOTD | 330 | public sector, no terms found |
 | deldot | Delaware DOT | 260 | public sector, no terms found |
-| goakamai_hdot | Hawaii DOT | 247 | public sector, no terms found |
-| trafficvision | Thailand Dept. of Highways | 155 | public sector, no terms found |
+| trafficvision | Thailand Dept. of Highways | 155 | public sector, terms not read |
 | vegvesen_video | Statens vegvesen (Norway) | 106 | NLOD |
-| tdx_city_cctv | Keelung City via Taiwan TDX | 63 | OGDL-Taiwan 1.0 |
-| hessen_mobil | Hessen Mobil (Germany) | 8 | public sector, no terms found |
-| atcs-* / cctv-* | Indonesian city transport offices (13 families) | 623 | public sector, no terms found |
+| tdx_city_cctv | Keelung City, Taiwan | 63 | OGDL-Taiwan 1.0 (48 of 63 confirmed) |
+| hessen_mobil | Hessen Mobil (Germany) | 8 | public sector, terms not read |
+| atcs-* / cctv-* | Indonesian city transport offices (12 families) | 587 | public sector, no terms found (2) or not read (10) |
 
-Full metadata in `sources.json` (license, attribution, terms_url, stream/active counts).
+Full metadata in `sources.json` (license, attribution, terms_url, terms_result, terms_checked, stream/active counts).
 
 ## Agent query patterns
 
 1. **Filter by `url_type`.** `hls` works directly with ffmpeg/ffprobe; `mjpeg` needs `-f mpjpeg`.
-2. **Coordinates are camera-level for 93% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` is fine for weather lookups.
+2. **Coordinates are camera-level for 96% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off, or more.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).
-5. **Keep attribution.** Each feature's `attribution` is the credit its operator asks for.
+5. **Keep attribution.** Each feature's `attribution` is the suggested credit for its operator, and some licences require it.
 
 ## Quick recipes
 
 ```python
+# `streams` as loaded under "Recommended filter"
 # HD streams for vision pipelines
 hd = [f for f in streams if f["properties"]["resolution"]
       and int(f["properties"]["resolution"].split("x")[1]) >= 720]
@@ -99,11 +103,11 @@ hd = [f for f in streams if f["properties"]["resolution"]
 # Rain-prone regions
 rainy = [f for f in streams
          if f["properties"]["country_code"] in ("NO", "ID", "TH", "TW")
-         or f["properties"]["source_family"] in ("seattle_sdot", "goakamai_hdot")]
+         or f["properties"]["source_family"] == "seattle_sdot"]
 ```
 
 ## File structure
-- `streams.geojson`: Master file (all 6,903 streams).
+- `streams.geojson`: Master file (all 6,619 streams).
 - `sources.json`: Per-source metadata.
 - `SOURCES-REVIEW.md`: Licence/terms finding per source, included or excluded.
 - `data/`: Per-country GeoJSON files (e.g. `data/US.json`).

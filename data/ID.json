@@ -7926,10 +7926,10 @@
         "url": "https://cctv.pekanbaru.go.id/hls/cam-10.200.60.2/index.m3u8",
         "display_name": "Pekanbaru CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "atcs-pekanbaru",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "1280x720",
         "coordinates_quality": "city",
@@ -7953,10 +7953,10 @@
         "url": "https://cctv.pekanbaru.go.id/hls/cam48/index.m3u8",
         "display_name": "Pekanbaru CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "atcs-pekanbaru",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -9843,10 +9843,10 @@
         "url": "https://atcs.tasikmalayakota.go.id/camera/alunalunptz.m3u8",
         "display_name": "ATCS Tasikmalaya — Taman Alun Alun, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "atcs-tasikmalaya",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -10518,10 +10518,10 @@
         "url": "https://cctvjss.jogjakota.go.id/kecamatan/KemMJ-PendopoKemantren.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -10545,10 +10545,10 @@
         "url": "https://cctvjss.jogjakota.go.id/kecamatan/KemMJ-TimurKemantren.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11031,10 +11031,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_brontokusuman_blkgKel_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11058,10 +11058,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_gajahwong_edupark_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11085,10 +11085,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_gajahwong_edupark_3.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11112,10 +11112,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_gunungketur_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11139,10 +11139,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_jopraban_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11166,10 +11166,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_jopraban_3.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11193,10 +11193,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_pakudaya_pakuncen_1.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11220,10 +11220,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_pakudaya_pakuncen_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -11247,10 +11247,10 @@
         "url": "https://cctvjss.jogjakota.go.id/rthp/rthp_semaki_2.stream/playlist.m3u8",
         "display_name": "Yogyakarta CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-jogjakota",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -12705,10 +12705,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_10/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12732,10 +12732,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_14/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12759,10 +12759,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_6/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12786,10 +12786,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_16/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12813,10 +12813,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_13/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12840,10 +12840,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_15/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12867,10 +12867,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_2/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12894,10 +12894,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_1/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12921,10 +12921,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_12/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12948,10 +12948,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_8/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -12975,10 +12975,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_17/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13002,10 +13002,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_7/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13029,10 +13029,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_3/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13056,10 +13056,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_4/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13083,10 +13083,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_5/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13110,10 +13110,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_11/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13137,10 +13137,10 @@
         "url": "https://cctv.kebumenkab.go.id/assets/video/alun_alun_9/stream.m3u8",
         "display_name": "Kebumen CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-kebumen",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13353,10 +13353,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/8fb93fb3-cf14-4d29-8ec5-6ae8d56419df.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13380,10 +13380,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/2cf96a42-3def-4d0e-b38d-973173d011b7.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "704x576",
         "coordinates_quality": "city",
@@ -13515,10 +13515,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/45d3c046-0895-44f6-8e3b-3992406f90e2.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13542,10 +13542,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/e04df6dc-17d1-4a29-b1d2-0d7ba68f0a64.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "high",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "1280x720",
         "coordinates_quality": "city",
@@ -13569,10 +13569,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/342540b3-545c-41a4-b3a2-624f7d824cdc.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13596,10 +13596,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/090e1664-df75-410d-a4ea-b0db0d334329.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -13650,10 +13650,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/5b1e52a8-cb29-4f3c-8916-35b5d78962ef.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "high",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "1280x720",
         "coordinates_quality": "city",
@@ -13677,10 +13677,10 @@
         "url": "https://dev.cctv.magelangkota.go.id/memfs/540a5d5a-c3da-4a7d-a0f9-caaf156e34e0.m3u8",
         "display_name": "Magelang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "landmark",
+        "environment": "urban",
         "source_family": "cctv-magelang",
         "quality_tier": "standard",
-        "scene_type": "landmark",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "city",
@@ -14568,10 +14568,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/rFcDZXdD-eg40-9TI8-ch2t-T7XDYGwi5bje/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "640x360",
         "coordinates_quality": "exact",
@@ -14595,10 +14595,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/dou2UFBz-QFaX-J6ac-IWxD-x7Y2zDyH4rgO/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "1024x576",
         "coordinates_quality": "exact",
@@ -14622,10 +14622,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/CN9uygIX-8h5q-rAIw-x5zR-3NT6P4MPduuO/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "352x288",
         "coordinates_quality": "exact",
@@ -14649,10 +14649,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/tswPljNS-izXr-70K4-T0AB-wBcTsNuePkQy/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "352x288",
         "coordinates_quality": "exact",
@@ -14676,10 +14676,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/yoG5OeMU-oR9h-fIt4-vtyS-C3rtrmAIGn5s/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "704x576",
         "coordinates_quality": "exact",
@@ -14703,10 +14703,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/bk53IoWu-Ehxi-N4ZP-RzQ7-xbivBJ1fbCLb/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "704x576",
         "coordinates_quality": "exact",
@@ -14730,10 +14730,10 @@
         "url": "https://streamcctv.padang.go.id:3000/stream/YaGqI6yZ-shWQ-dcj4-Knxf-gpqNhH5664XL/channel/0/hlsll/live/index.m3u8",
         "display_name": "Padang CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-padang",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "704x576",
         "coordinates_quality": "exact",
@@ -14741,978 +14741,6 @@
         "last_verified": "2026-10-10T08:11:36+00:00",
         "source_url_requires": null,
         "attribution": "Dinas Perhubungan Padang (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - BTN",
-        "url": "https://restreamer.salatiga.go.id/memfs/f87ee50e-6d86-461e-b142-f084223a789e.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Bundaran Ramayana",
-        "url": "https://restreamer.salatiga.go.id/memfs/43ce7803-4199-44ae-a886-00b0aa15325e.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Depan Pizza Hut",
-        "url": "https://restreamer.salatiga.go.id/memfs/7f390c90-9305-40ac-af63-621bab2f212f.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Depan Stella Barat",
-        "url": "https://restreamer.salatiga.go.id/memfs/ca603c6e-a978-47e1-991a-03b1f67411a5.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Depan Stella Timur",
-        "url": "https://restreamer.salatiga.go.id/memfs/86af7be1-2cde-4358-ae23-dbc2ac7f1b89.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - GKJ",
-        "url": "https://restreamer.salatiga.go.id/memfs/17b95469-b1ef-450a-bce7-9555f3f5fa6c.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.500935,
-          -7.331018
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Gerbang Masuk (Kompleks Sukowati)",
-        "url": "https://restreamer.salatiga.go.id/memfs/157deca9-af1d-4ac2-84da-421faafdb1d1.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:53+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Gerbang UKSW Barat",
-        "url": "https://restreamer.salatiga.go.id/memfs/a06ffe1d-1490-4b46-9189-c2b951c7c946.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Gerbang UKSW Timur",
-        "url": "https://restreamer.salatiga.go.id/memfs/47c4b307-e909-4c79-bd94-f667f6676427.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.50134,
-          -7.322544
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Gereja Paulus Miki (Jalan Diponegoro Salatiga)",
-        "url": "https://restreamer.salatiga.go.id/memfs/3dc9728f-0684-4f81-9e72-1c147c13a5fe.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:57+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.500521,
-          -7.331209
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Lapangan Tengah (Kompleks Sukowati)",
-        "url": "https://restreamer.salatiga.go.id/memfs/e1bef167-6cf8-40af-8c1a-c3481e484445.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:53+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.500562,
-          -7.331213
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Lapangan Timur (Kompleks Sukowati)",
-        "url": "https://restreamer.salatiga.go.id/memfs/1ba44fd3-f269-4b1e-aa5d-90256ec360a3.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:57+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.501057,
-          -7.331069
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Parkiran DPRD (Kompleks Sukowati)",
-        "url": "https://restreamer.salatiga.go.id/memfs/4cbc8623-6f48-47f7-a0fd-6c59e2e54f86.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:53+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.501274,
-          -7.331434
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Parkiran Pendopo Bung Karno (Kompleks Sukowati)",
-        "url": "https://restreamer.salatiga.go.id/memfs/28102e8e-325e-49bb-a769-ae9a2098f4ee.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:53+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.500134,
-          -7.321481
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Perempatan Rutan (Jalan Diponegoro Salatiga)",
-        "url": "https://restreamer.salatiga.go.id/memfs/2f341b77-3173-4377-94fc-9f1afdf1db17.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:58+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Perempatan Rutan Barat",
-        "url": "https://restreamer.salatiga.go.id/memfs/6ebe5a11-cd74-44f3-b244-2567a5b817a1.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Pertigaan BRI",
-        "url": "https://restreamer.salatiga.go.id/memfs/d0477be8-96cf-4af3-8f0c-68b8c48363d5.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Pertigaan Depan BRI",
-        "url": "https://restreamer.salatiga.go.id/memfs/6e8f97b5-221f-4541-838f-eb9dd8b8cd6f.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang 3 Pasar Sapi",
-        "url": "https://restreamer.salatiga.go.id/memfs/eddbd084-36ea-4571-807e-415f3d38122e.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang 4 Pasar Sapi",
-        "url": "https://restreamer.salatiga.go.id/memfs/290488df-9871-4a19-8752-565bee426e3f.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang ABC (Dome)",
-        "url": "https://restreamer.salatiga.go.id/memfs/9ca726bb-429c-40af-9b42-6f798d53ea50.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang ABC (Jl. Argotunggal)",
-        "url": "https://restreamer.salatiga.go.id/memfs/476d6a15-b1a4-494c-9112-205456799aa8.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang ABC (Jl. Argoyuwono)",
-        "url": "https://restreamer.salatiga.go.id/memfs/cd4244c9-d881-48cd-b348-65b8eb5375b9.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang ABC (dari Kota)",
-        "url": "https://restreamer.salatiga.go.id/memfs/ee1e0d76-96b9-43ce-a1bb-d647245a35c0.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang ABC (dari Solo)",
-        "url": "https://restreamer.salatiga.go.id/memfs/c7b21a16-6740-4576-b8d2-7438988895e7.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Cebongan Selatan",
-        "url": "https://restreamer.salatiga.go.id/memfs/edcfccff-7407-4f5a-9666-a3e263d8c6d2.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Cebongan Utara",
-        "url": "https://restreamer.salatiga.go.id/memfs/0597120c-9a17-43eb-9748-e9436973c958.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Jetis",
-        "url": "https://restreamer.salatiga.go.id/memfs/93e5efe0-cf8e-4e21-a3f5-2a4fe51db504.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.47869,
-          -7.320089
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Kecandran Selatan (Kecandran)",
-        "url": "https://restreamer.salatiga.go.id/memfs/34f5cb55-5bf8-4a73-bd36-8993df16aee2.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-08-20T06:57:53+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Pulutan",
-        "url": "https://restreamer.salatiga.go.id/memfs/a5710e54-39ba-483f-8e6b-999bbf7ac21a.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Pulutan Selatan",
-        "url": "https://restreamer.salatiga.go.id/memfs/c9134cb6-2b82-44fc-a072-160801d6867e.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Pulutan Utara",
-        "url": "https://restreamer.salatiga.go.id/memfs/6257f313-5db4-4b88-8f22-0ddc9427808e.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Tingkir (DOME)",
-        "url": "https://restreamer.salatiga.go.id/memfs/142aad5b-6baf-494c-be5a-0bbdafab3ab4.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Tingkir (Jl. Cebongan Raya)",
-        "url": "https://restreamer.salatiga.go.id/memfs/b094c5d7-4ec5-40e9-afdd-60b5ab030454.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Tingkir (Jl. Soekarno Hatta)",
-        "url": "https://restreamer.salatiga.go.id/memfs/fd95302c-0895-429e-bb77-2b0b1d5e491f.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          110.4985,
-          -7.3287
-        ]
-      },
-      "properties": {
-        "name": "Salatiga CCTV - Simpang Tingkir (Jl. Tingkir Raya)",
-        "url": "https://restreamer.salatiga.go.id/memfs/8a141a15-6083-4001-b157-94bbfc87204b.m3u8",
-        "display_name": "Salatiga CCTV, Indonesia",
-        "country_code": "ID",
-        "environment": "traffic",
-        "source_family": "cctv-salatiga",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "city",
-        "status": "active",
-        "last_verified": "2026-06-20T01:38:19+00:00",
-        "source_url_requires": null,
-        "attribution": "Dinas Perhubungan Salatiga (Indonesia)"
       }
     },
     {
@@ -15729,10 +14757,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/7913a914-b84c-425e-9e51-1195c9e07b41.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -15756,10 +14784,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/ef6e78bc-fe59-4004-b28e-efe8a34f8965.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -15891,10 +14919,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/c76e2acc-0ee4-42e7-a4ab-52a17adabf69.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": "1920x1080",
         "coordinates_quality": "exact",
@@ -15918,10 +14946,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/e77a968e-1bef-4372-bda6-77e85ae2736e.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -15945,10 +14973,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/eafdbd5b-86b2-4415-a53c-a62641b483de.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -16080,10 +15108,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/ed9415dd-4662-4b89-b5c1-edf2a0bd7ffe.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",
@@ -16107,10 +15135,10 @@
         "url": "https://mata.wonosobokab.go.id/memfs/aa674e87-4514-4f0d-826d-97d932954c2f.m3u8",
         "display_name": "Wonosobo CCTV, Indonesia",
         "country_code": "ID",
-        "environment": "traffic",
+        "environment": "urban",
         "source_family": "cctv-wonosobo",
         "quality_tier": "standard",
-        "scene_type": "traffic",
+        "scene_type": "urban",
         "url_type": "hls",
         "resolution": null,
         "coordinates_quality": "exact",

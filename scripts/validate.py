@@ -10,12 +10,15 @@ Every result goes to the report file only, for a person to review.
 
 Outcomes in the report:
   ok                       answered correctly: HLS 2xx with an #EXTM3U playlist; MJPEG 2xx
-                           with a JPEG frame in the first bytes; MP4 2xx with an `ftyp` box
+                           with a JPEG frame in the first bytes; MP4 2xx with an `ftyp` box.
+                           It does not prove that live video plays: a finished recording, a
+                           frozen picture or a playlist with missing segments is also `ok`
   failed                   the server sent an HTTP response, but an error, an empty body or
                            the wrong content (e.g. Iowa DOT's 204 for a camera that is off)
   timeout                  no HTTP response in time (after one retry with a longer timeout)
   unreachable              no HTTP response: DNS, refused, reset, TLS handshake or garbled
-                           reply. A TLS certificate that fails verification is `failed`.
+                           reply. A TLS certificate that fails verification is `failed`,
+                           and so is a malformed URL.
   unreachable_from_runner  timeout or unreachable for a stream in a --regional country;
                            these feeds often time out outside Asia but play from there.
                            A real HTTP response (e.g. 404) from them is still `failed`.
@@ -29,18 +32,21 @@ Usage:
     python scripts/validate.py --shard 3/14 --dry-run        # Plan for one shard
     python scripts/validate.py --shard 3/14                  # Probe one shard
     python scripts/validate.py --type mjpeg --limit 5        # Small sample of one type
-    python scripts/validate.py --source vegvesen             # One source family
+    python scripts/validate.py --source vegvesen_video       # One source family
 """
 
 import argparse
 import http.client
 import json
 import os
+import re
 import socket
 import ssl
 import subprocess
+import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from collections import Counter
@@ -150,8 +156,19 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     return "failed", f"HTTP {status} but {what} within {timeout}s"
 
 
+def malformed(url: str) -> bool:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        parts.port  # raises ValueError on a bad port
+    except ValueError:
+        return True
+    return parts.scheme not in ("http", "https") or not parts.hostname or bool(re.search(r"\s", url))
+
+
 def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     """Return (outcome, detail): ok / failed / timeout / unreachable / skipped."""
+    if malformed(url):  # curl and urllib would send no request at all
+        return "failed", "malformed URL"
     if url_type == "hls":
         return probe_hls(url, timeout)
     if url_type in ("mjpeg", "mp4"):
@@ -184,6 +201,16 @@ def parse_shard(text: str) -> tuple[int, int]:
     return i, n
 
 
+def positive_int(text: str) -> int:
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError("use a whole number")
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return value
+
+
 def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list) -> str:
     lines = [
         f"## Stream validation: {meta['scope']}",
@@ -208,6 +235,7 @@ def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list)
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Validate stream URLs")
     parser.add_argument("--input", type=Path, default=DEFAULT_GEOJSON,
                         help="GeoJSON file to read (default: streams.geojson); never written")
@@ -215,7 +243,7 @@ def main():
     parser.add_argument("--type", help="Only validate this url_type")
     parser.add_argument("--shard", type=parse_shard, metavar="I/N",
                         help="Only validate shard I of N (stable split by URL hash)")
-    parser.add_argument("--limit", type=int, help="Max streams to validate (after filters)")
+    parser.add_argument("--limit", type=positive_int, help="Max streams to validate (after filters)")
     parser.add_argument("--workers", type=int, default=8, help="Parallel probes (default 8)")
     parser.add_argument("--timeout", type=int, default=10, help="Per-probe timeout in seconds (retry uses double)")
     parser.add_argument("--regional", default=DEFAULT_REGIONAL,
@@ -228,7 +256,7 @@ def main():
 
     regional = {c.strip().upper() for c in args.regional.split(",") if c.strip()}
 
-    with open(args.input) as f:
+    with open(args.input, encoding="utf-8") as f:
         data = json.load(f)
     features = data["features"]
 
@@ -239,9 +267,12 @@ def main():
             continue
         if args.type and p.get("url_type") != args.type:
             continue
-        if args.shard and shard_of(p.get("url", ""), args.shard[1]) != args.shard[0]:
-            continue
         targets.append(feat)
+    if not targets:
+        parser.error("no stream matches these filters (source names are the keys of sources.json)")
+    if args.shard:  # a small source can have empty shards; that is not an error
+        targets = [t for t in targets
+                   if shard_of(t["properties"].get("url", ""), args.shard[1]) == args.shard[0]]
     if args.limit:
         targets = targets[:args.limit]
 
@@ -291,14 +322,14 @@ def main():
     meta = {"scope": scope, "started": started, "checked": len(targets),
             "total": len(features), "regional": sorted(regional), "counts": dict(counts)}
     problems = [r for r in rows if r["outcome"] != "ok"]
-    with open(args.report, "w") as f:
+    with open(args.report, "w", encoding="utf-8") as f:
         json.dump({"meta": meta, "results": rows}, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
     md = summary_markdown(meta, counts, by_type, problems)
     print("\n" + md)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(md)
     print(f"Report: {args.report}")
     print(f"{args.input} was not changed.")

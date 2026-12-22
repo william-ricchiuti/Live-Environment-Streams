@@ -5,7 +5,8 @@ Export streams.geojson from a RainAlways-style SQLite camera database.
 Reads a local SQLite file strictly read-only (``mode=ro``), selects the
 ``status='validated'`` live-video and MJPEG rows, applies the publication
 policy below (no token/signed URLs, no sources whose terms forbid listing,
-no retired families) and writes the repository's GeoJSON schema.
+no retired families), applies the reviewed fixes in ``corrections.json`` and
+writes the repository's GeoJSON schema.
 
 Usage:
     python scripts/export_from_sqlite.py --db path/to/streams.db --out streams.geojson
@@ -24,6 +25,7 @@ import sys
 import urllib.parse
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Publication policy
@@ -61,6 +63,8 @@ LICENCE_EXCLUDED_FAMILIES = {
     "skyrail": "personal use only, no data extraction",
     "balticlivecam": "all rights reserved; token URLs",
     "wetmet-poconos": "commercial; per-client uid parameter",
+    "goakamai_hdot": "no republishing without written permission from Hawaii DOT and Honolulu DTS",
+    "cctv-salatiga": "no recording, distribution or use of the footage without written permission",
     "aldot": "streams now FairPlay SAMPLE-AES encrypted (checked 2026-11-03)",
 }
 
@@ -76,9 +80,15 @@ PUBLISHED_FAMILIES = {
     "seattle_sdot": ("City of Seattle Department of Transportation", ("61e0c5d388c2e.streamlock.net",)),
     "ladotd_511": ("Louisiana DOTD (511LA)", ("dotd.la.gov",)),
     "deldot": ("DelDOT (Delaware Department of Transportation)", ("deldot.gov",)),
-    "goakamai_hdot": ("Hawaii Department of Transportation (GoAkamai)", ("cdn3.wowza.com",)),
     "vegvesen_video": ("Statens vegvesen (NLOD)", ("kamera.vegvesen.no",)),
-    "tdx_city_cctv": ("Keelung City Government via TDX (OGDL-Taiwan-1.0)", ("cctv.klcg.gov.tw",)),
+    # Credit in the form that the licence's Exhibit asks for. Rows that are not in the licensed
+    # dataset have their own credit in corrections.json.
+    "tdx_city_cctv": (
+        "Department of Transportation, Keelung City Government, 2024, CCTV static information. "
+        "The Open Data is made available to the public under the Open Government Data License, "
+        "User can make use of it when complying to the condition and obligation of its terms. "
+        "Open Government Data License: https://data.gov.tw/license",
+        ("cctv.klcg.gov.tw",)),
     "trafficvision": ("Department of Highways, Thailand", ("highwaytraffic.go.th",)),
     "hessen_mobil": ("Hessen Mobil", ("verkehrsservice.hessen.de",)),
     "atcs-bandung": ("Dinas Perhubungan Bandung (Indonesia)", ("bandung.go.id",)),
@@ -92,7 +102,6 @@ PUBLISHED_FAMILIES = {
     "cctv-kebumen": ("Dinas Perhubungan Kebumen (Indonesia)", ("kebumenkab.go.id",)),
     "cctv-magelang": ("Dinas Perhubungan Magelang (Indonesia)", ("magelangkota.go.id",)),
     "cctv-padang": ("Dinas Perhubungan Padang (Indonesia)", ("padang.go.id",)),
-    "cctv-salatiga": ("Dinas Perhubungan Salatiga (Indonesia)", ("salatiga.go.id",)),
     "cctv-wonosobo": ("Dinas Perhubungan Wonosobo (Indonesia)", ("wonosobokab.go.id",)),
 }
 
@@ -113,8 +122,10 @@ SAFE_QUERY_KEYS = frozenset()
 PRIVATE_HOST_SUFFIXES = (".local", ".internal", ".lan", ".home", ".localdomain", ".localhost")
 
 # Path fragments that indicate session-bound or credential-bearing URLs
-# (Wowza per-session chunklists, bearer path segments, JWTs).
-AUTH_PATH_RE = re.compile(r"(chunklist_w\d+|/bearer/|/eyJ[A-Za-z0-9_-]{10,})", re.IGNORECASE)
+# (Wowza per-session chunklists, bearer path segments, JWTs, /token=.../ segments).
+AUTH_PATH_RE = re.compile(
+    r"(chunklist_w\d+|/bearer/|/eyJ[A-Za-z0-9_-]{10,}"
+    r"|/(token|hdntl|hdnts|sig|signature|auth|key|expires?|exp)=)", re.IGNORECASE)
 
 # Producer-specific family names folded into one published family.
 FAMILY_ALIASES = {
@@ -152,6 +163,12 @@ ENVIRONMENT_MAP = {
     "landmark": "landmark",
     "airport": "transport",
 }
+
+# Reviewed fixes to single rows, matched by stream URL. They live here and not only in
+# streams.geojson, so that the next export keeps them even if the database still has the
+# old value. Keys: position [lng, lat], coordinates_quality, name, scene_type,
+# attribution, drop (reason).
+CORRECTIONS_PATH = Path(__file__).with_name("corrections.json")
 
 QUERY = """
     SELECT url, title, display_name, lat, lng, country_code, source,
@@ -244,6 +261,15 @@ def normalised_url_key(url):
     return (host, parts.path, parts.query)
 
 
+def us_label(name, label):
+    """US labels are the camera name plus "USA", but some lost words on the way ("... South of,
+    USA"). Rebuild those from the name; leave a label that has every word of the name alone."""
+    words = [Counter(re.findall(r"[^\W_]+", s.lower())) for s in (re.sub(r"^US - ", "", name), label)]
+    if not words[0] - words[1]:
+        return label
+    return re.sub(r"^US - ([^-]+?) - ", r"\1 ", name) + ", USA"
+
+
 def coordinates_quality(confidence, shared_count):
     """Camera-level unless the position is shared by several cameras or the
     importer marked it as a fallback."""
@@ -253,7 +279,17 @@ def coordinates_quality(confidence, shared_count):
     return "exact" if shared_count < 3 else "city"
 
 
-def build(db_path, now_epoch):
+def load_corrections(path=CORRECTIONS_PATH):
+    """{url: correction} from corrections.json."""
+    entries = json.loads(Path(path).read_text(encoding="utf-8"))["corrections"]
+    by_url = {e["url"]: e for e in entries}
+    if len(by_url) != len(entries):
+        raise ValueError(f"{path}: two corrections for the same url")
+    return by_url
+
+
+def build(db_path, now_epoch, corrections=None):
+    corrections = load_corrections() if corrections is None else corrections
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
         rows = conn.execute(QUERY).fetchall()
@@ -265,7 +301,7 @@ def build(db_path, now_epoch):
     seen_urls = set()
     for (url, title, display_name, lat, lng, cc, source, category, scene_type,
          width, height, last_validated, tier, source_kind, geo_conf, quarantine_until) in rows:
-        url = (url or "").strip()
+        url = (url or "").strip().replace(" ", "%20")
         family = canonical_family(source)
         if family in RETIRED_FAMILIES:
             excluded["retired_family"] += 1
@@ -276,6 +312,10 @@ def build(db_path, now_epoch):
         if family not in PUBLISHED_FAMILIES:
             # Allowlist: a family nobody has reviewed is never published.
             excluded[f"not_reviewed:{family}"] += 1
+            continue
+        fix = corrections.get(url, {})
+        if "drop" in fix:
+            excluded["dropped_by_correction"] += 1
             continue
         reason = url_exclusion(url, family)
         if reason:
@@ -310,36 +350,57 @@ def build(db_path, now_epoch):
                            scene_type, width, height, last_verified, tier,
                            source_kind, geo_conf))
 
+    # Count shared positions before the corrections: a camera left behind on a town centre is
+    # still at town level after its neighbours have moved to their own positions.
     shared = Counter((round(c[3], 4), round(c[4], 4)) for c in candidates)
+    moved = Counter()
+    for c in candidates:
+        if "position" in corrections.get(c[0], {}):
+            lng, lat = corrections[c[0]]["position"]
+            moved[round(lat, 4), round(lng, 4)] += 1
     features = []
     for (url, title, display_name, lat, lng, cc, family, category, scene_type,
          width, height, last_verified, tier, source_kind, geo_conf) in candidates:
+        fix = corrections.get(url, {})
+        if "position" in fix:
+            lng, lat = fix["position"]
+            quality = coordinates_quality(None, moved[round(lat, 4), round(lng, 4)])
+        else:
+            quality = coordinates_quality(geo_conf, shared[round(lat, 4), round(lng, 4)])
+        quality = fix.get("coordinates_quality", quality)
+        if "scene_type" in fix:
+            scene_type = category = fix["scene_type"]
+        if "name" in fix:
+            title, display_name = fix["name"], None
         scene = (scene_type or category or "").strip().lower() or "traffic"
         environment = ENVIRONMENT_MAP.get(scene) or ENVIRONMENT_MAP.get(
             (category or "").strip().lower(), "urban")
         name = (title or "").strip() or (display_name or "").strip() or family
         if family == "hessen_mobil":
             name = name.replace("Germany - NRW - ", "Germany - Hessen - ")
+        country = (cc or "").strip().upper() or "XX"
+        label = (display_name or "").strip()
+        if country == "US":
+            label = us_label(name, label)
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [round(lng, 6), round(lat, 6)]},
             "properties": {
                 "name": name,
                 "url": url,
-                "display_name": (display_name or "").strip() or name,
-                "country_code": (cc or "").strip().upper() or "XX",
+                "display_name": label or name,
+                "country_code": country,
                 "environment": environment,
                 "source_family": family,
                 "quality_tier": (tier or "standard").strip().lower(),
                 "scene_type": scene,
                 "url_type": url_type(url, source_kind),
                 "resolution": f"{int(width)}x{int(height)}" if width and height else None,
-                "coordinates_quality": coordinates_quality(
-                    geo_conf, shared[(round(lat, 4), round(lng, 4))]),
+                "coordinates_quality": quality,
                 "status": "active",
                 "last_verified": last_verified,
                 "source_url_requires": None,
-                "attribution": PUBLISHED_FAMILIES[family][0],
+                "attribution": fix.get("attribution", PUBLISHED_FAMILIES[family][0]),
             },
         })
 
@@ -357,13 +418,18 @@ def main():
 
     now = datetime.now(timezone.utc).timestamp()
     data, total, excluded = build(args.db, now)
+    if not data["features"]:
+        sys.exit(f"no stream passed the policy ({total} rows read); {args.out} not written")
 
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if args.out == "-":
+        sys.stdout.reconfigure(encoding="utf-8")
         sys.stdout.write(text)
     else:
-        with open(args.out, "w", encoding="utf-8") as f:
-            f.write(text)
+        out = Path(args.out).resolve()  # follow a symlink instead of replacing it
+        tmp = out.with_name(out.name + ".tmp")
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(out)
 
     print(f"rows selected: {total}", file=sys.stderr)
     print(f"features written: {len(data['features'])}", file=sys.stderr)

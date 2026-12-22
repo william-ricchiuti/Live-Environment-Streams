@@ -7,8 +7,9 @@ Usage:
 """
 
 import json
-import os
+import re
 import shutil
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -16,29 +17,38 @@ GEOJSON_PATH = Path(__file__).parent.parent / "streams.geojson"
 DATA_DIR = Path(__file__).parent.parent / "data"
 
 
-def main():
-    with open(GEOJSON_PATH) as f:
-        data = json.load(f)
-
-    # Group features by country code
-    by_country = defaultdict(list)
-    for feat in data["features"]:
-        cc = feat["properties"].get("country_code", "XX")
-        by_country[cc].append(feat)
-
-    # Clear and rebuild data/
-    if DATA_DIR.exists():
-        shutil.rmtree(DATA_DIR)
-    DATA_DIR.mkdir()
-
+def write_files(by_country, folder):
     for cc, features in sorted(by_country.items()):
         country_data = {
             "type": "FeatureCollection",
             "features": features
         }
-        outpath = DATA_DIR / f"{cc}.json"
-        with open(outpath, "w") as f:
+        outpath = folder / f"{cc}.json"
+        with open(outpath, "w", encoding="utf-8") as f:
             json.dump(country_data, f, indent=2, ensure_ascii=False)
+
+
+def main():
+    with open(GEOJSON_PATH, encoding="utf-8") as f:
+        data = json.load(f)
+
+    # Group features by country code
+    by_country = defaultdict(list)
+    for feat in data["features"]:
+        cc = feat["properties"].get("country_code")
+        if not re.fullmatch(r"[A-Z]{2}", cc or ""):
+            raise SystemExit(f"bad country_code {cc!r} on {feat['properties'].get('name')!r}; data/ not changed")
+        by_country[cc].append(feat)
+
+    # Build all the new files in a temporary folder first, so a failure leaves data/ as it was
+    with tempfile.TemporaryDirectory() as tmp:
+        write_files(by_country, Path(tmp))
+        DATA_DIR.mkdir(exist_ok=True)
+        for path in Path(tmp).iterdir():
+            shutil.copyfile(path, DATA_DIR / path.name)
+    for path in DATA_DIR.glob("*.json"):
+        if path.stem not in by_country:
+            path.unlink()
 
     print(f"Generated {len(by_country)} country files in data/")
     print(f"Total streams: {len(data['features'])}")

@@ -3927,7 +3927,7 @@
       },
       "properties": {
         "name": "PER-8-032",
-        "url": "https://streaming1.highwaytraffic.go.th/Phase8/ PER_8_032_IN.stream/playlist.m3u8",
+        "url": "https://streaming1.highwaytraffic.go.th/Phase8/%20PER_8_032_IN.stream/playlist.m3u8",
         "display_name": "PER-8-032, Thailand",
         "country_code": "TH",
         "environment": "traffic",

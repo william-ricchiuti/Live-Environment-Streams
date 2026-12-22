@@ -2,7 +2,23 @@
 
 ## [Unreleased]
 
+Stream count: 6,903 → 6,619. Sources: 26 → 24.
+
+### Removed
+- **283 streams whose operators ask for written permission:** `goakamai_hdot` (Hawaii, 247) and
+  `cctv-salatiga` (Salatiga, Indonesia, 36). v4.0.0 listed both as "no terms found", which was
+  wrong. The terms are quoted in `SOURCES-REVIEW.md`, and the export script now excludes both.
+
 ### Changed
+- **Licence notes corrected.** The Taiwan link pointed to a railway dataset; it now points to
+  Keelung City's camera dataset, and the credit follows the licence's own text for the 48 streams
+  found there. The other 15 say "licence not confirmed". Iowa and
+  Norway cite the page that carries the licence. California is "public domain in general".
+  Virginia is marked unclear, because VDOT has used agreements for its video feeds. Sources
+  whose own page we could not read now say so instead of "no terms found".
+- `sources.json` has `terms_result` and `terms_checked`, and `terms_url` is `null` where there is no
+  terms page to link.
+- `attribution` is described as a suggested credit, and the CC BY 4.0 scope is stated.
 - `scripts/validate.py` is report only: it no longer writes `streams.geojson` (it used to mark
   failures `deprecated` and re-stamp `last_verified` on every probe, pass or fail). Results go
   to `validation-report.json`. HLS probes require an `#EXTM3U` playlist. MJPEG and MP4
@@ -19,9 +35,50 @@
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.
 
 ### Added
+- `scripts/test_dataset.py` and `scripts/test_export.py`, and `.github/workflows/test.yml`, which runs
+  them and the checker's tests on every push to `main` and every pull request. No camera is contacted.
 - `PLAYBACK.md`: how to play the streams reliably (live HLS and MJPEG ffmpeg flags, frozen
   versus slow feeds, night pictures) and known operator behaviour, from running the
   production pool 24/7. Linked from the README and `llms.txt`. No data changes.
+
+### Fixed
+- **28 Shreveport cameras had made-up positions and wrong names.** Streams named `shr-cam-…` were
+  listed around Baton Rouge, Lake Charles, Lafayette and Hammond, more than 250 km away, and
+  marked `exact`. For 13 of them the longitude had been made from the camera number. They now carry
+  a neutral name, the Shreveport city point and `coordinates_quality: city`, because their own
+  positions are not known.
+- **224 California cameras moved to the operator's position.** They were more than 200 m off (119 of
+  them more than 5 km, the worst 168 km), mostly because a name had been matched to a town or
+  county centre. 222 positions come from the Caltrans camera list, read through OpenTrafficCamMap's
+  copy of 2026-12-21. Two cameras that are not in the list take the position of another camera at
+  the same place.
+- 156 California cameras change from `city` to `exact`, and so does the only `country_centroid` one,
+  which was in the right place.
+- **Scene labels.** Both `lake` cameras were road cameras matched on the name Lake Charles; they are
+  now `traffic`. The 8 `landmark` cameras in Magelang and 45 other Indonesian cameras labelled
+  `traffic` are named for a square, park, clinic, market or office; they are now `urban`. This was
+  judged from the names, not the pictures.
+- **Labels.** 713 US `display_name` values had lost part of the camera name ("… South of, USA");
+  they have all their words again. One Seattle camera had another camera's name, and seven
+  California names had the wrong county.
+- **Two URLs held a raw space.** One is now percent-encoded. The other was a second copy of
+  SR-132 Chrisman (California) and is gone.
+- `scripts/corrections.json` holds these fixes, and the export script applies them, so the next
+  export keeps them.
+- `validate.py`: a malformed URL is `failed`, not a network problem; a filter that matches no stream
+  and a `--limit` below 1 are errors; the documented `--source` example uses a real name.
+- `export_from_sqlite.py`: an export with no streams stops instead of replacing the file; URLs with
+  `/token=…/`-style path segments are rejected.
+- `regenerate_country_files.py` builds every new file before it touches `data/`.
+- Files are read and written as UTF-8 on every system.
+- `PLAYBACK.md`: every command has a timeout; the MJPEG section covers an ffmpeg bug that makes
+  recordings too fast; the notes on `-re`, `-reconnect` and frozen pictures are corrected.
+- The README's code blocks run in the order they appear, and it says where the undated cameras are.
+
+### Housekeeping
+- `scripts/geocode_swc.py` is gone; its source was retired in 4.0.0.
+- 2.0.0 removed 62 `wzmedia.dot.ca.gov` URLs that answered 403. 59 of them are back (one
+  since 3.0.0, the rest since 4.0.0), after the production pipeline had validated them again.
 
 ## [4.0.0] - 2026-11-03
 
