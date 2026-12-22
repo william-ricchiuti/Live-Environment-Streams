@@ -39,6 +39,15 @@
   or county centre. New positions come from the Caltrans camera list, read through
   OpenTrafficCamMap's copy of 2026-12-21. 151 of them change from `city` to `exact`.
 - One California camera marked `country_centroid` was in the right place; it is now `exact`.
+- **Scene labels.** Both `lake` cameras were road cameras matched on the name Lake Charles; they are
+  now `traffic`. The 8 `landmark` cameras in Magelang and 41 other Indonesian cameras labelled
+  `traffic` are named for a square, park, clinic, market or office; they are now `urban`. This was
+  judged from the names, not the pictures.
+- **Labels.** 714 US `display_name` values had lost part of the camera name ("… South of, USA");
+  they are complete again. One Seattle camera had another camera's name, and five California names
+  had the wrong county.
+- **Two URLs held a raw space.** One is now percent-encoded. The other was a second copy of
+  SR-132 Chrisman (California) and is gone.
 - `scripts/corrections.json` holds these fixes, and the export script applies them, so the next
   export keeps them.
 

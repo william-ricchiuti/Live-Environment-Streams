@@ -11,8 +11,8 @@
     "refresh_method": "static",
     "website": "https://cwwp2.dot.ca.gov",
     "terms_url": "https://dot.ca.gov/conditions-of-use",
-    "stream_count": 1676,
-    "active_count": 1676,
+    "stream_count": 1675,
+    "active_count": 1675,
     "notes": "CCTV streams from Caltrans CWWP2. Includes rows previously labelled Caltrans_D01..D12 and OpenTrafficCamMap."
   },
   "vdot": {

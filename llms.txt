@@ -3,7 +3,7 @@
 ## Purpose
 Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Version 4.0.0 (2026-11-03) is exported from the production camera pool behind twitch.tv/rainsomewherelive.
 
-**6,620 streams · 6 countries (US, ID, TH, NO, TW, DE) · 24 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
+**6,619 streams · 6 countries (US, ID, TH, NO, TW, DE) · 24 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
 
 ## What changed in 4.0.0
 - No SkylineWebcams, YouTube or HTML-page URLs. Every `url` is a direct stream.
@@ -30,7 +30,7 @@ usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,258 streams
+# 6,257 streams
 ```
 
 ## Verification provenance
@@ -45,16 +45,16 @@ Each Feature:
 - `geometry`: Point with `[longitude, latitude]`.
 - `properties`:
   - `name` (string): Camera descriptive name.
-  - `display_name` (string): Human-readable location label.
+  - `display_name` (string): Label for display. US: the camera name; elsewhere: the city or region.
   - `url` (string): Direct stream URL.
   - `country_code` (string): ISO 3166-1 alpha-2.
-  - `environment` (string): `traffic` (6,612), `landmark`.
+  - `environment` (string): `traffic` (6,570), `urban` (49: squares, parks, clinics, markets and offices in Indonesia).
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low` (production scoring tier).
   - `scene_type` (string): Granular scene label.
-  - `url_type` (string): `hls` = .m3u8 manifest (6,549). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
+  - `url_type` (string): `hls` = .m3u8 manifest (6,548). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
   - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,322). `city` = position shared by 3+ cameras (298). `country_centroid` = country-level fallback (none in this release).
+  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,321). `city` = position shared by 3+ cameras (298). `country_centroid` = country-level fallback (none in this release).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
@@ -64,7 +64,7 @@ Each Feature:
 
 | source_family | Operator | Streams | License |
 |---------------|----------|---------|---------|
-| caltrans | California DOT | 1,676 | public domain |
+| caltrans | California DOT | 1,675 | public domain |
 | vdot | Virginia DOT | 1,174 | public sector, no terms found |
 | mndot | Minnesota DOT | 973 | public sector, no terms found |
 | iowa_dot | Iowa DOT | 543 | CC BY 4.0 |
@@ -102,7 +102,7 @@ rainy = [f for f in streams
 ```
 
 ## File structure
-- `streams.geojson`: Master file (all 6,620 streams).
+- `streams.geojson`: Master file (all 6,619 streams).
 - `sources.json`: Per-source metadata.
 - `SOURCES-REVIEW.md`: Licence/terms finding per source, included or excluded.
 - `data/`: Per-country GeoJSON files (e.g. `data/US.json`).

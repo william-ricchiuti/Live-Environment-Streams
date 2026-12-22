@@ -251,6 +251,15 @@ def normalised_url_key(url):
     return (host, parts.path, parts.query)
 
 
+def us_label(name, label):
+    """US labels are the camera name plus "USA", but some lost words on the way ("... South of,
+    USA"). Rebuild those from the name; leave a label that has every word of the name alone."""
+    words = [Counter(re.findall(r"[^\W_]+", s.lower())) for s in (re.sub(r"^US - ", "", name), label)]
+    if not words[0] - words[1]:
+        return label
+    return re.sub(r"^US - ([^-]+?) - ", r"\1 ", name) + ", USA"
+
+
 def coordinates_quality(confidence, shared_count):
     """Camera-level unless the position is shared by several cameras or the
     importer marked it as a fallback."""
@@ -282,7 +291,7 @@ def build(db_path, now_epoch, corrections=None):
     seen_urls = set()
     for (url, title, display_name, lat, lng, cc, source, category, scene_type,
          width, height, last_validated, tier, source_kind, geo_conf, quarantine_until) in rows:
-        url = (url or "").strip()
+        url = (url or "").strip().replace(" ", "%20")
         family = canonical_family(source)
         if family in RETIRED_FAMILIES:
             excluded["retired_family"] += 1
@@ -359,14 +368,18 @@ def build(db_path, now_epoch, corrections=None):
         name = (title or "").strip() or (display_name or "").strip() or family
         if family == "hessen_mobil":
             name = name.replace("Germany - NRW - ", "Germany - Hessen - ")
+        country = (cc or "").strip().upper() or "XX"
+        label = (display_name or "").strip()
+        if country == "US":
+            label = us_label(name, label)
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [round(lng, 6), round(lat, 6)]},
             "properties": {
                 "name": name,
                 "url": url,
-                "display_name": (display_name or "").strip() or name,
-                "country_code": (cc or "").strip().upper() or "XX",
+                "display_name": label or name,
+                "country_code": country,
                 "environment": environment,
                 "source_family": family,
                 "quality_tier": (tier or "standard").strip().lower(),

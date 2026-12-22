@@ -4,10 +4,10 @@ A curated, agent-optimized GeoJSON dataset of public live camera streams, mostly
 authorities, in the US, Indonesia, Thailand, Norway, Taiwan and Germany.
 Originally created to power [twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive).
 
-**6,620 streams · 6 countries · 24 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
+**6,619 streams · 6 countries · 24 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
 
 **Data freshness:** exported 2026-11-03 from the production camera pool. Every stream was in
-the validated pool on that date, but 1,308 of the 6,620 have no `last_verified` timestamp, and
+the validated pool on that date, but 1,308 of the 6,619 have no `last_verified` timestamp, and
 the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). See [Known limitations](#known-limitations).
 
 Version 4.0.0 (2026-11-03) was a fresh export of the production camera pool; the corrections
@@ -46,7 +46,7 @@ usable = [
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"
 ]
-# 6,258 streams; pass the URL straight to ffmpeg/ffprobe
+# 6,257 streams; pass the URL straight to ffmpeg/ffprobe
 # (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
@@ -140,7 +140,7 @@ Each `Feature` in `streams.geojson`:
 | Property | Type | Description |
 |----------|------|-------------|
 | `name` | string | Descriptive camera name |
-| `display_name` | string | Human-readable location label (city/region) |
+| `display_name` | string | Label for display. US: the camera name; elsewhere: the city or region |
 | `url` | string | Stream URL (HLS manifest, MJPEG stream or MP4 clip) |
 | `country_code` | string | ISO 3166-1 alpha-2 country code |
 | `environment` | string | Scene category (see table below) |
@@ -159,8 +159,8 @@ Each `Feature` in `streams.geojson`:
 
 | Environment | Count | Description |
 |-------------|------:|-------------|
-| `traffic` | 6,612 | Road/highway cameras |
-| `landmark` | 8 | Landmarks |
+| `traffic` | 6,570 | Road/highway cameras |
+| `urban` | 49 | Indonesian city cameras named for a square, park, clinic, market or office, not a road |
 
 Scenic, coastal and mountain cameras from commercial networks were dropped in 4.0.0 because
 their terms do not allow listing them (see `SOURCES-REVIEW.md`).
@@ -169,7 +169,7 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Type | Count | How to use |
 |------|------:|------------|
-| `hls` | 6,549 | Pass directly to ffmpeg/ffprobe |
+| `hls` | 6,548 | Pass directly to ffmpeg/ffprobe |
 | `mjpeg` | 63 | `ffmpeg -f mpjpeg -i <url>` |
 | `mp4` | 8 | Short clips the operator replaces every few minutes; re-fetch to update |
 
@@ -177,7 +177,7 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Quality | Count | Accuracy |
 |---------|------:|----------|
-| `exact` | 6,322 | Camera-level position, not shared with two or more other cameras. California was checked against the Caltrans list (all but 4 cameras matched, within 1 km); other sources were not checked one by one |
+| `exact` | 6,321 | Camera-level position, not shared with two or more other cameras. California was checked against the Caltrans list (all but 4 cameras matched, within 1 km); other sources were not checked one by one |
 | `city` | 298 | Three or more cameras share one position (interchange or city level). Includes 28 Shreveport cameras placed on the city point because their own positions are not known |
 | `country_centroid` | 0 | Fallback; do not use for geo-queries |
 
@@ -185,7 +185,7 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Source | Streams | Operator | Licence / basis |
 |--------|--------:|----------|-----------------|
-| caltrans | 1,676 | California DOT | Public domain |
+| caltrans | 1,675 | California DOT | Public domain |
 | vdot | 1,174 | Virginia DOT | Public sector, no terms found |
 | mndot | 973 | Minnesota DOT | Public sector, no terms found |
 | iowa_dot | 543 | Iowa DOT | CC BY 4.0 |
@@ -206,7 +206,7 @@ Why each source is in or out: `SOURCES-REVIEW.md`.
 
 | Country | Streams |
 |---------|--------:|
-| US | 5,701 |
+| US | 5,700 |
 | ID | 587 |
 | TH | 155 |
 | NO | 106 |
@@ -236,7 +236,7 @@ it does not grant any right to the footage.
 ## Directory structure
 
 ```
-streams.geojson          # Master file (all 6,620 streams)
+streams.geojson          # Master file (all 6,619 streams)
 LICENSE                  # CC BY 4.0 (data); scripts/LICENSE is MIT
 CITATION.cff             # How to cite the dataset
 sources.json             # Per-source metadata (licence, attribution, terms URL, counts)
@@ -257,7 +257,7 @@ scripts/
 
 `validate.yml` runs only when started by hand. Each run probes one fixed shard of about 1/14
 of the streams (all URL types), so 14 runs cover the whole file once; it never probes all
-6,620 in one run. It is report only: no stream is changed, whatever the outcome, so
+6,619 in one run. It is report only: no stream is changed, whatever the outcome, so
 `status` and `last_verified` keep meaning what the production pipeline recorded. Results go
 to `validation-report.json`; Indonesian and Thai timeouts are recorded as
 `unreachable_from_runner`, not as dead. Nothing is pushed: the report is uploaded as a
