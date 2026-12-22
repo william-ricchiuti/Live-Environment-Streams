@@ -1,4 +1,4 @@
-# Source licence review (v4.0.0, 2026-11-03)
+# Source licence review (v4.0.0, 2026-11-03; corrected 2026-12-22)
 
 Which camera sources this dataset publishes, and why. The question for each
 source: may its public stream URL, camera name and coordinates be listed in a
@@ -19,6 +19,10 @@ Verdicts:
 
 Counts are rows in the production pool on 2026-11-03.
 
+**Correction, 2026-12-22:** v4.0.0 published `goakamai_hdot` (247 streams) and `cctv-salatiga`
+(36 streams) with the note "no terms found". Both operators do publish terms, and both ask for
+written permission. The two sources are now excluded and their rows removed.
+
 ## Published
 
 | Family | Operator | Verdict | Licence / basis | Attribution | Terms read |
@@ -33,7 +37,6 @@ Counts are rows in the production pool on 2026-11-03.
 | `seattle_sdot` | Seattle DOT | Cleared (provisional) | City open-data camera layer, licence not specified | City of Seattle DOT | Seattle open-data portal |
 | `ladotd_511` | Louisiana DOTD | Cleared (provisional) | 511LA disclaimer covers only accuracy | Louisiana DOTD (511LA) | https://511la.org/about/disclaimer |
 | `deldot` | DelDOT | Cleared (provisional) | No terms found | DelDOT | https://deldot.gov |
-| `goakamai_hdot` | Hawaii DOT | Cleared (provisional) | No terms found | Hawaii DOT (GoAkamai) | https://hidot.hawaii.gov |
 | `trafficvision` | Thailand Department of Highways | Cleared (provisional) | No terms found | Department of Highways, Thailand | https://www.highwaytraffic.go.th |
 | `hessen_mobil` (was mislabelled `autobahn_nrw`) | Hessen Mobil | Cleared (provisional) | No licence found; site was unreadable (TLS error) | Hessen Mobil | https://www.verkehrsservice.hessen.de |
 | `atcs-*`, `cctv-*` (Indonesian cities) | Municipal transport offices (Dinas Perhubungan) | Cleared (provisional) | Published for the public, no terms found | Dinas Perhubungan of the city | none found |
@@ -49,6 +52,8 @@ iticfoundation.org, a private Cianjur host, and bare IP addresses.
 |---|---:|---|---|
 | `opencctv` (incl. `opencctv-eame`) | 3,509 | Its terms forbid scraping and bulk download, and say the feeds stay the operators' property. Rows collected through it are not republished. The government feeds behind it (Korean city ITS, Indonesian, Brazilian, Thai) could come back once they are sourced from each agency directly. | https://opencctv.org/terms |
 | `nysdot_511` (incl. `nysdot`, `nysdot_probe`) | 1,492 | 511NY releases its feeds only to developers who accept the NYSDOT Developers Access Agreement. We could not read that agreement, so this source is on hold until it is reviewed. | https://511ny.org/developers/resources |
+| `goakamai_hdot` | 247 | The GoAkamai disclaimer: "You may not publish, display, distribute or commercially exploit any of its content without the express written permission of the Hawaii State Department of Transportation and the City and County of Honolulu Department of Transportation Services." It doesn't mention links to streams; we leave the source out rather than rely on that. Listed in v4.0.0 by mistake. | https://www.goakamai.org/disclaimer/ |
+| `cctv-salatiga` | 36 | The city's CCTV portal: "Dilarang merekam, menyimpan, menyebarluaskan, atau memanfaatkan tayangan CCTV untuk kepentingan pribadi maupun komersial tanpa izin tertulis dari Pengelola CCTV" (no recording, storing, distributing or using the footage, for personal or commercial purposes, without written permission). It doesn't mention links to streams; we leave the source out rather than rely on that. Listed in v4.0.0 by mistake. | https://cctv.salatiga.go.id/ |
 | `aldot` | 552 | The streams are now encrypted with FairPlay `SAMPLE-AES` DRM (checked 2026-11-03 from two networks). They cannot be played without a licence server, and DRM is an access control we should not route around. | n/a |
 | `manual` | 247 | Collected through opencctv; mixed private hosts, including livecameras.gr, which forbids retransmitting its streams. | https://opencctv.org/terms |
 | `itic` | 98 | A private non-profit that marks its material "all rights reserved" and states no open licence. | https://www.iticfoundation.org/open-data-sharing |

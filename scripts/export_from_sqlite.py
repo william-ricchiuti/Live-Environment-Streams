@@ -61,6 +61,8 @@ LICENCE_EXCLUDED_FAMILIES = {
     "skyrail": "personal use only, no data extraction",
     "balticlivecam": "all rights reserved; token URLs",
     "wetmet-poconos": "commercial; per-client uid parameter",
+    "goakamai_hdot": "no republishing without written permission from Hawaii DOT and Honolulu DTS",
+    "cctv-salatiga": "no recording, distribution or use of the footage without written permission",
     "aldot": "streams now FairPlay SAMPLE-AES encrypted (checked 2026-11-03)",
 }
 
@@ -76,7 +78,6 @@ PUBLISHED_FAMILIES = {
     "seattle_sdot": ("City of Seattle Department of Transportation", ("61e0c5d388c2e.streamlock.net",)),
     "ladotd_511": ("Louisiana DOTD (511LA)", ("dotd.la.gov",)),
     "deldot": ("DelDOT (Delaware Department of Transportation)", ("deldot.gov",)),
-    "goakamai_hdot": ("Hawaii Department of Transportation (GoAkamai)", ("cdn3.wowza.com",)),
     "vegvesen_video": ("Statens vegvesen (NLOD)", ("kamera.vegvesen.no",)),
     "tdx_city_cctv": ("Keelung City Government via TDX (OGDL-Taiwan-1.0)", ("cctv.klcg.gov.tw",)),
     "trafficvision": ("Department of Highways, Thailand", ("highwaytraffic.go.th",)),
@@ -92,7 +93,6 @@ PUBLISHED_FAMILIES = {
     "cctv-kebumen": ("Dinas Perhubungan Kebumen (Indonesia)", ("kebumenkab.go.id",)),
     "cctv-magelang": ("Dinas Perhubungan Magelang (Indonesia)", ("magelangkota.go.id",)),
     "cctv-padang": ("Dinas Perhubungan Padang (Indonesia)", ("padang.go.id",)),
-    "cctv-salatiga": ("Dinas Perhubungan Salatiga (Indonesia)", ("salatiga.go.id",)),
     "cctv-wonosobo": ("Dinas Perhubungan Wonosobo (Indonesia)", ("wonosobokab.go.id",)),
 }
 

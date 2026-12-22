@@ -4,17 +4,18 @@ A curated, agent-optimized GeoJSON dataset of public live camera streams, mostly
 authorities, in the US, Indonesia, Thailand, Norway, Taiwan and Germany.
 Originally created to power [twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive).
 
-**6,903 streams · 6 countries · 26 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
+**6,620 streams · 6 countries · 24 sources · all public-sector operators, almost all traffic cameras · direct stream URLs (HLS, MJPEG, MP4) with no tokens or signatures**
 
 **Data freshness:** exported 2026-11-03 from the production camera pool. Every stream was in
-the validated pool on that date, but 1,308 of the 6,903 have no `last_verified` timestamp, and
+the validated pool on that date, but 1,308 of the 6,620 have no `last_verified` timestamp, and
 the recorded timestamps range from 2026-01-25 to 2026-11-04 (UTC). See [Known limitations](#known-limitations).
 
-Version 4.0.0 (2026-11-03) is a fresh export of the production camera pool. Every source was
-reviewed against its operator's terms (see [`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)): 5 of the
-26 have an explicit licence or open-data terms; the other 21 are public-sector feeds with no
-terms found, listed provisionally because nothing we found forbids it. Only URLs with no tokens
-or signatures are included. Not every URL plays from everywhere: Indonesian and Thai feeds often
+Version 4.0.0 (2026-11-03) was a fresh export of the production camera pool; the corrections
+made since are in [`CHANGELOG.md`](CHANGELOG.md). We looked for each operator's terms (see
+[`SOURCES-REVIEW.md`](SOURCES-REVIEW.md)): 5 of the 24 sources have an explicit licence or
+open-data terms. For the other 19 we found no reuse terms, and they are listed provisionally.
+That is not permission: check with the operator before you reuse the video. Only URLs with no
+tokens or signatures are included. Not every URL plays from everywhere: Indonesian and Thai feeds often
 time out from North America or Europe, the 8 `mp4` entries are short clips the operator
 refreshes rather than live streams, and Seattle DOT cuts viewers off after about 190 s (see
 [`PLAYBACK.md`](PLAYBACK.md)). SkylineWebcams and YouTube are gone. See [`CHANGELOG.md`](CHANGELOG.md).
@@ -45,7 +46,7 @@ usable = [
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"
 ]
-# 6,389 streams; pass the URL straight to ffmpeg/ffprobe
+# 6,134 streams; pass the URL straight to ffmpeg/ffprobe
 # (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
@@ -67,8 +68,8 @@ streams = json.load(urllib.request.urlopen(URL))["features"]
 # One country only (smaller download): https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/NO.json
 ```
 
-Pin a version instead of `main` by using a release tag in the URL, e.g.
-`https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/v4.0.0/streams.geojson`.
+To pin a version, put a release tag in the URL instead of `main`. Don't pin `v4.0.0`: it still
+lists the 283 Hawaii and Salatiga streams removed since (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Usage
 
@@ -100,7 +101,7 @@ no_streams = [f for f in streams if f["properties"]["country_code"] == "NO"]
 hd = [f for f in streams
       if f["properties"]["resolution"]
       and int(f["properties"]["resolution"].split("x")[1]) >= 720]
-# 1,028 streams
+# 949 streams
 ```
 
 ## GeoJSON schema
@@ -158,7 +159,7 @@ Each `Feature` in `streams.geojson`:
 
 | Environment | Count | Description |
 |-------------|------:|-------------|
-| `traffic` | 6,893 | Road/highway cameras |
+| `traffic` | 6,610 | Road/highway cameras |
 | `landmark` | 8 | Landmarks |
 | `lake` | 2 | Lake views |
 
@@ -169,7 +170,7 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Type | Count | How to use |
 |------|------:|------------|
-| `hls` | 6,832 | Pass directly to ffmpeg/ffprobe |
+| `hls` | 6,549 | Pass directly to ffmpeg/ffprobe |
 | `mjpeg` | 63 | `ffmpeg -f mpjpeg -i <url>` |
 | `mp4` | 8 | Short clips the operator replaces every few minutes; re-fetch to update |
 
@@ -177,8 +178,8 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Quality | Count | Accuracy |
 |---------|------:|----------|
-| `exact` | 6,453 | Position from the operator's feed, not shared with two or more other cameras |
-| `city` | 449 | Three or more cameras share one position (interchange or city level) |
+| `exact` | 6,198 | Position from the operator's feed, not shared with two or more other cameras |
+| `city` | 421 | Three or more cameras share one position (interchange or city level) |
 | `country_centroid` | 1 | Fallback; do not use for geo-queries |
 
 ## Sources
@@ -193,12 +194,11 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 | seattle_sdot | 341 | Seattle DOT | Public sector, no terms found |
 | ladotd_511 | 330 | Louisiana DOTD | Public sector, no terms found |
 | deldot | 260 | Delaware DOT | Public sector, no terms found |
-| goakamai_hdot | 247 | Hawaii DOT | Public sector, no terms found |
 | trafficvision | 155 | Thailand Department of Highways | Public sector, no terms found |
 | vegvesen_video | 106 | Statens vegvesen (Norway) | NLOD |
 | tdx_city_cctv | 63 | Keelung City via Taiwan TDX | OGDL-Taiwan 1.0 |
 | hessen_mobil | 8 | Hessen Mobil (Germany) | Public sector, no terms found |
-| 13 Indonesian city families (`atcs-*`, `cctv-*`) | 623 | City transport offices | Public sector, no terms found |
+| 12 Indonesian city families (`atcs-*`, `cctv-*`) | 587 | City transport offices | Public sector, no terms found |
 
 Full per-source metadata (licence, attribution, terms URL, counts) is in `sources.json`.
 Why each source is in or out: `SOURCES-REVIEW.md`.
@@ -207,8 +207,8 @@ Why each source is in or out: `SOURCES-REVIEW.md`.
 
 | Country | Streams |
 |---------|--------:|
-| US | 5,948 |
-| ID | 623 |
+| US | 5,701 |
+| ID | 587 |
 | TH | 155 |
 | NO | 106 |
 | TW | 63 |
@@ -237,7 +237,7 @@ it does not grant any right to the footage.
 ## Directory structure
 
 ```
-streams.geojson          # Master file (all 6,903 streams)
+streams.geojson          # Master file (all 6,620 streams)
 LICENSE                  # CC BY 4.0 (data); scripts/LICENSE is MIT
 CITATION.cff             # How to cite the dataset
 sources.json             # Per-source metadata (licence, attribution, terms URL, counts)
@@ -258,7 +258,7 @@ scripts/
 
 `validate.yml` runs only when started by hand. Each run probes one fixed shard of about 1/14
 of the streams (all URL types), so 14 runs cover the whole file once; it never probes all
-6,903 in one run. It is report only: no stream is changed, whatever the outcome, so
+6,620 in one run. It is report only: no stream is changed, whatever the outcome, so
 `status` and `last_verified` keep meaning what the production pipeline recorded. Results go
 to `validation-report.json`; Indonesian and Thai timeouts are recorded as
 `unreachable_from_runner`, not as dead. Nothing is pushed: the report is uploaded as a
@@ -266,8 +266,8 @@ workflow artifact for review.
 
 ## Known limitations
 
-1. **Mostly traffic cameras, mostly the US.** 4.0.0 keeps only reviewed sources: 5 of the 26
-   have explicit licence or open-data terms, and 21 are public-sector feeds with no terms found,
+1. **Mostly traffic cameras, mostly the US.** Only reviewed sources are listed: 5 of the 24
+   have explicit licence or open-data terms, and 19 are public-sector feeds with no terms found,
    listed provisionally (see 4). Scenic networks and the opencctv aggregator were dropped because
    their terms do not allow listing them, so Korea, Europe
    (apart from Norway and Hesse) and most scenic views are gone for now.
@@ -277,7 +277,7 @@ workflow artifact for review.
    recorded. Cameras stay in the pool while they keep playing, and not every pass re-stamps
    the time. 1,308 streams have no recorded timestamp at all.
 4. **Provisional clearances.** Most US DOTs and the Indonesian/Thai agencies publish their
-   feeds without stated terms. They are listed because nothing we found forbids it. If an
+   feeds without stated reuse terms that we could find. That is not permission. If an
    operator objects, open an issue and the source will be removed.
 
 ## Contributing

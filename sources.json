@@ -127,22 +127,6 @@
     "active_count": 260,
     "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md)."
   },
-  "goakamai_hdot": {
-    "full_name": "Hawaii Department of Transportation (GoAkamai)",
-    "country": "US",
-    "license_type": "public_sector_unspecified",
-    "license": "none found",
-    "attribution": "Hawaii Department of Transportation (GoAkamai)",
-    "url_types": [
-      "hls"
-    ],
-    "refresh_method": "static",
-    "website": "https://goakamai.org",
-    "terms_url": "https://hidot.hawaii.gov",
-    "stream_count": 247,
-    "active_count": 247,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md)."
-  },
   "trafficvision": {
     "full_name": "Thailand Department of Highways",
     "country": "TH",
@@ -293,22 +277,6 @@
     "license_type": "public_sector_unspecified",
     "license": "none found",
     "attribution": "Dinas Perhubungan Bandung (Indonesia)",
-    "url_types": [
-      "hls"
-    ],
-    "refresh_method": "static",
-    "website": null,
-    "terms_url": null,
-    "stream_count": 36,
-    "active_count": 36,
-    "notes": "Public-sector feed published for the public; no reuse terms found (provisional clearance, see SOURCES-REVIEW.md). Feeds can be slow or unreachable from outside Indonesia."
-  },
-  "cctv-salatiga": {
-    "full_name": "Salatiga city transport office (Dinas Perhubungan), Indonesia",
-    "country": "ID",
-    "license_type": "public_sector_unspecified",
-    "license": "none found",
-    "attribution": "Dinas Perhubungan Salatiga (Indonesia)",
     "url_types": [
       "hls"
     ],

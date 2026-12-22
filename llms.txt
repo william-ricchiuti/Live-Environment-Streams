@@ -3,18 +3,18 @@
 ## Purpose
 Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Version 4.0.0 (2026-11-03) is exported from the production camera pool behind twitch.tv/rainsomewherelive.
 
-**6,903 streams · 6 countries (US, ID, TH, NO, TW, DE) · 26 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
+**6,620 streams · 6 countries (US, ID, TH, NO, TW, DE) · 24 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
 
 ## What changed in 4.0.0
 - No SkylineWebcams, YouTube or HTML-page URLs. Every `url` is a direct stream.
-- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 26 have explicit licence or open-data terms; 21 are public-sector feeds with no terms found, listed provisionally. No token or signed URLs.
+- Only reviewed sources (see `SOURCES-REVIEW.md`): 5 of 24 have explicit licence or open-data terms; 19 are public-sector feeds with no terms found, listed provisionally. That is not permission to reuse the video. No token or signed URLs.
 - New `attribution` property; new `url_type` values `mjpeg` and `mp4`.
 
 ## Direct download (no clone)
 - All streams: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson
 - One country: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/<ISO2>.json (US, ID, TH, NO, TW, DE)
 - Source metadata: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/sources.json
-- Pin a version by replacing `main` with a release tag (e.g. `v4.0.0`).
+- To pin a version, replace `main` with a release tag. Don't pin `v4.0.0`: it still lists 283 streams removed since for licence reasons.
 
 ## Playback
 Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, wall-clock timestamps for MJPEG, detect frozen pictures by frame progress, and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
@@ -30,7 +30,7 @@ usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,389 streams
+# 6,134 streams
 ```
 
 ## Verification provenance
@@ -48,13 +48,13 @@ Each Feature:
   - `display_name` (string): Human-readable location label.
   - `url` (string): Direct stream URL.
   - `country_code` (string): ISO 3166-1 alpha-2.
-  - `environment` (string): `traffic` (6,893), `landmark`, `lake`.
+  - `environment` (string): `traffic` (6,610), `landmark`, `lake`.
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low` (production scoring tier).
   - `scene_type` (string): Granular scene label.
-  - `url_type` (string): `hls` = .m3u8 manifest (6,832). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
-  - `resolution` (string|null): Probed `WxH` where known; 1,028 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = operator position not shared by 3+ cameras (6,453). `city` = position shared by 3+ cameras (449). `country_centroid` = fallback (1).
+  - `url_type` (string): `hls` = .m3u8 manifest (6,549). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
+  - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
+  - `coordinates_quality` (string): `exact` = operator position not shared by 3+ cameras (6,198). `city` = position shared by 3+ cameras (421). `country_centroid` = fallback (1).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
@@ -72,19 +72,18 @@ Each Feature:
 | seattle_sdot | Seattle DOT | 341 | public sector, no terms found |
 | ladotd_511 | Louisiana DOTD | 330 | public sector, no terms found |
 | deldot | Delaware DOT | 260 | public sector, no terms found |
-| goakamai_hdot | Hawaii DOT | 247 | public sector, no terms found |
 | trafficvision | Thailand Dept. of Highways | 155 | public sector, no terms found |
 | vegvesen_video | Statens vegvesen (Norway) | 106 | NLOD |
 | tdx_city_cctv | Keelung City via Taiwan TDX | 63 | OGDL-Taiwan 1.0 |
 | hessen_mobil | Hessen Mobil (Germany) | 8 | public sector, no terms found |
-| atcs-* / cctv-* | Indonesian city transport offices (13 families) | 623 | public sector, no terms found |
+| atcs-* / cctv-* | Indonesian city transport offices (12 families) | 587 | public sector, no terms found |
 
 Full metadata in `sources.json` (license, attribution, terms_url, stream/active counts).
 
 ## Agent query patterns
 
 1. **Filter by `url_type`.** `hls` works directly with ffmpeg/ffprobe; `mjpeg` needs `-f mpjpeg`.
-2. **Coordinates are camera-level for 93% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` is fine for weather lookups.
+2. **Coordinates are camera-level for 94% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` is fine for weather lookups.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).
 5. **Keep attribution.** Each feature's `attribution` is the credit its operator asks for.
@@ -99,11 +98,11 @@ hd = [f for f in streams if f["properties"]["resolution"]
 # Rain-prone regions
 rainy = [f for f in streams
          if f["properties"]["country_code"] in ("NO", "ID", "TH", "TW")
-         or f["properties"]["source_family"] in ("seattle_sdot", "goakamai_hdot")]
+         or f["properties"]["source_family"] == "seattle_sdot"]
 ```
 
 ## File structure
-- `streams.geojson`: Master file (all 6,903 streams).
+- `streams.geojson`: Master file (all 6,620 streams).
 - `sources.json`: Per-source metadata.
 - `SOURCES-REVIEW.md`: Licence/terms finding per source, included or excluded.
 - `data/`: Per-country GeoJSON files (e.g. `data/US.json`).

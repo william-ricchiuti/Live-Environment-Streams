@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Removed
+- **283 streams whose operators ask for written permission:** `goakamai_hdot` (Hawaii, 247) and
+  `cctv-salatiga` (Salatiga, Indonesia, 36). v4.0.0 listed both as "no terms found", which was
+  wrong. The terms are quoted in `SOURCES-REVIEW.md`, and the export script now excludes both.
+
 ### Changed
 - `scripts/validate.py` is report only: it no longer writes `streams.geojson` (it used to mark
   failures `deprecated` and re-stamp `last_verified` on every probe, pass or fail). Results go
