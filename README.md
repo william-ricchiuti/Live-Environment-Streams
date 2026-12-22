@@ -250,10 +250,12 @@ data/                    # Per-country GeoJSON subsets (e.g. data/US.json)
 scripts/
   export_from_sqlite.py  # Build streams.geojson from a camera SQLite DB, with the publication policy
   validate.py            # Probe stream URLs and write a report; never changes the data
-  geocode_swc.py         # Legacy: SkylineWebcams geocoding (source retired in 4.0.0)
   regenerate_country_files.py  # Rebuild data/ from streams.geojson
+  corrections.json       # Reviewed fixes to single rows, applied on export
   stats.py               # Print dataset statistics
+  test_*.py              # Offline tests: published data, export script, stream checker
 .github/workflows/
+  test.yml               # Offline tests on every push and pull request
   validate.yml           # Manual-trigger validation, one shard per run, report as an artifact
 ```
 
@@ -266,6 +268,12 @@ of the streams (all URL types), so 14 runs cover the whole file once; it never p
 to `validation-report.json`; Indonesian and Thai timeouts are recorded as
 `unreachable_from_runner`, not as dead. Nothing is pushed: the report is uploaded as a
 workflow artifact for review.
+
+`ok` in the report means the server answered with the right kind of file. It does not prove that
+live video plays: a finished recording or a frozen picture is also `ok`.
+
+`test.yml` runs on every push to `main` and every pull request. It checks the published files, the
+totals in this README, the export script and the checker, without contacting any camera.
 
 ## Known limitations
 
@@ -292,10 +300,12 @@ To add a new source:
    `scripts/export_from_sqlite.py`.
 2. Add streams to `streams.geojson` following the schema above. All fields are required,
    including `attribution` (`resolution` and `last_verified` may be `null`). Never add URLs with tokens or signatures.
+   The next export rebuilds this file from the maintainer's database, so say in the pull request
+   that the streams need importing there. To fix a single row, add it to `scripts/corrections.json` too.
 3. Add source metadata to `sources.json`.
 4. Run `python scripts/regenerate_country_files.py` to update `data/`.
-5. Run `python scripts/stats.py` to verify counts.
-6. Update this README with new totals.
+5. Run `python scripts/stats.py` for the counts, and update the totals here and in `llms.txt`.
+6. Run `python scripts/test_dataset.py`. It fails if a file or a total is out of step.
 
 <div align="center">
   <code>#dataset</code> <code>#computer-vision</code> <code>#live-weather</code> <code>#machine-learning</code> <code>#webcams</code>

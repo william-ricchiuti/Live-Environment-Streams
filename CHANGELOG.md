@@ -32,6 +32,8 @@
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.
 
 ### Added
+- `scripts/test_dataset.py` and `scripts/test_export.py`, and `.github/workflows/test.yml`, which runs
+  them and the checker's tests on every push to `main` and every pull request. No camera is contacted.
 - `PLAYBACK.md`: how to play the streams reliably (live HLS and MJPEG ffmpeg flags, frozen
   versus slow feeds, night pictures) and known operator behaviour, from running the
   production pool 24/7. Linked from the README and `llms.txt`. No data changes.
@@ -58,6 +60,18 @@
   SR-132 Chrisman (California) and is gone.
 - `scripts/corrections.json` holds these fixes, and the export script applies them, so the next
   export keeps them.
+
+- `validate.py`: a malformed URL is `failed`, not a network problem; a filter that matches no stream
+  and a `--limit` below 1 are errors; the documented `--source` example uses a real name.
+- `export_from_sqlite.py`: an export with no streams stops instead of replacing the file; URLs with
+  `/token=…/`-style path segments are rejected.
+- `regenerate_country_files.py` builds the new files before it replaces `data/`.
+- Files are read and written as UTF-8 on every system.
+
+### Housekeeping
+- `scripts/geocode_swc.py` is gone; its source was retired in 4.0.0.
+- 2.0.0 removed 62 `wzmedia.dot.ca.gov` URLs that answered 403. 59 of them came back in 4.0.0,
+  after the production pipeline had validated them again.
 
 ## [4.0.0] - 2026-11-03
 
