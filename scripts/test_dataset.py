@@ -28,6 +28,8 @@ ENUMS = {"url_type": {"hls", "mjpeg", "mp4"}, "coordinates_quality": {"exact", "
 BOXES = {"US": (18, 72, -180, -66), "ID": (-11, 6.5, 95, 141.1), "TH": (5.5, 20.6, 97, 106),
          "NO": (57.5, 81, 4, 32), "TW": (21.8, 25.5, 119, 122.3), "DE": (47.2, 55.1, 5.8, 15.1)}
 
+CORRECTIONS = ex.load_corrections()
+
 
 def read(path):
     return (ROOT / path).read_text(encoding="utf-8")
@@ -45,7 +47,8 @@ def problems(feature):
         reason = ex.url_exclusion(p["url"], family)
         if reason:
             out.append(reason)
-        if p["attribution"] != ex.PUBLISHED_FAMILIES[family][0]:
+        fix = CORRECTIONS.get(p["url"], {})
+        if p["attribution"] != fix.get("attribution", ex.PUBLISHED_FAMILIES[family][0]):
             out.append("attribution differs from the export script")
     if re.search(r"\s", p["url"]):
         out.append("whitespace in url")
@@ -105,14 +108,16 @@ class DatasetTests(unittest.TestCase):
 
     def test_corrections_are_applied(self):
         by_url = {f["properties"]["url"]: f for f in self.features}
-        for url, fix in ex.load_corrections().items():
+        for url, fix in CORRECTIONS.items():
             if "drop" in fix:
                 self.assertNotIn(url, by_url)
                 continue
-            f = by_url[url]
+            f = by_url.get(url)
+            if f is None:
+                continue  # the camera has left the pool since
             if "position" in fix:
                 self.assertEqual(f["geometry"]["coordinates"], fix["position"], url)
-            for key in ("name", "scene_type", "coordinates_quality"):
+            for key in ("name", "scene_type", "coordinates_quality", "attribution"):
                 if key in fix:
                     self.assertEqual(f["properties"][key], fix[key], url)
 
@@ -138,6 +143,8 @@ class DatasetTests(unittest.TestCase):
                 if value.startswith(("atcs-", "cctv-")):
                     continue  # one combined row
                 self.assertRegex(readme, rf"(?m)^\| `?{re.escape(value)}`? \| {n:,} \|", f"{key} table")
+                if key == "source_family":
+                    self.assertRegex(llms, rf"(?m)^\| {re.escape(value)} \| [^|]+ \| {n:,} \|", "llms.txt table")
         cities = {k: v["stream_count"] for k, v in self.sources.items() if k.startswith(("atcs-", "cctv-"))}
         self.assertRegex(readme, rf"\| {len(cities)} Indonesian city families .* \| {sum(cities.values()):,} \|")
 

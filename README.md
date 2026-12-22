@@ -33,8 +33,8 @@ streams = json.load(urllib.request.urlopen(URL))["features"]
 # One country only (smaller download): https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/NO.json
 ```
 
-To pin a version, put a release tag in the URL instead of `main`. Don't pin `v4.0.0`: it still
-lists the 283 Hawaii and Salatiga streams removed since (see [`CHANGELOG.md`](CHANGELOG.md)).
+To pin a version, put a release tag newer than `v4.0.0`, or a commit hash, in the URL instead of
+`main`. `v4.0.0` still lists the 283 Hawaii and Salatiga streams removed since (see [`CHANGELOG.md`](CHANGELOG.md)).
 
 ## Data quality
 
@@ -63,7 +63,7 @@ usable = [
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"
 ]
-# 6,257 streams; pass the URL straight to ffmpeg/ffprobe
+# 6,262 streams; pass the URL straight to ffmpeg/ffprobe
 # (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
@@ -71,7 +71,7 @@ To leave out cameras with no recent check, also require `last_verified` (an ISO 
 `f["properties"]["last_verified"] and f["properties"]["last_verified"] >= "2026-08-05"` works).
 
 Add `"mjpeg"` and `"mp4"` to the `url_type` filter if your pipeline handles them
-(for MJPEG, `ffprobe -f mpjpeg <url>`).
+(for MJPEG, `ffprobe -rw_timeout 15000000 -f mpjpeg <url>`).
 
 **Before you build a player, read [`PLAYBACK.md`](PLAYBACK.md):** ffmpeg flags that keep live
 HLS and MJPEG flowing, how to tell a frozen feed from a slow one, and known operator limits
@@ -163,8 +163,8 @@ Each `Feature` in `streams.geojson`:
 
 | Environment | Count | Description |
 |-------------|------:|-------------|
-| `traffic` | 6,570 | Road/highway cameras |
-| `urban` | 49 | Indonesian city cameras named for a square, park, clinic, market or office, not a road |
+| `traffic` | 6,566 | Road/highway cameras |
+| `urban` | 53 | Indonesian city cameras named for a square, park, clinic, market or office, not a road (from the name; not a complete list) |
 
 Scenic, coastal and mountain cameras from commercial networks were dropped in 4.0.0 because
 their terms do not allow listing them (see `SOURCES-REVIEW.md`).
@@ -174,15 +174,15 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 | Type | Count | How to use |
 |------|------:|------------|
 | `hls` | 6,548 | Pass directly to ffmpeg/ffprobe |
-| `mjpeg` | 63 | `ffmpeg -f mpjpeg -i <url>` |
+| `mjpeg` | 63 | `ffmpeg -rw_timeout 15000000 -f mpjpeg -i <url>` |
 | `mp4` | 8 | Short clips the operator replaces every few minutes; re-fetch to update |
 
 ### Coordinates quality
 
 | Quality | Count | Accuracy |
 |---------|------:|----------|
-| `exact` | 6,321 | Camera-level position, not shared with two or more other cameras. California was checked against the Caltrans list (all but 4 cameras matched, within 1 km); other sources were not checked one by one |
-| `city` | 298 | Three or more cameras share one position (interchange or city level). Includes 28 Shreveport cameras placed on the city point because their own positions are not known |
+| `exact` | 6,326 | Camera-level position, not shared with two or more other cameras. California was checked against the Caltrans list (1,670 of 1,675 matched by URL, all within 200 m); other sources were not checked one by one |
+| `city` | 293 | Three or more cameras share one position (interchange or city level), or only the town is known. Includes 28 Shreveport cameras placed on the city point because their own positions are not known |
 | `country_centroid` | 0 | Fallback; do not use for geo-queries |
 
 ## Sources
@@ -233,8 +233,9 @@ Why each source is in or out: `SOURCES-REVIEW.md`.
 When you republish or display these streams, credit the operator given in each feature's
 `attribution` field. Licences that require it:
 - **Statens vegvesen:** NLOD. Cite Statens vegvesen as the source.
-- **Keelung City Government (Taiwan):** Open Government Data License v1.0. Give the provider, year,
-  dataset and licence link, as the `attribution` field does.
+- **Keelung City Government (Taiwan):** Open Government Data License v1.0. Give the provider, year
+  and dataset, the licence statement and its link, as the `attribution` field does for the 48
+  streams found in the licensed dataset. The other 15 say "licence not confirmed".
 - **Iowa DOT:** CC BY 4.0. Credit the Iowa Department of Transportation.
 - **Maryland:** MD iMAP. Derived data must credit the State of Maryland.
 
@@ -281,7 +282,7 @@ totals in this README, the export script and the checker, without contacting any
 
 ## Known limitations
 
-1. **Mostly traffic cameras, mostly the US.** Only reviewed sources are listed: 5 of the 24
+1. **Mostly traffic cameras, mostly the US.** Only sources on the review list are included: 5 of the 24
    have explicit licence or open-data terms, and 19 are public-sector feeds with no known reuse terms,
    listed provisionally (see 4). Scenic networks and the opencctv aggregator were dropped because
    their terms do not allow listing them, so Korea, Europe
@@ -291,8 +292,9 @@ totals in this README, the export script and the checker, without contacting any
 3. **`last_verified` can be old.** It is the last validation the production pipeline
    recorded. Cameras stay in the pool while they keep playing, and not every pass re-stamps
    the time. 1,308 streams have no recorded timestamp at all.
-4. **Provisional clearances.** Most US DOTs and the Indonesian/Thai agencies publish their
-   feeds without stated reuse terms that we could find. That is not permission. If an
+4. **Provisional clearances.** For four US DOTs and two Indonesian cities we found no reuse
+   terms. For Thailand, Hesse and ten Indonesian cities we could not read the operator's own page.
+   Virginia is unclear. None of this is permission. If an
    operator objects, open an issue and the source will be removed.
 
 ## Contributing
@@ -309,7 +311,8 @@ To add a new source:
 3. Add source metadata to `sources.json`.
 4. Run `python scripts/regenerate_country_files.py` to update `data/`.
 5. Run `python scripts/stats.py` for the counts, and update the totals here and in `llms.txt`.
-6. Run `python scripts/test_dataset.py`. It fails if a file or a total is out of step.
+6. Run `python scripts/test_dataset.py`. It checks the files against each other and most of the
+   totals in the docs. For a new country, add its box to `BOXES` there first.
 
 <div align="center">
   <code>#dataset</code> <code>#computer-vision</code> <code>#live-weather</code> <code>#machine-learning</code> <code>#webcams</code>

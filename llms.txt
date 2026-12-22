@@ -1,7 +1,7 @@
 # Live Environment Streams — LLM Guide
 
 ## Purpose
-Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Version 4.0.0 (2026-11-03) is exported from the production camera pool behind twitch.tv/rainsomewherelive.
+Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learning, computer vision, weather correlation and AI agent pipelines. Exported on 2026-11-03 (version 4.0.0) from the production camera pool behind twitch.tv/rainsomewherelive, and corrected since.
 
 **6,619 streams · 6 countries (US, ID, TH, NO, TW, DE) · 24 source families · all active on the export date · all public-sector operators, almost all traffic cameras**
 
@@ -14,7 +14,7 @@ Index of live outdoor camera streams (HLS, MJPEG, MP4 clips) for machine learnin
 - All streams: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson
 - One country: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/<ISO2>.json (US, ID, TH, NO, TW, DE)
 - Source metadata: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/sources.json
-- To pin a version, replace `main` with a release tag. Don't pin `v4.0.0`: it still lists 283 streams removed since for licence reasons.
+- To pin a version, replace `main` with a release tag newer than `v4.0.0`, or a commit hash. `v4.0.0` still lists 283 streams removed since for licence reasons.
 
 ## Playback
 Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, always set `-rw_timeout`, use wall-clock timestamps for MJPEG, detect a frozen picture by comparing frames (not by counting them), and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
@@ -34,7 +34,7 @@ usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,257 streams
+# 6,262 streams
 ```
 
 ## Verification provenance
@@ -52,13 +52,13 @@ Each Feature:
   - `display_name` (string): Label for display. US: the camera name; elsewhere: the city or region.
   - `url` (string): Direct stream URL.
   - `country_code` (string): ISO 3166-1 alpha-2.
-  - `environment` (string): `traffic` (6,570), `urban` (49: squares, parks, clinics, markets and offices in Indonesia).
+  - `environment` (string): `traffic` (6,566), `urban` (53: squares, parks, clinics, markets and offices in Indonesia).
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low` (production scoring tier).
   - `scene_type` (string): Granular scene label.
   - `url_type` (string): `hls` = .m3u8 manifest (6,548). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
   - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,321). `city` = position shared by 3+ cameras (298). `country_centroid` = country-level fallback (none in this release).
+  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,326). `city` = position shared by 3+ cameras, or only the town is known (293; 28 of them are Shreveport cameras placed on the city point, true position unknown). `country_centroid` = country-level fallback (none in this release).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
@@ -87,7 +87,7 @@ Full metadata in `sources.json` (license, attribution, terms_url, terms_result, 
 ## Agent query patterns
 
 1. **Filter by `url_type`.** `hls` works directly with ffmpeg/ffprobe; `mjpeg` needs `-f mpjpeg`.
-2. **Coordinates are camera-level for 95% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off.
+2. **Coordinates are camera-level for 96% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off, or more.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).
 5. **Keep attribution.** Each feature's `attribution` is the suggested credit for its operator, and some licences require it.

@@ -19,8 +19,9 @@ ffmpeg -readrate 1.0 -readrate_initial_burst 30 \
 
 - **Always set a timeout.** Without `-rw_timeout` (in microseconds; this is 15 s), ffmpeg waits as
   long as a silent server does, with no error.
-- ffmpeg's `-reconnect…` options do not re-request HLS playlists or segments that fail. When ffmpeg
-  exits, start it again from your own loop, with a pause between tries.
+- ffmpeg's `-reconnect…` options do not re-request HLS playlists or segments that fail. (`-seg_max_retry`
+  does, for segments.) When ffmpeg exits, start it again from your own loop, with a pause between
+  tries. Don't rely on the exit code: ffmpeg can end with 0 after a timeout.
 - `-readrate_initial_burst N` is not a startup budget. It lets ffmpeg read up to N seconds
   ahead of real time for the whole session. With 30 the reader is a segment or two ahead
   when the next segment fetch starts. With 5 it is not, and every fetch (2.7–6 s on the Thai
@@ -78,7 +79,7 @@ Operators serve two flavours: raw `mjpeg` and `multipart/x-mixed-replace` (`mpjp
 | Source | Behaviour | Since |
 |---|---|---|
 | `seattle_sdot` | Video edge answers HTTP 403 to every viewer after ~190 s (reproduced from two networks). Plan visits under ~3 min; it is the operator's limit, not a broken camera. | 2026-11 |
-| `hessen_mobil` | The operator's website had a TLS error when we reviewed its terms; the streams themselves play. | 2026-11 |
+| `hessen_mobil` | We could not read the operator's terms (TLS error); the streams themselves played. | 2026-11 |
 | ALDOT (not listed) | Streams are FairPlay `SAMPLE-AES` encrypted; unplayable without a licence server. Dropped in 4.0.0. | 2026-11 |
 | SkylineWebcams (not listed) | Blocks server access; page URLs need tokens that expire within hours. | 2026-06 |
 | YouTube (not listed) | Server-side extraction is blocked by attestation (PO token / IP reputation), not by cookies. Logging in again does not fix it. | 2026-09 |

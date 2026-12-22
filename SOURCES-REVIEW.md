@@ -6,7 +6,8 @@ public GeoJSON file? This is a good-faith review of each operator's published
 terms. It is not legal advice.
 
 **Rule:** a source is published only if it is on the list below. `scripts/export_from_sqlite.py` enforces this with an
-allowlist, so a source nobody has reviewed is never exported.
+allowlist, so a source that is not on the list is never exported. Being listed doesn't
+always mean that we could read the operator's terms: see the verdicts.
 
 Verdicts:
 - **Cleared:** an explicit open licence or public-domain statement.
@@ -32,9 +33,9 @@ written permission. The two sources are now excluded and their rows removed.
 | `caltrans` (incl. district and OpenTrafficCamMap rows) | Caltrans | Cleared | Caltrans Conditions of Use: site information is public domain "in general", "unless otherwise indicated". The camera page also prohibits "usage that risks degrading the availability of the CCTV streaming service" | Caltrans | https://dot.ca.gov/conditions-of-use, https://cwwp2.dot.ca.gov/closed-circuit-television-cameras.html |
 | `iowa_dot` | Iowa DOT | Cleared | "Traffic Cameras" open dataset, CC BY 4.0, which includes the video URLs | Iowa Department of Transportation | https://data.iowadot.gov/datasets/c4063f200a7b4da5826e2ac86c677cf5_0/about |
 | `mdsha` | MDOT SHA (CHART) | Cleared | MD iMAP: free redistribution if the metadata entry is kept; derived data must credit the State | State of Maryland | https://catalog.data.gov/dataset/md-imap-maryland-traffic-cameras-traffic-cameras |
-| `vegvesen_video` | Statens vegvesen | Cleared | NLOD (Norwegian Licence for Open Government Data), for the DATEX service that publishes the cameras. Video is not named | Statens vegvesen | https://www.vegvesen.no/en/fag/technology/open-data/a-selection-of-open-data/what-is-datex/, https://dataut.vegvesen.no/en/dataset/webkamera |
-| `tdx_city_cctv` | Keelung City Government | Cleared (48 of 63) | Open Government Data License v1.0 (Taiwan), for the city's "CCTV static information" dataset. 48 of the 63 streams are in it; the other 15 are provisional | Department of Transportation, Keelung City Government, with year, dataset and licence link | https://data.gov.tw/en/datasets/59458 |
-| `vdot` | Virginia DOT | Provisional, unclear | No terms on the 511 site; a 2001 VDOT policy asks for VDOT credit. VDOT gives out its subscription and API video feeds under user agreements. We don't know whether those reach these public URLs, and could not read VDOT's current media page | VDOT | https://511.vdot.virginia.gov/, https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm, https://rm3p.ritis.org/resources/ |
+| `vegvesen_video` | Statens vegvesen | Cleared | NLOD (Norwegian Licence for Open Government Data), for the DATEX service that publishes the cameras. It needs registration, and its pages describe images, not video | Statens vegvesen | https://www.vegvesen.no/en/fag/technology/open-data/a-selection-of-open-data/what-is-datex/, https://dataut.vegvesen.no/en/dataset/webkamera |
+| `tdx_city_cctv` | Keelung City Government | Cleared (48 of 63) | Open Government Data License v1.0 (Taiwan), for the city's "CCTV static information" dataset. 48 of the 63 streams are in it and carry the licence's credit; the other 15 are provisional and say "licence not confirmed" | As the licence's Exhibit asks | https://data.gov.tw/en/datasets/59458 |
+| `vdot` | Virginia DOT | Provisional, unclear | No terms on the 511 site; a [2001 VDOT policy](https://ops.fhwa.dot.gov/travelinfo/resources/datashare/app2vdot.htm) asks for VDOT credit. A US highways report says users of VDOT's video feeds "must first sign one of three different license agreements" and show the VDOT logo; a 2026 partner page also mentions user agreements and bars VDOT users from recording. We don't know whether these reach these public URLs, and could not read VDOT's current media page | VDOT | https://511.vdot.virginia.gov/, https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm, https://rm3p.ritis.org/resources/ |
 | `mndot` | MnDOT | Provisional | No camera-video terms found. The 511 data feeds have terms, which don't mention cameras | MnDOT | https://511mn.org, http://www.dot.state.mn.us/metro/developer.html |
 | `seattle_sdot` | Seattle DOT | Provisional | City open-data camera layer, accuracy disclaimer only | City of Seattle DOT | https://data-seattlecitygis.opendata.arcgis.com/datasets/SeattleCityGIS::traffic-cameras |
 | `ladotd_511` | Louisiana DOTD | Provisional | 511LA disclaimer covers only accuracy | Louisiana DOTD (511LA) | https://511la.org/about/disclaimer |
@@ -93,6 +94,6 @@ nothing to mark `retired`. See CHANGELOG 4.0.0.
 Even in a cleared family, a URL is dropped if any of these apply:
 - it has any query string, fragment or `;` path parameter (no published URL needs one)
 - its host is not one of the family's own hosts, or is a private name (`localhost`, `.local`, `.internal`, …)
-- its path is a Wowza per-session `chunklist_w…`, a `/bearer/` segment or a JWT
+- its path is a Wowza per-session `chunklist_w…`, a `/bearer/` or `/token=…/` segment or a JWT
 - its host is known to issue expiring tokens (balticlivecam, SkylineWebcams, YouTube/googlevideo, wetmet)
 - it has credentials in the URL, or its host is a bare IP address

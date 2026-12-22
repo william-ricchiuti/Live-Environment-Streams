@@ -81,9 +81,13 @@ PUBLISHED_FAMILIES = {
     "ladotd_511": ("Louisiana DOTD (511LA)", ("dotd.la.gov",)),
     "deldot": ("DelDOT (Delaware Department of Transportation)", ("deldot.gov",)),
     "vegvesen_video": ("Statens vegvesen (NLOD)", ("kamera.vegvesen.no",)),
+    # Credit in the form that the licence's Exhibit asks for. Rows that are not in the licensed
+    # dataset have their own credit in corrections.json.
     "tdx_city_cctv": (
-        "Department of Transportation, Keelung City Government, 2026, "
-        "CCTV static information (OGDL-Taiwan-1.0, https://data.gov.tw/en/license)",
+        "Department of Transportation, Keelung City Government, 2024, CCTV static information. "
+        "The Open Data is made available to the public under the Open Government Data License, "
+        "User can make use of it when complying to the condition and obligation of its terms. "
+        "Open Government Data License: https://data.gov.tw/license",
         ("cctv.klcg.gov.tw",)),
     "trafficvision": ("Department of Highways, Thailand", ("highwaytraffic.go.th",)),
     "hessen_mobil": ("Hessen Mobil", ("verkehrsservice.hessen.de",)),
@@ -162,7 +166,8 @@ ENVIRONMENT_MAP = {
 
 # Reviewed fixes to single rows, matched by stream URL. They live here and not only in
 # streams.geojson, so that the next export keeps them even if the database still has the
-# old value. Keys: position [lng, lat], coordinates_quality, name, scene_type, drop (reason).
+# old value. Keys: position [lng, lat], coordinates_quality, name, scene_type,
+# attribution, drop (reason).
 CORRECTIONS_PATH = Path(__file__).with_name("corrections.json")
 
 QUERY = """
@@ -395,7 +400,7 @@ def build(db_path, now_epoch, corrections=None):
                 "status": "active",
                 "last_verified": last_verified,
                 "source_url_requires": None,
-                "attribution": PUBLISHED_FAMILIES[family][0],
+                "attribution": fix.get("attribution", PUBLISHED_FAMILIES[family][0]),
             },
         })
 
@@ -418,11 +423,13 @@ def main():
 
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if args.out == "-":
+        sys.stdout.reconfigure(encoding="utf-8")
         sys.stdout.write(text)
     else:
-        tmp = Path(f"{args.out}.tmp")
+        out = Path(args.out).resolve()  # follow a symlink instead of replacing it
+        tmp = out.with_name(out.name + ".tmp")
         tmp.write_text(text, encoding="utf-8")
-        tmp.replace(args.out)
+        tmp.replace(out)
 
     print(f"rows selected: {total}", file=sys.stderr)
     print(f"features written: {len(data['features'])}", file=sys.stderr)

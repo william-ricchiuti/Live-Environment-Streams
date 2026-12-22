@@ -21,7 +21,7 @@
     "full_name": "Virginia Department of Transportation",
     "country": "US",
     "license_type": "public_sector_unspecified",
-    "license": "none found; user agreements exist for other VDOT video feeds",
+    "license": "none found for these URLs; VDOT video feeds have needed user agreements",
     "attribution": "VDOT (Virginia Department of Transportation)",
     "url_types": [
       "hls"
@@ -33,7 +33,7 @@
     "terms_checked": "2026-12-22",
     "stream_count": 1174,
     "active_count": 1174,
-    "notes": "No reuse terms on 511.vdot.virginia.gov. VDOT does hand out its subscription and API video feeds under user agreements (https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm, https://rm3p.ritis.org/resources/). Whether those reach these public URLs is not known, and VDOT's current media page has not been read. Credit VDOT."
+    "notes": "No reuse terms on 511.vdot.virginia.gov. A US highways report says that users of VDOT's video feeds \"must first sign one of three different license agreements\" and show the VDOT logo (https://ops.fhwa.dot.gov/publications/fhwahop19037/ch11.htm). A 2026 page for partners also mentions user agreements, and says that VDOT users may not record the streams (https://rm3p.ritis.org/resources/). Whether any of this reaches these public URLs is not known, and VDOT's current media page has not been read. Credit VDOT."
   },
   "mndot": {
     "full_name": "Minnesota Department of Transportation",
@@ -195,7 +195,7 @@
     "terms_checked": "2026-12-22",
     "stream_count": 106,
     "active_count": 106,
-    "notes": "NLOD covers the DATEX service that publishes the cameras; the camera dataset is https://dataut.vegvesen.no/en/dataset/webkamera. Neither page names video. Cite the Norwegian Public Roads Administration (Statens vegvesen) as the source."
+    "notes": "NLOD covers the DATEX service that publishes the cameras; the camera dataset is https://dataut.vegvesen.no/en/dataset/webkamera. The service needs registration, and both pages describe images, not video. Cite the Norwegian Public Roads Administration (Statens vegvesen) as the source."
   },
   "cctv-jogjakota": {
     "full_name": "Kota Yogyakarta city transport office (Dinas Perhubungan), Indonesia",
@@ -234,11 +234,11 @@
     "notes": "A search found no terms, but the city's own camera portal has not been read. Feeds can be slow or unreachable from outside Indonesia."
   },
   "tdx_city_cctv": {
-    "full_name": "Keelung City Government via Taiwan TDX",
+    "full_name": "Keelung City Government, Taiwan",
     "country": "TW",
     "license_type": "open_data",
     "license": "Open Government Data License v1.0 (Taiwan)",
-    "attribution": "Department of Transportation, Keelung City Government, 2026, CCTV static information (OGDL-Taiwan-1.0, https://data.gov.tw/en/license)",
+    "attribution": "Department of Transportation, Keelung City Government, 2024, CCTV static information. The Open Data is made available to the public under the Open Government Data License, User can make use of it when complying to the condition and obligation of its terms. Open Government Data License: https://data.gov.tw/license",
     "url_types": [
       "mjpeg"
     ],
@@ -249,7 +249,7 @@
     "terms_checked": "2026-12-22",
     "stream_count": 63,
     "active_count": 63,
-    "notes": "MJPEG streams (url_type mjpeg). Keelung City's \"CCTV static information\" dataset. 48 of the 63 streams were found in it on 2026-12-22; the other 15 were not. The licence requires the credit in full."
+    "notes": "MJPEG streams (url_type mjpeg). The licence and this credit apply to the 48 of 63 streams that were in the city's \"CCTV static information\" dataset on 2026-12-22. The other 15 were not in it; their credit says \"licence not confirmed\"."
   },
   "atcs-cianjur": {
     "full_name": "Cianjur city transport office (Dinas Perhubungan), Indonesia",

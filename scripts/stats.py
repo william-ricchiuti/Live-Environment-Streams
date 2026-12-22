@@ -71,6 +71,12 @@ def main():
                           and f["properties"]["coordinates_quality"] != "country_centroid")
     print(f"\n--- Agent Usability ---")
     print(f"  Directly usable (HLS/MJPEG/MP4 + real coords): {directly_usable}")
+    exact_hls = sum(1 for f in features if f["properties"]["url_type"] == "hls"
+                    and f["properties"]["coordinates_quality"] == "exact")
+    hd = sum(1 for f in features if f["properties"]["resolution"]
+             and int(f["properties"]["resolution"].split("x")[1]) >= 720)
+    print(f"  Recommended query (HLS + exact): {exact_hls}")
+    print(f"  720p or better: {hd}")
     print(f"  Has fallback coordinates: {coord_quality.get('country_centroid', 0)}")
 
 

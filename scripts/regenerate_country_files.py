@@ -17,6 +17,17 @@ GEOJSON_PATH = Path(__file__).parent.parent / "streams.geojson"
 DATA_DIR = Path(__file__).parent.parent / "data"
 
 
+def write_files(by_country, folder):
+    for cc, features in sorted(by_country.items()):
+        country_data = {
+            "type": "FeatureCollection",
+            "features": features
+        }
+        outpath = folder / f"{cc}.json"
+        with open(outpath, "w", encoding="utf-8") as f:
+            json.dump(country_data, f, indent=2, ensure_ascii=False)
+
+
 def main():
     with open(GEOJSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
@@ -29,21 +40,15 @@ def main():
             raise SystemExit(f"bad country_code {cc!r} on {feat['properties'].get('name')!r}; data/ not changed")
         by_country[cc].append(feat)
 
-    # Build the new files beside data/, then swap, so a failure never leaves data/ empty
-    new_dir = Path(tempfile.mkdtemp(prefix="data-new-", dir=DATA_DIR.parent))
-    new_dir.chmod(0o755)
-    for cc, features in sorted(by_country.items()):
-        country_data = {
-            "type": "FeatureCollection",
-            "features": features
-        }
-        outpath = new_dir / f"{cc}.json"
-        with open(outpath, "w", encoding="utf-8") as f:
-            json.dump(country_data, f, indent=2, ensure_ascii=False)
-
-    if DATA_DIR.exists():
-        shutil.rmtree(DATA_DIR)
-    new_dir.rename(DATA_DIR)
+    # Build all the new files in a temporary folder first, so a failure leaves data/ as it was
+    with tempfile.TemporaryDirectory() as tmp:
+        write_files(by_country, Path(tmp))
+        DATA_DIR.mkdir(exist_ok=True)
+        for path in Path(tmp).iterdir():
+            shutil.copyfile(path, DATA_DIR / path.name)
+    for path in DATA_DIR.glob("*.json"):
+        if path.stem not in by_country:
+            path.unlink()
 
     print(f"Generated {len(by_country)} country files in data/")
     print(f"Total streams: {len(data['features'])}")

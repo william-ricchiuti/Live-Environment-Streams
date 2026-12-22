@@ -39,11 +39,14 @@ import argparse
 import http.client
 import json
 import os
+import re
 import socket
 import ssl
 import subprocess
+import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from collections import Counter
@@ -61,7 +64,6 @@ CURL_TIMEOUT = 28
 # 91 bad certificate status (OCSP). A server-side fault, not a reachability problem.
 # (58 and 77 are about our own client cert / CA bundle, so they are not listed.)
 CURL_CERT_ERRORS = {51, 60, 83, 91}
-CURL_BAD_URL = 3  # malformed URL (e.g. a raw space): no request was sent
 USER_AGENT = "Live-Environment-Streams-validate/1.0"  # plain and honest, as PLAYBACK.md asks
 
 
@@ -90,8 +92,6 @@ def probe_hls(url: str, timeout: int) -> tuple[str, str]:
     code, http, body = curl(url, timeout, want_body=True)
     # curl prints 000 when no HTTP response arrived at all, whatever its exit code
     # (timeout, refused, TLS failure, garbled reply). Classify that before HTTP status.
-    if code == CURL_BAD_URL:
-        return "failed", "malformed URL"
     if code in CURL_CERT_ERRORS:
         return "failed", f"TLS certificate error (curl exit {code})"
     if http == "000" or not http.isdigit():
@@ -118,8 +118,6 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
         return "failed", f"HTTP {e.code}"
     except (socket.timeout, TimeoutError) as e:
         return "timeout", f"no HTTP response ({e})"
-    except http.client.InvalidURL:
-        return "failed", "malformed URL"
     except ssl.SSLCertVerificationError as e:
         return "failed", f"TLS certificate error ({e.verify_message or e})"
     except urllib.error.URLError as e:
@@ -158,8 +156,19 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     return "failed", f"HTTP {status} but {what} within {timeout}s"
 
 
+def malformed(url: str) -> bool:
+    try:
+        parts = urllib.parse.urlsplit(url)
+        parts.port  # raises ValueError on a bad port
+    except ValueError:
+        return True
+    return parts.scheme not in ("http", "https") or not parts.hostname or bool(re.search(r"\s", url))
+
+
 def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     """Return (outcome, detail): ok / failed / timeout / unreachable / skipped."""
+    if malformed(url):  # curl and urllib would send no request at all
+        return "failed", "malformed URL"
     if url_type == "hls":
         return probe_hls(url, timeout)
     if url_type in ("mjpeg", "mp4"):
@@ -226,6 +235,7 @@ def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list)
 
 
 def main():
+    sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Validate stream URLs")
     parser.add_argument("--input", type=Path, default=DEFAULT_GEOJSON,
                         help="GeoJSON file to read (default: streams.geojson); never written")
@@ -257,11 +267,12 @@ def main():
             continue
         if args.type and p.get("url_type") != args.type:
             continue
-        if args.shard and shard_of(p.get("url", ""), args.shard[1]) != args.shard[0]:
-            continue
         targets.append(feat)
     if not targets:
         parser.error("no stream matches these filters (source names are the keys of sources.json)")
+    if args.shard:  # a small source can have empty shards; that is not an error
+        targets = [t for t in targets
+                   if shard_of(t["properties"].get("url", ""), args.shard[1]) == args.shard[0]]
     if args.limit:
         targets = targets[:args.limit]
 

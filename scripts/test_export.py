@@ -85,13 +85,15 @@ class ExportTests(unittest.TestCase):
     def test_corrections(self):
         a, b, c, d = (MNDOT.format(x) for x in "abcd")
         out, excluded = self.build(row(a), row(b), row(c), row(d, lat=46), corrections={
-            a: {"position": [-94.5, 46.5], "name": "US - Minnesota - Moved", "scene_type": "urban"},
+            a: {"position": [-94.5, 46.5], "name": "US - Minnesota - Moved", "scene_type": "urban",
+                "attribution": "Someone else"},
             d: {"drop": "duplicate"}})
         self.assertEqual(excluded, {"dropped_by_correction": 1})
         self.assertEqual(out[a]["geometry"]["coordinates"], [-94.5, 46.5])
         p = out[a]["properties"]
         self.assertEqual((p["name"], p["display_name"], p["environment"], p["coordinates_quality"]),
                          ("US - Minnesota - Moved", "Minnesota Moved, USA", "urban", "exact"))
+        self.assertEqual(p["attribution"], "Someone else")
         # b and c stay on the shared point, so they stay at town level after a has moved.
         self.assertEqual({out[x]["properties"]["coordinates_quality"] for x in (b, c)}, {"city"})
 

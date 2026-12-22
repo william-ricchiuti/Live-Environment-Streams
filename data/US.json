@@ -87,8 +87,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.286527,
-          37.831409
+          -122.29603,
+          37.83565
         ]
       },
       "properties": {
@@ -789,8 +789,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.837478,
-          39.728494
+          -121.834856,
+          39.725615
         ]
       },
       "properties": {
@@ -1248,8 +1248,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.14982,
-          39.154684
+          -122.14045,
+          39.15128
         ]
       },
       "properties": {
@@ -3192,8 +3192,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.78483,
-          36.739442
+          -119.776917,
+          36.74348
         ]
       },
       "properties": {
@@ -3207,7 +3207,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -7755,8 +7755,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.689423,
-          34.035591
+          -118.691583,
+          34.034833
         ]
       },
       "properties": {
@@ -8484,8 +8484,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.657244,
-          37.333178
+          -119.6558,
+          37.331009
         ]
       },
       "properties": {
@@ -9186,8 +9186,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.34332,
+          37.19752
         ]
       },
       "properties": {
@@ -9201,7 +9201,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -11589,8 +11589,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.612418,
-          33.427028
+          -117.60889,
+          33.42512
         ]
       },
       "properties": {
@@ -11604,7 +11604,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -11643,8 +11643,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.66857,
-          33.458717
+          -117.66266,
+          33.46283
         ]
       },
       "properties": {
@@ -16395,8 +16395,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.24596,
-          33.59745
+          -117.251831,
+          33.603672
         ]
       },
       "properties": {
@@ -28410,8 +28410,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.16356,
+          32.72285
         ]
       },
       "properties": {
@@ -28425,7 +28425,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -30624,8 +30624,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.043081,
-          32.552001
+          -117.04596,
+          32.55138
         ]
       },
       "properties": {
@@ -36174,7 +36174,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -37239,8 +37239,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.45495,
-          38.1469
+          -122.44812,
+          38.15175
         ]
       },
       "properties": {
@@ -38373,8 +38373,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.24394,
-          33.59416
+          -117.246084,
+          33.597386
         ]
       },
       "properties": {
@@ -38513,9 +38513,9 @@
         ]
       },
       "properties": {
-        "name": "I-405 : (340) Main St (California - Alameda)",
+        "name": "I-405 : (340) Main St (California - Los Angeles)",
         "url": "https://wzmedia.dot.ca.gov/D7/CCTV-340.stream/playlist.m3u8",
-        "display_name": "I-405 : (340) Main St (California - Alameda), USA",
+        "display_name": "I-405 : (340) Main St (California - Los Angeles), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "caltrans",
@@ -40830,8 +40830,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.067153,
-          37.638234
+          -121.0669,
+          37.64501
         ]
       },
       "properties": {
@@ -40884,8 +40884,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.020047,
-          37.638625
+          -121.01981,
+          37.64472
         ]
       },
       "properties": {
@@ -43454,9 +43454,9 @@
         ]
       },
       "properties": {
-        "name": "US - California - SR-14 : (69) Newhall Ave - Los Angeles, Alameda County",
+        "name": "US - California - SR-14 : (69) Newhall Ave - Los Angeles, Los Angeles County",
         "url": "https://wzmedia.dot.ca.gov/D7/CCTV-69.stream/playlist.m3u8",
-        "display_name": "California SR-14 : (69) Newhall Ave - Los Angeles, Alameda County, USA",
+        "display_name": "California SR-14 : (69) Newhall Ave - Los Angeles, Los Angeles County, USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "caltrans",
