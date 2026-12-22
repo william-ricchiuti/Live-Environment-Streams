@@ -27,7 +27,7 @@ Not all streams are equal. The schema includes fields that tell you exactly what
 | Field | What it tells you |
 |-------|-------------------|
 | `url_type` | `hls` (m3u8 manifest), `mjpeg` (multipart JPEG stream) or `mp4` (short clip the operator refreshes) |
-| `coordinates_quality` | Whether coordinates are camera-level (`exact`), city-level (`city`), or a capital fallback (`country_centroid`) |
+| `coordinates_quality` | Whether coordinates are camera-level (`exact`), city-level (`city`), or a country-level fallback (`country_centroid`; none in this release) |
 | `status` | `active` = in the production pipeline's validated pool on the export date |
 | `last_verified` | When the production pipeline last recorded a successful validation (may be months old; see Known limitations) |
 | `resolution` | Probed video resolution where known (e.g. `1280x720`) |
@@ -46,7 +46,7 @@ usable = [
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"
 ]
-# 6,134 streams; pass the URL straight to ffmpeg/ffprobe
+# 6,258 streams; pass the URL straight to ffmpeg/ffprobe
 # (Indonesian/Thai feeds often time out from North America or Europe)
 ```
 
@@ -159,9 +159,8 @@ Each `Feature` in `streams.geojson`:
 
 | Environment | Count | Description |
 |-------------|------:|-------------|
-| `traffic` | 6,610 | Road/highway cameras |
+| `traffic` | 6,612 | Road/highway cameras |
 | `landmark` | 8 | Landmarks |
-| `lake` | 2 | Lake views |
 
 Scenic, coastal and mountain cameras from commercial networks were dropped in 4.0.0 because
 their terms do not allow listing them (see `SOURCES-REVIEW.md`).
@@ -178,9 +177,9 @@ their terms do not allow listing them (see `SOURCES-REVIEW.md`).
 
 | Quality | Count | Accuracy |
 |---------|------:|----------|
-| `exact` | 6,198 | Position from the operator's feed, not shared with two or more other cameras |
-| `city` | 421 | Three or more cameras share one position (interchange or city level) |
-| `country_centroid` | 1 | Fallback; do not use for geo-queries |
+| `exact` | 6,322 | Camera-level position, not shared with two or more other cameras. California was checked against the Caltrans list (all but 4 cameras matched, within 1 km); other sources were not checked one by one |
+| `city` | 298 | Three or more cameras share one position (interchange or city level). Includes 28 Shreveport cameras placed on the city point because their own positions are not known |
+| `country_centroid` | 0 | Fallback; do not use for geo-queries |
 
 ## Sources
 

@@ -24873,8 +24873,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.899142,
-          37.609029
+          -121.564668,
+          38.671435
         ]
       },
       "properties": {
@@ -24954,8 +24954,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.271356,
-          37.804456
+          -122.26748,
+          37.82904
         ]
       },
       "properties": {
@@ -25008,8 +25008,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.271356,
-          37.804456
+          -122.26424,
+          37.84008
         ]
       },
       "properties": {
@@ -25035,8 +25035,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.272863,
-          37.870839
+          -122.29996,
+          37.85214
         ]
       },
       "properties": {
@@ -25062,8 +25062,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.272863,
-          37.870839
+          -122.30771,
+          37.87775
         ]
       },
       "properties": {
@@ -25089,8 +25089,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.286527,
-          37.831409
+          -122.29806,
+          37.84672
         ]
       },
       "properties": {
@@ -26169,8 +26169,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.14982,
-          39.154684
+          -122.15929,
+          39.17793
         ]
       },
       "properties": {
@@ -26385,8 +26385,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.885386,
-          38.026771
+          -121.89854,
+          38.01961
         ]
       },
       "properties": {
@@ -26412,8 +26412,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.810693,
-          38.00933
+          -121.796357,
+          37.998387
         ]
       },
       "properties": {
@@ -26466,8 +26466,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.810693,
-          38.00933
+          -121.822019,
+          37.999851
         ]
       },
       "properties": {
@@ -26574,8 +26574,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.033562,
-          37.976852
+          -122.022297,
+          38.009284
         ]
       },
       "properties": {
@@ -26709,8 +26709,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.527613,
-          38.757414
+          -120.813169,
+          38.695034
         ]
       },
       "properties": {
@@ -28059,8 +28059,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.78483,
-          36.739442
+          -119.785675,
+          36.82281
         ]
       },
       "properties": {
@@ -28074,7 +28074,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -28113,8 +28113,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.316113,
-          36.501179
+          -120.48757,
+          36.53102
         ]
       },
       "properties": {
@@ -28140,8 +28140,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.456007,
-          36.858838
+          -120.58512,
+          36.60465
         ]
       },
       "properties": {
@@ -28167,8 +28167,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.129027,
-          36.004122
+          -120.10212,
+          36.07638
         ]
       },
       "properties": {
@@ -28194,8 +28194,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.316113,
-          36.501179
+          -120.39393,
+          36.43614
         ]
       },
       "properties": {
@@ -28221,8 +28221,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.36015,
-          36.139678
+          -120.26891,
+          36.29459
         ]
       },
       "properties": {
@@ -28248,8 +28248,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.456007,
-          36.858838
+          -120.630048,
+          36.648405
         ]
       },
       "properties": {
@@ -28680,8 +28680,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.196459,
-          39.746996
+          -122.141009,
+          39.746875
         ]
       },
       "properties": {
@@ -29181,7 +29181,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "country_centroid",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29193,8 +29193,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.864819,
-          34.841644
+          -118.930646,
+          34.939257
         ]
       },
       "properties": {
@@ -29208,7 +29208,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29220,8 +29220,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -118.955002,
+          35.018232
         ]
       },
       "properties": {
@@ -29235,7 +29235,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29247,8 +29247,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.864819,
-          34.841644
+          -118.92301,
+          34.912901
         ]
       },
       "properties": {
@@ -29262,7 +29262,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29274,8 +29274,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.864819,
-          34.841644
+          -118.92381,
+          34.921729
         ]
       },
       "properties": {
@@ -29289,7 +29289,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29301,8 +29301,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.228696,
+          35.271401
         ]
       },
       "properties": {
@@ -29316,7 +29316,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29355,8 +29355,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.753822,
-          35.31457
+          -119.419989,
+          35.415128
         ]
       },
       "properties": {
@@ -29382,8 +29382,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.065565,
+          35.371215
         ]
       },
       "properties": {
@@ -29397,7 +29397,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-22T10:17:42+00:00",
         "source_url_requires": null,
@@ -29409,8 +29409,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -118.96773,
+          35.35317
         ]
       },
       "properties": {
@@ -29424,7 +29424,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29436,8 +29436,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.871764,
-          35.347459
+          -118.80744,
+          35.33009
         ]
       },
       "properties": {
@@ -29463,8 +29463,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.02655,
+          35.281382
         ]
       },
       "properties": {
@@ -29478,7 +29478,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29490,8 +29490,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.030221,
+          35.295609
         ]
       },
       "properties": {
@@ -29505,7 +29505,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -29517,8 +29517,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.010659,
+          35.208613
         ]
       },
       "properties": {
@@ -29532,7 +29532,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-22T09:36:16+00:00",
         "source_url_requires": null,
@@ -29625,8 +29625,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.782712,
-          36.300649
+          -119.808154,
+          36.281662
         ]
       },
       "properties": {
@@ -32055,8 +32055,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.2369,
+          34.08842
         ]
       },
       "properties": {
@@ -32070,7 +32070,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32136,8 +32136,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.07569,
+          33.913029
         ]
       },
       "properties": {
@@ -32151,7 +32151,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-22T20:09:13+00:00",
         "source_url_requires": null,
@@ -32163,8 +32163,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.096097,
+          33.94086
         ]
       },
       "properties": {
@@ -32178,7 +32178,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32568,8 +32568,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.864819,
-          34.841644
+          -118.882016,
+          34.817709
         ]
       },
       "properties": {
@@ -32583,7 +32583,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32595,8 +32595,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.685028,
+          34.034306
         ]
       },
       "properties": {
@@ -32610,7 +32610,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32649,8 +32649,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.703333,
+          34.034917
         ]
       },
       "properties": {
@@ -32664,7 +32664,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32676,8 +32676,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.579389,
+          34.040222
         ]
       },
       "properties": {
@@ -32691,7 +32691,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32703,8 +32703,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.58975,
+          34.039556
         ]
       },
       "properties": {
@@ -32718,7 +32718,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32730,8 +32730,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.624861,
+          34.038028
         ]
       },
       "properties": {
@@ -32745,7 +32745,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32757,8 +32757,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.633222,
+          34.037417
         ]
       },
       "properties": {
@@ -32772,7 +32772,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32784,8 +32784,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.637028,
+          34.036972
         ]
       },
       "properties": {
@@ -32799,7 +32799,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32811,8 +32811,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.237068,
-          33.081606
+          -118.641861,
+          34.037972
         ]
       },
       "properties": {
@@ -32838,8 +32838,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.650278,
+          34.038167
         ]
       },
       "properties": {
@@ -32853,7 +32853,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32865,8 +32865,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.660472,
+          34.039417
         ]
       },
       "properties": {
@@ -32880,7 +32880,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -32892,8 +32892,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -118.209681,
-          34.315507
+          -118.669528,
+          34.039472
         ]
       },
       "properties": {
@@ -32907,7 +32907,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -33351,8 +33351,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.773799,
-          37.171626
+          -119.793146,
+          36.880665
         ]
       },
       "properties": {
@@ -33648,8 +33648,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.50562,
+          37.305011
         ]
       },
       "properties": {
@@ -33663,7 +33663,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33729,8 +33729,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.48915,
+          37.29878
         ]
       },
       "properties": {
@@ -33744,7 +33744,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33756,8 +33756,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.723532,
-          37.386883
+          -120.69953,
+          37.37936
         ]
       },
       "properties": {
@@ -33771,7 +33771,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33783,8 +33783,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.846594,
-          37.494657
+          -120.82124,
+          37.46322
         ]
       },
       "properties": {
@@ -33798,7 +33798,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33810,8 +33810,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.723532,
-          37.386883
+          -120.68083,
+          37.37426
         ]
       },
       "properties": {
@@ -33825,7 +33825,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33837,8 +33837,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.609084,
-          37.347717
+          -120.66164,
+          37.36499
         ]
       },
       "properties": {
@@ -33864,8 +33864,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.846594,
-          37.494657
+          -120.80324,
+          37.45471
         ]
       },
       "properties": {
@@ -33879,7 +33879,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33891,8 +33891,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.998815,
-          37.257717
+          -121.023247,
+          37.115586
         ]
       },
       "properties": {
@@ -33945,8 +33945,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.723532,
-          37.386883
+          -120.6834,
+          37.37463
         ]
       },
       "properties": {
@@ -33960,7 +33960,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33972,8 +33972,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.723532,
-          37.386883
+          -120.684798,
+          37.374583
         ]
       },
       "properties": {
@@ -33987,7 +33987,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -33999,8 +33999,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.36848,
+          37.21889
         ]
       },
       "properties": {
@@ -34014,7 +34014,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -34026,8 +34026,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.40916,
+          37.24918
         ]
       },
       "properties": {
@@ -34041,7 +34041,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -34053,8 +34053,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.76786,
-          37.164154
+          -120.29838,
+          37.15954
         ]
       },
       "properties": {
@@ -34068,7 +34068,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -34107,8 +34107,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.923278,
-          36.555266
+          -121.90798,
+          36.542409
         ]
       },
       "properties": {
@@ -34134,8 +34134,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.896183,
+          36.582781
         ]
       },
       "properties": {
@@ -34149,7 +34149,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "800x450",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34161,8 +34161,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.802173,
-          36.684403
+          -121.814282,
+          36.6666
         ]
       },
       "properties": {
@@ -34188,8 +34188,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.816926,
-          36.62593
+          -121.81595,
+          36.64617
         ]
       },
       "properties": {
@@ -34215,8 +34215,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.783629,
+          36.80009
         ]
       },
       "properties": {
@@ -34230,7 +34230,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34242,8 +34242,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.86134,
+          36.6066
         ]
       },
       "properties": {
@@ -34257,7 +34257,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34269,8 +34269,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.767027,
+          36.751558
         ]
       },
       "properties": {
@@ -34284,7 +34284,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34296,8 +34296,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.764932,
+          36.769792
         ]
       },
       "properties": {
@@ -34311,7 +34311,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34323,8 +34323,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.86725,
+          36.595611
         ]
       },
       "properties": {
@@ -34338,7 +34338,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "800x450",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34350,8 +34350,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.870198,
+          36.594317
         ]
       },
       "properties": {
@@ -34365,7 +34365,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34377,8 +34377,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.923278,
-          36.555266
+          -121.912706,
+          36.572741
         ]
       },
       "properties": {
@@ -34404,8 +34404,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.769591,
+          36.869708
         ]
       },
       "properties": {
@@ -34419,7 +34419,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34431,8 +34431,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.387742,
-          36.223108
+          -121.876953,
+          36.593548
         ]
       },
       "properties": {
@@ -34446,7 +34446,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -34458,8 +34458,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.770952,
+          36.877342
         ]
       },
       "properties": {
@@ -34473,7 +34473,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-11-01T11:31:58+00:00",
         "source_url_requires": null,
@@ -35430,8 +35430,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.06292,
-          39.219061
+          -121.04284,
+          39.229122
         ]
       },
       "properties": {
@@ -35457,8 +35457,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.06292,
-          39.219061
+          -121.04324,
+          39.229601
         ]
       },
       "properties": {
@@ -35484,8 +35484,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.808984,
-          39.354033
+          -121.204833,
+          39.205111
         ]
       },
       "properties": {
@@ -36132,8 +36132,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.872231,
-          33.750631
+          -117.89512,
+          33.79587
         ]
       },
       "properties": {
@@ -36147,7 +36147,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36159,8 +36159,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.92406,
+          33.825
         ]
       },
       "properties": {
@@ -36174,7 +36174,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-09-07T14:29:54+00:00",
         "source_url_requires": null,
@@ -36186,8 +36186,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.93214,
+          33.83285
         ]
       },
       "properties": {
@@ -36201,7 +36201,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36213,8 +36213,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.94824,
+          33.83983
         ]
       },
       "properties": {
@@ -36228,7 +36228,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36240,8 +36240,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.968164,
+          33.85056
         ]
       },
       "properties": {
@@ -36255,7 +36255,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36267,8 +36267,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.872231,
-          33.750631
+          -117.986973,
+          33.860337
         ]
       },
       "properties": {
@@ -36282,7 +36282,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36294,8 +36294,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.662551,
-          33.501693
+          -117.6743,
+          33.47197
         ]
       },
       "properties": {
@@ -36309,7 +36309,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36321,8 +36321,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.873221,
-          33.749495
+          -117.87515,
+          33.778342
         ]
       },
       "properties": {
@@ -36336,7 +36336,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36348,8 +36348,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.873221,
-          33.749495
+          -117.869323,
+          33.769632
         ]
       },
       "properties": {
@@ -36363,7 +36363,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36375,8 +36375,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.873221,
-          33.749495
+          -117.852357,
+          33.754633
         ]
       },
       "properties": {
@@ -36390,7 +36390,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36402,8 +36402,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.872231,
-          33.750631
+          -118.00043,
+          33.86793
         ]
       },
       "properties": {
@@ -36417,7 +36417,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36456,8 +36456,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.612418,
-          33.427028
+          -117.6018,
+          33.41302
         ]
       },
       "properties": {
@@ -36471,7 +36471,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36510,8 +36510,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.612418,
-          33.427028
+          -117.62335,
+          33.43963
         ]
       },
       "properties": {
@@ -36525,7 +36525,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36564,8 +36564,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.662551,
-          33.501693
+          -117.67205,
+          33.46849
         ]
       },
       "properties": {
@@ -36579,7 +36579,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36591,8 +36591,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.662551,
-          33.501693
+          -117.66968,
+          33.48133
         ]
       },
       "properties": {
@@ -36606,7 +36606,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36618,8 +36618,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.662551,
-          33.501693
+          -117.6633,
+          33.48928
         ]
       },
       "properties": {
@@ -36633,7 +36633,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36672,8 +36672,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.873221,
-          33.749495
+          -117.862294,
+          33.759533
         ]
       },
       "properties": {
@@ -36687,7 +36687,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36780,8 +36780,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.915401,
+          33.81633
         ]
       },
       "properties": {
@@ -36795,7 +36795,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-09-06T17:50:25+00:00",
         "source_url_requires": null,
@@ -36807,8 +36807,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.94157,
+          33.836498
         ]
       },
       "properties": {
@@ -36822,7 +36822,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36861,8 +36861,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.872231,
-          33.750631
+          -117.889751,
+          33.79172
         ]
       },
       "properties": {
@@ -36876,7 +36876,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36888,8 +36888,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.872231,
-          33.750631
+          -117.883284,
+          33.785022
         ]
       },
       "properties": {
@@ -36903,7 +36903,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -36915,8 +36915,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.659405,
-          33.596568
+          -117.690447,
+          33.605404
         ]
       },
       "properties": {
@@ -36969,8 +36969,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.685921,
-          33.646926
+          -117.712363,
+          33.619999
         ]
       },
       "properties": {
@@ -37374,8 +37374,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.985905,
-          33.757872
+          -118.02906,
+          33.7741
         ]
       },
       "properties": {
@@ -39966,8 +39966,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.143478,
-          39.168937
+          -120.10347,
+          39.19375
         ]
       },
       "properties": {
@@ -39993,8 +39993,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.765061,
-          39.101206
+          -120.03157,
+          39.237831
         ]
       },
       "properties": {
@@ -40020,8 +40020,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.07399,
-          38.894594
+          -121.101234,
+          38.95686
         ]
       },
       "properties": {
@@ -40047,8 +40047,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.07399,
-          38.894594
+          -121.082068,
+          38.92063
         ]
       },
       "properties": {
@@ -41262,8 +41262,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.25171,
-          33.60373
+          -117.243881,
+          33.59433
         ]
       },
       "properties": {
@@ -45393,8 +45393,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.504774,
-          38.250307
+          -121.45606,
+          38.2753
         ]
       },
       "properties": {
@@ -45447,8 +45447,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.691344,
-          38.15575
+          -121.67937,
+          38.15654
         ]
       },
       "properties": {
@@ -45501,8 +45501,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.526925,
+          38.643607
         ]
       },
       "properties": {
@@ -45516,7 +45516,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -45528,8 +45528,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.526925,
+          38.643607
         ]
       },
       "properties": {
@@ -45543,7 +45543,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -45555,8 +45555,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.298071,
-          38.473226
+          -121.564668,
+          38.671435
         ]
       },
       "properties": {
@@ -45582,8 +45582,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.5088,
+          38.56925
         ]
       },
       "properties": {
@@ -45597,7 +45597,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -45609,8 +45609,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.51749,
+          38.53381
         ]
       },
       "properties": {
@@ -45624,7 +45624,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45636,8 +45636,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.52178,
+          38.516437
         ]
       },
       "properties": {
@@ -45651,7 +45651,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45690,8 +45690,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.58977,
+          38.67148
         ]
       },
       "properties": {
@@ -45705,7 +45705,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45717,8 +45717,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.49646,
+          38.46643
         ]
       },
       "properties": {
@@ -45732,7 +45732,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45744,8 +45744,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.529352,
+          38.649567
         ]
       },
       "properties": {
@@ -45759,7 +45759,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45771,8 +45771,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.371618,
-          38.408799
+          -121.484446,
+          38.408888
         ]
       },
       "properties": {
@@ -45798,8 +45798,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.51647,
+          38.495353
         ]
       },
       "properties": {
@@ -45813,7 +45813,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45825,8 +45825,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.522427,
+          38.509961
         ]
       },
       "properties": {
@@ -45840,7 +45840,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45852,8 +45852,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.509993,
+          38.568818
         ]
       },
       "properties": {
@@ -45867,7 +45867,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45879,8 +45879,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.517136,
+          38.624972
         ]
       },
       "properties": {
@@ -45894,7 +45894,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45906,8 +45906,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.510528,
+          38.481128
         ]
       },
       "properties": {
@@ -45921,7 +45921,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45960,8 +45960,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.521413,
+          38.526032
         ]
       },
       "properties": {
@@ -45975,7 +45975,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -45987,8 +45987,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.510692,
+          38.540832
         ]
       },
       "properties": {
@@ -46002,7 +46002,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -46014,8 +46014,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.514,
+          38.55934
         ]
       },
       "properties": {
@@ -46029,7 +46029,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -46041,8 +46041,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.51238,
+          38.61488
         ]
       },
       "properties": {
@@ -46056,7 +46056,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -48363,8 +48363,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.51112,
+          38.56753
         ]
       },
       "properties": {
@@ -48378,7 +48378,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -48390,8 +48390,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.51112,
+          38.56753
         ]
       },
       "properties": {
@@ -48405,7 +48405,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -52602,8 +52602,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.19542,
+          32.74958
         ]
       },
       "properties": {
@@ -52617,7 +52617,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -52629,8 +52629,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.19329,
+          32.74706
         ]
       },
       "properties": {
@@ -52644,7 +52644,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -52656,8 +52656,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.17461,
+          32.73556
         ]
       },
       "properties": {
@@ -52671,7 +52671,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -52710,8 +52710,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.22418,
+          32.90001
         ]
       },
       "properties": {
@@ -52725,7 +52725,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53007,8 +53007,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.20452,
+          32.76308
         ]
       },
       "properties": {
@@ -53022,7 +53022,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x1024",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53034,8 +53034,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.20452,
+          32.76308
         ]
       },
       "properties": {
@@ -53049,7 +53049,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x1024",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-23T15:26:06+00:00",
         "source_url_requires": null,
@@ -53250,8 +53250,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.20229,
+          32.75589
         ]
       },
       "properties": {
@@ -53265,7 +53265,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53331,8 +53331,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.15386,
+          32.72452
         ]
       },
       "properties": {
@@ -53346,7 +53346,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53358,8 +53358,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.14597,
+          32.70318
         ]
       },
       "properties": {
@@ -53373,7 +53373,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53385,8 +53385,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.13708,
+          32.69688
         ]
       },
       "properties": {
@@ -53400,7 +53400,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53439,8 +53439,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.125186,
+          32.694709
         ]
       },
       "properties": {
@@ -53454,7 +53454,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53466,8 +53466,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.11612,
+          32.68867
         ]
       },
       "properties": {
@@ -53481,7 +53481,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53763,8 +53763,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.22831,
+          32.88761
         ]
       },
       "properties": {
@@ -53778,7 +53778,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -53790,8 +53790,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.23358,
+          32.91785
         ]
       },
       "properties": {
@@ -53805,7 +53805,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -54411,8 +54411,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.084195,
-          32.640054
+          -117.09662,
+          32.63021
         ]
       },
       "properties": {
@@ -54426,7 +54426,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -54438,8 +54438,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.084195,
-          32.640054
+          -117.10049,
+          32.63954
         ]
       },
       "properties": {
@@ -54453,7 +54453,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -55329,8 +55329,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.243183,
+          32.950004
         ]
       },
       "properties": {
@@ -55344,7 +55344,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "800x450",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -55653,8 +55653,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.22416,
+          32.90006
         ]
       },
       "properties": {
@@ -55668,7 +55668,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -55950,8 +55950,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.084195,
-          32.640054
+          -117.09065,
+          32.61277
         ]
       },
       "properties": {
@@ -55965,7 +55965,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -56004,8 +56004,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.612418,
-          33.427028
+          -117.59341,
+          33.39651
         ]
       },
       "properties": {
@@ -56019,7 +56019,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -56436,8 +56436,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.40752,
-          37.787936
+          -122.39244,
+          37.78537
         ]
       },
       "properties": {
@@ -56463,8 +56463,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.40752,
-          37.787936
+          -122.35855,
+          37.81526
         ]
       },
       "properties": {
@@ -56517,8 +56517,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.370777,
-          37.754373
+          -121.33849,
+          37.76197
         ]
       },
       "properties": {
@@ -57057,8 +57057,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.36373,
+          38.03068
         ]
       },
       "properties": {
@@ -57072,7 +57072,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -57165,8 +57165,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.12738,
+          37.94242
         ]
       },
       "properties": {
@@ -57180,7 +57180,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -57678,8 +57678,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.2986,
+          37.94567
         ]
       },
       "properties": {
@@ -57693,7 +57693,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -57732,8 +57732,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.30528,
+          37.95067
         ]
       },
       "properties": {
@@ -57747,7 +57747,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -57759,8 +57759,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.273602,
-          38.134281
+          -121.37615,
+          38.11625
         ]
       },
       "properties": {
@@ -57786,8 +57786,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.273602,
-          38.134281
+          -121.40004,
+          38.16783
         ]
       },
       "properties": {
@@ -57813,8 +57813,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.343616,
+          37.984316
         ]
       },
       "properties": {
@@ -57828,7 +57828,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -57867,8 +57867,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.27551,
+          37.95254
         ]
       },
       "properties": {
@@ -57882,7 +57882,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -58029,8 +58029,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.375716,
-          35.354021
+          -120.668308,
+          35.294182
         ]
       },
       "properties": {
@@ -58044,7 +58044,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -58056,8 +58056,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.375716,
-          35.354021
+          -121.189412,
+          35.645539
         ]
       },
       "properties": {
@@ -58071,7 +58071,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -58083,8 +58083,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.375716,
-          35.354021
+          -121.04112,
+          35.52237
         ]
       },
       "properties": {
@@ -58098,7 +58098,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "896x504",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -59811,8 +59811,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.457901,
-          34.63915
+          -120.457943,
+          34.660894
         ]
       },
       "properties": {
@@ -61080,8 +61080,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.944881,
-          37.287063
+          -121.94748,
+          37.26912
         ]
       },
       "properties": {
@@ -61215,8 +61215,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.885705,
+          36.975082
         ]
       },
       "properties": {
@@ -61230,7 +61230,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61242,8 +61242,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.986488,
+          36.987356
         ]
       },
       "properties": {
@@ -61257,7 +61257,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61269,8 +61269,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.954057,
-          36.976293
+          -121.964124,
+          36.982525
         ]
       },
       "properties": {
@@ -61296,8 +61296,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.969751,
+          36.982871
         ]
       },
       "properties": {
@@ -61311,7 +61311,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-27T05:17:36+00:00",
         "source_url_requires": null,
@@ -61323,8 +61323,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.95669,
+          36.98343
         ]
       },
       "properties": {
@@ -61338,7 +61338,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61350,8 +61350,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.811109,
+          36.931435
         ]
       },
       "properties": {
@@ -61365,7 +61365,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61377,8 +61377,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.998833,
+          36.98836
         ]
       },
       "properties": {
@@ -61392,7 +61392,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61404,8 +61404,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -122.019584,
+          36.989544
         ]
       },
       "properties": {
@@ -61419,7 +61419,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61431,8 +61431,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.873463,
+          36.970754
         ]
       },
       "properties": {
@@ -61446,7 +61446,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-27T14:04:03+00:00",
         "source_url_requires": null,
@@ -61458,8 +61458,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.784709,
+          36.911436
         ]
       },
       "properties": {
@@ -61473,7 +61473,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-09-21T13:37:08+00:00",
         "source_url_requires": null,
@@ -61485,8 +61485,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.861643,
+          36.960124
         ]
       },
       "properties": {
@@ -61500,7 +61500,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61512,8 +61512,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.856843,
+          36.955485
         ]
       },
       "properties": {
@@ -61527,7 +61527,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61539,8 +61539,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -122.023243,
+          36.988023
         ]
       },
       "properties": {
@@ -61554,7 +61554,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61566,8 +61566,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.773172,
+          36.890663
         ]
       },
       "properties": {
@@ -61581,7 +61581,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61593,8 +61593,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.776447,
+          36.89759
         ]
       },
       "properties": {
@@ -61608,7 +61608,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61620,8 +61620,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.794652,
+          36.922851
         ]
       },
       "properties": {
@@ -61635,7 +61635,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x576",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61647,8 +61647,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.755794,
-          36.908934
+          -121.845768,
+          36.94592
         ]
       },
       "properties": {
@@ -61662,7 +61662,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61674,8 +61674,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -122.006623,
+          36.988597
         ]
       },
       "properties": {
@@ -61689,7 +61689,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61701,8 +61701,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -122.019756,
+          36.992045
         ]
       },
       "properties": {
@@ -61716,7 +61716,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61728,8 +61728,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -122.014684,
-          37.05106
+          -121.975782,
+          37.106263
         ]
       },
       "properties": {
@@ -61755,8 +61755,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.97468,
-          37.226611
+          -121.975165,
+          37.127378
         ]
       },
       "properties": {
@@ -61770,7 +61770,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -61782,8 +61782,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.97468,
-          37.226611
+          -121.978649,
+          37.130361
         ]
       },
       "properties": {
@@ -61797,7 +61797,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:35+00:00",
         "source_url_requires": null,
@@ -62403,8 +62403,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.846594,
-          37.494657
+          -120.87761,
+          37.50696
         ]
       },
       "properties": {
@@ -62418,7 +62418,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": "704x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-07-11T02:18:34+00:00",
         "source_url_requires": null,
@@ -63024,8 +63024,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.591352,
-          39.145725
+          -121.482827,
+          39.214632
         ]
       },
       "properties": {
@@ -63132,8 +63132,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.493895,
-          38.581061
+          -121.490253,
+          38.4386
         ]
       },
       "properties": {
@@ -63147,7 +63147,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63375,8 +63375,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.2239,
+          32.90594
         ]
       },
       "properties": {
@@ -63390,7 +63390,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63402,8 +63402,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.23824,
+          32.92109
         ]
       },
       "properties": {
@@ -63417,7 +63417,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63429,8 +63429,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.20698,
+          32.76964
         ]
       },
       "properties": {
@@ -63444,7 +63444,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63456,8 +63456,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.14931,
+          32.72318
         ]
       },
       "properties": {
@@ -63471,7 +63471,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T18:01:15+00:00",
         "source_url_requires": null,
@@ -63483,8 +63483,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.148,
+          32.71385
         ]
       },
       "properties": {
@@ -63498,7 +63498,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "640x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63510,8 +63510,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.043081,
-          32.552001
+          -117.06206,
+          32.55816
         ]
       },
       "properties": {
@@ -63537,8 +63537,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.162772,
-          32.71742
+          -117.243183,
+          32.950004
         ]
       },
       "properties": {
@@ -63552,7 +63552,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "800x450",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -63672,8 +63672,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.958863,
+          33.845675
         ]
       },
       "properties": {
@@ -63687,7 +63687,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-09-05T09:24:02+00:00",
         "source_url_requires": null,
@@ -63699,8 +63699,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -120.36015,
-          36.139678
+          -120.215415,
+          36.209442
         ]
       },
       "properties": {
@@ -63726,8 +63726,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.3502,
+          35.36537
         ]
       },
       "properties": {
@@ -63741,7 +63741,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-22T09:13:48+00:00",
         "source_url_requires": null,
@@ -63753,8 +63753,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.911732,
-          33.834752
+          -117.900804,
+          33.803386
         ]
       },
       "properties": {
@@ -63768,7 +63768,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-24T01:13:16+00:00",
         "source_url_requires": null,
@@ -63780,8 +63780,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.290779,
-          37.957702
+          -121.32879,
+          37.95658
         ]
       },
       "properties": {
@@ -63795,7 +63795,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-22T23:24:18+00:00",
         "source_url_requires": null,
@@ -63807,8 +63807,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -117.612418,
-          33.427028
+          -117.638516,
+          33.449708
         ]
       },
       "properties": {
@@ -63822,7 +63822,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "768x432",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -64212,8 +64212,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -121.99059,
-          37.050096
+          -121.933077,
+          36.984141
         ]
       },
       "properties": {
@@ -64227,7 +64227,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "720x480",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -64266,8 +64266,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.78483,
-          36.739442
+          -119.785139,
+          36.719132
         ]
       },
       "properties": {
@@ -64281,7 +64281,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "1920x1080",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-10-21T10:40:02+00:00",
         "source_url_requires": null,
@@ -64293,8 +64293,8 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -119.019463,
-          35.373871
+          -119.0032,
+          35.17012
         ]
       },
       "properties": {
@@ -64308,7 +64308,7 @@
         "scene_type": "highway",
         "url_type": "hls",
         "resolution": "1280x720",
-        "coordinates_quality": "city",
+        "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-08-26T17:32:25+00:00",
         "source_url_requires": null,
@@ -91752,762 +91752,6 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
-          -91.1841,
-          30.4565
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge Camera 001",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-001.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge 001, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-01-25T07:18:24+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.1871,
-          30.4765
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge Camera 005",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-005.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge 005, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-01-25T07:18:24+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.1811,
-          30.4865
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge Camera 007",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-007.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge 007, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "high",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "720x480",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-10-05T07:00:57+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.1751,
-          30.4965
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge Camera 009",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-009.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge 009, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-02-08T01:55:11+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.188,
-          30.545
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge North Camera 029",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-029.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge North 029, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-01-25T07:18:24+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.138,
-          30.445
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT - Baton Rouge South Camera 019",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-019.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT Baton Rouge South 019, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-01-25T07:18:24+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.02,
-          30.3
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-002",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-002.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-002, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "high",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-07-14T12:03:51+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.04,
-          30.31
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-004",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-004.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-004, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "high",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-09-09T05:21:33+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.06,
-          30.32
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-006",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-006.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-006, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.08,
-          30.32
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-008",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-008.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-008, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.1,
-          30.32
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-010",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-010.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-010, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.12,
-          30.33
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-012",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-012.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-012, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.14,
-          30.34
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-014",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-014.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-014, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.16,
-          30.34
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-016",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-016.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-016, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.18,
-          30.35
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-018",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-018.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-018, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.2,
-          30.35
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-020",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-020.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-020, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.24,
-          30.36
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-024",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-024.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-024, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.26,
-          30.37
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-026",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-026.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-026, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.3,
-          30.38
-        ]
-      },
-      "properties": {
-        "name": "Louisiana DOT shr-cam-030",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-030.streams/playlist.m3u8",
-        "display_name": "Louisiana DOT shr-cam-030, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "standard",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.78,
-          30.34
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Atchafalaya Basin 2",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-003.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Atchafalaya Basin 2, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -92.37,
-          30.21
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Crowley",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-017.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Crowley, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -92.05,
-          30.21
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Lafayette West",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-015.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Lafayette West, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-09-08T03:56:27+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.22,
-          30.23
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Lake Charles East",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-021.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Lake Charles East, USA",
-        "country_code": "US",
-        "environment": "lake",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "lake",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-09-15T19:29:11+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.38,
-          30.24
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Lake Charles West",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-023.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Lake Charles West, USA",
-        "country_code": "US",
-        "environment": "lake",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "lake",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-07-14T17:10:29+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -92.09,
-          30.24
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Scott",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-011.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Scott, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "high",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-09-05T11:37:24+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -93.58,
-          30.19
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-10 Sulphur",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-025.streams/playlist.m3u8",
-        "display_name": "Louisiana I-10 Sulphur, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "high",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-09-06T06:07:01+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -91.19,
-          30.45
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-12 Baton Rouge East",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-027.streams/playlist.m3u8",
-        "display_name": "Louisiana I-12 Baton Rouge East, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -90.46,
-          30.5
-        ]
-      },
-      "properties": {
-        "name": "Louisiana I-12 Hammond",
-        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-031.streams/playlist.m3u8",
-        "display_name": "Louisiana I-12 Hammond, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "ladotd_511",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "352x240",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-06-21T01:34:50+00:00",
-        "source_url_requires": null,
-        "attribution": "Louisiana DOTD (511LA)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
           -93.03494,
           30.247608
         ]
@@ -98871,6 +98115,762 @@
         "coordinates_quality": "exact",
         "status": "active",
         "last_verified": "2026-09-08T14:16:10+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-001",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-001.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-001",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-01-25T07:18:24+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-002",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-002.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-002",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "high",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-07-14T12:03:51+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-003",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-003.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-003",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-004",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-004.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-004",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "high",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-09-09T05:21:33+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-005",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-005.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-005",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-01-25T07:18:24+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-006",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-006.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-006",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-007",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-007.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-007",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "high",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "720x480",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-10-05T07:00:57+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-008",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-008.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-008",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-009",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-009.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-009",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-02-08T01:55:11+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-010",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-010.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-010",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-011",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-011.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-011",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "high",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-09-05T11:37:24+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-012",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-012.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-012",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-014",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-014.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-014",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-015",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-015.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-015",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-09-08T03:56:27+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-016",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-016.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-016",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-017",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-017.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-017",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-018",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-018.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-018",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-019",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-019.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-019",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-01-25T07:18:24+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-020",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-020.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-020",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-021",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-021.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-021",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-09-15T19:29:11+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-023",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-023.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-023",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-07-14T17:10:29+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-024",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-024.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-024",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-025",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-025.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-025",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "high",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-09-06T06:07:01+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-026",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-026.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-026",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-027",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-027.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-027",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-029",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-029.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-029",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-01-25T07:18:24+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-030",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-030.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-030",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "standard",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
+        "source_url_requires": null,
+        "attribution": "Louisiana DOTD (511LA)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.770023,
+          32.500017
+        ]
+      },
+      "properties": {
+        "name": "US - Louisiana - Shreveport - camera shr-cam-031",
+        "url": "https://ITSStreamingBR2.dotd.la.gov/public/shr-cam-031.streams/playlist.m3u8",
+        "display_name": "US - Louisiana - Shreveport - camera shr-cam-031",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "ladotd_511",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "352x240",
+        "coordinates_quality": "city",
+        "status": "active",
+        "last_verified": "2026-06-21T01:34:50+00:00",
         "source_url_requires": null,
         "attribution": "Louisiana DOTD (511LA)"
       }

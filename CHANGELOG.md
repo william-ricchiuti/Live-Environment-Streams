@@ -28,6 +28,20 @@
   versus slow feeds, night pictures) and known operator behaviour, from running the
   production pool 24/7. Linked from the README and `llms.txt`. No data changes.
 
+### Fixed
+- **28 Shreveport cameras had made-up positions and wrong names.** Streams named `shr-cam-…` were
+  listed around Baton Rouge, Lake Charles, Lafayette and Hammond, about 250 to 360 km away, and
+  marked `exact`. For 13 of them the longitude had been made from the camera number. They now carry
+  a neutral name, the Shreveport city point and `coordinates_quality: city`, because their own
+  positions are not known.
+- **208 California cameras moved to the operator's position.** They were more than 1 km off
+  (118 of them more than 5 km, the worst 168 km), mostly because a name had been matched to a town
+  or county centre. New positions come from the Caltrans camera list, read through
+  OpenTrafficCamMap's copy of 2026-12-21. 151 of them change from `city` to `exact`.
+- One California camera marked `country_centroid` was in the right place; it is now `exact`.
+- `scripts/corrections.json` holds these fixes, and the export script applies them, so the next
+  export keeps them.
+
 ## [4.0.0] - 2026-11-03
 
 A fresh export of the production camera pool. Every listed source was checked against its

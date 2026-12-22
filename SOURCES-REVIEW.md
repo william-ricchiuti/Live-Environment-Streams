@@ -46,6 +46,10 @@ outside it are left out: 107 rows in all. That covers `atcs-surakarta` and
 `cctv-banjarmasin` (privately hosted, 82 rows), Thai Highways rows relayed through
 iticfoundation.org, a private Cianjur host, and bare IP addresses.
 
+California positions were corrected with [OpenTrafficCamMap](https://github.com/AidanWelch/OpenTrafficCamMap)
+(MIT, © 2020 AidanWelch), which copies the Caltrans camera list every day. Some Caltrans rows were
+first found through that project too.
+
 ## Excluded
 
 | Family | Rows | Reason | Terms read |

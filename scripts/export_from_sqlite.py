@@ -5,7 +5,8 @@ Export streams.geojson from a RainAlways-style SQLite camera database.
 Reads a local SQLite file strictly read-only (``mode=ro``), selects the
 ``status='validated'`` live-video and MJPEG rows, applies the publication
 policy below (no token/signed URLs, no sources whose terms forbid listing,
-no retired families) and writes the repository's GeoJSON schema.
+no retired families), applies the reviewed fixes in ``corrections.json`` and
+writes the repository's GeoJSON schema.
 
 Usage:
     python scripts/export_from_sqlite.py --db path/to/streams.db --out streams.geojson
@@ -24,6 +25,7 @@ import sys
 import urllib.parse
 from collections import Counter
 from datetime import datetime, timezone
+from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Publication policy
@@ -153,6 +155,11 @@ ENVIRONMENT_MAP = {
     "airport": "transport",
 }
 
+# Reviewed fixes to single rows, matched by stream URL. They live here and not only in
+# streams.geojson, so that the next export keeps them even if the database still has the
+# old value. Keys: position [lng, lat], coordinates_quality, name, scene_type, drop (reason).
+CORRECTIONS_PATH = Path(__file__).with_name("corrections.json")
+
 QUERY = """
     SELECT url, title, display_name, lat, lng, country_code, source,
            category, scene_type, width, height, last_validated, quality_tier,
@@ -253,7 +260,17 @@ def coordinates_quality(confidence, shared_count):
     return "exact" if shared_count < 3 else "city"
 
 
-def build(db_path, now_epoch):
+def load_corrections(path=CORRECTIONS_PATH):
+    """{url: correction} from corrections.json."""
+    entries = json.loads(Path(path).read_text(encoding="utf-8"))["corrections"]
+    by_url = {e["url"]: e for e in entries}
+    if len(by_url) != len(entries):
+        raise ValueError(f"{path}: two corrections for the same url")
+    return by_url
+
+
+def build(db_path, now_epoch, corrections=None):
+    corrections = load_corrections() if corrections is None else corrections
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     try:
         rows = conn.execute(QUERY).fetchall()
@@ -276,6 +293,10 @@ def build(db_path, now_epoch):
         if family not in PUBLISHED_FAMILIES:
             # Allowlist: a family nobody has reviewed is never published.
             excluded[f"not_reviewed:{family}"] += 1
+            continue
+        fix = corrections.get(url, {})
+        if "drop" in fix:
+            excluded["dropped_by_correction"] += 1
             continue
         reason = url_exclusion(url, family)
         if reason:
@@ -310,10 +331,28 @@ def build(db_path, now_epoch):
                            scene_type, width, height, last_verified, tier,
                            source_kind, geo_conf))
 
+    # Count shared positions before the corrections: a camera left behind on a town centre is
+    # still at town level after its neighbours have moved to their own positions.
     shared = Counter((round(c[3], 4), round(c[4], 4)) for c in candidates)
+    moved = Counter()
+    for c in candidates:
+        if "position" in corrections.get(c[0], {}):
+            lng, lat = corrections[c[0]]["position"]
+            moved[round(lat, 4), round(lng, 4)] += 1
     features = []
     for (url, title, display_name, lat, lng, cc, family, category, scene_type,
          width, height, last_verified, tier, source_kind, geo_conf) in candidates:
+        fix = corrections.get(url, {})
+        if "position" in fix:
+            lng, lat = fix["position"]
+            quality = coordinates_quality(None, moved[round(lat, 4), round(lng, 4)])
+        else:
+            quality = coordinates_quality(geo_conf, shared[round(lat, 4), round(lng, 4)])
+        quality = fix.get("coordinates_quality", quality)
+        if "scene_type" in fix:
+            scene_type = category = fix["scene_type"]
+        if "name" in fix:
+            title, display_name = fix["name"], None
         scene = (scene_type or category or "").strip().lower() or "traffic"
         environment = ENVIRONMENT_MAP.get(scene) or ENVIRONMENT_MAP.get(
             (category or "").strip().lower(), "urban")
@@ -334,8 +373,7 @@ def build(db_path, now_epoch):
                 "scene_type": scene,
                 "url_type": url_type(url, source_kind),
                 "resolution": f"{int(width)}x{int(height)}" if width and height else None,
-                "coordinates_quality": coordinates_quality(
-                    geo_conf, shared[(round(lat, 4), round(lng, 4))]),
+                "coordinates_quality": quality,
                 "status": "active",
                 "last_verified": last_verified,
                 "source_url_requires": None,

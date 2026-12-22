@@ -30,7 +30,7 @@ usable = [f for f in streams
     if f["properties"]["status"] == "active"
     and f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,134 streams
+# 6,258 streams
 ```
 
 ## Verification provenance
@@ -48,13 +48,13 @@ Each Feature:
   - `display_name` (string): Human-readable location label.
   - `url` (string): Direct stream URL.
   - `country_code` (string): ISO 3166-1 alpha-2.
-  - `environment` (string): `traffic` (6,610), `landmark`, `lake`.
+  - `environment` (string): `traffic` (6,612), `landmark`.
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low` (production scoring tier).
   - `scene_type` (string): Granular scene label.
   - `url_type` (string): `hls` = .m3u8 manifest (6,549). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
   - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = operator position not shared by 3+ cameras (6,198). `city` = position shared by 3+ cameras (421). `country_centroid` = fallback (1).
+  - `coordinates_quality` (string): `exact` = camera-level position not shared by 3+ cameras (6,322). `city` = position shared by 3+ cameras (298). `country_centroid` = country-level fallback (none in this release).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
@@ -83,7 +83,7 @@ Full metadata in `sources.json` (license, attribution, terms_url, stream/active 
 ## Agent query patterns
 
 1. **Filter by `url_type`.** `hls` works directly with ffmpeg/ffprobe; `mjpeg` needs `-f mpjpeg`.
-2. **Coordinates are camera-level for 94% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` is fine for weather lookups.
+2. **Coordinates are camera-level for 95% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).
 5. **Keep attribution.** Each feature's `attribution` is the credit its operator asks for.
