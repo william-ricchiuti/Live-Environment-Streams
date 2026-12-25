@@ -54,14 +54,14 @@ LICENCE_EXCLUDED_FAMILIES = {
     "ipcamlive": "commercial host, owners' terms unknown",
     "osm_webcam_pages": "small private sites, terms not checked",
     "pixels_guyana": "private operator, no terms found",
-    "worldviewstream": "re-hosts third-party streams, forbids redistribution",
+    "worldviewstream": "re-hosts third-party streams, forbids commercial redistribution",
     "coastalwatch-au": "commercial subscription network",
     "maritime-nsw": "served from Coastalwatch infrastructure",
     "resortcams": "no use without written consent",
     "novascotia_webcams": "commercial, licences sold, non-commercial terms",
     "wral": "broadcaster, redistribution forbidden",
     "skyrail": "personal use only, no data extraction",
-    "balticlivecam": "all rights reserved; token URLs",
+    "balticlivecam": "copyright notice, no open licence; token URLs",
     "wetmet-poconos": "commercial; per-client uid parameter",
     "goakamai_hdot": "no republishing without written permission from Hawaii DOT and Honolulu DTS",
     "cctv-salatiga": "no recording, distribution or use of the footage without written permission",
@@ -75,12 +75,19 @@ PUBLISHED_FAMILIES = {
     "caltrans": ("Caltrans (California Department of Transportation)", ("wzmedia.dot.ca.gov",)),
     "vdot": ("VDOT (Virginia Department of Transportation)", ("vdotcameras.com",)),
     "mndot": ("MnDOT (Minnesota Department of Transportation)", ("video.dot.state.mn.us",)),
-    "iowa_dot": ("Iowa Department of Transportation", ("iowadot.gov",)),
+    "iowa_dot": ("Iowa Department of Transportation (CC BY 4.0, "
+                 "https://creativecommons.org/licenses/by/4.0/)", ("iowadot.gov",)),
     "mdsha": ("State of Maryland (MDOT SHA CHART)", ("sha.maryland.gov",)),
     "seattle_sdot": ("City of Seattle Department of Transportation", ("61e0c5d388c2e.streamlock.net",)),
     "ladotd_511": ("Louisiana DOTD (511LA)", ("dotd.la.gov",)),
     "deldot": ("DelDOT (Delaware Department of Transportation)", ("deldot.gov",)),
-    "vegvesen_video": ("Statens vegvesen (NLOD)", ("kamera.vegvesen.no",)),
+    # The licence's own default wording, with the two links it asks for.
+    "vegvesen_video": (
+        "Contains data under the Norwegian licence for Open Government data (NLOD) distributed by "
+        "Statens vegvesen (Norwegian Public Roads Administration). "
+        "Licence: https://data.norge.no/nlod/en/2.0 "
+        "Source: https://dataut.vegvesen.no/en/dataset/webkamera",
+        ("kamera.vegvesen.no",)),
     # Credit in the form that the licence's Exhibit asks for. Rows that are not in the licensed
     # dataset have their own credit in corrections.json.
     "tdx_city_cctv": (
@@ -123,9 +130,13 @@ PRIVATE_HOST_SUFFIXES = (".local", ".internal", ".lan", ".home", ".localdomain",
 
 # Path fragments that indicate session-bound or credential-bearing URLs
 # (Wowza per-session chunklists, bearer path segments, JWTs, /token=.../ segments).
+# Matched against the percent-decoded path. No published URL has "=" in its path, so any
+# key=value segment is refused, whatever the key is called.
 AUTH_PATH_RE = re.compile(
-    r"(chunklist_w\d+|/bearer/|/eyJ[A-Za-z0-9_-]{10,}"
-    r"|/(token|hdntl|hdnts|sig|signature|auth|key|expires?|exp)=)", re.IGNORECASE)
+    r"(/(chunklist|media)(_[^/]*)?_w\d+|/(bearer|token)/|/eyJ[A-Za-z0-9_-]{10,}|/\(S\(|[=?;#])", re.IGNORECASE)
+# Browsers read "\\" as "/" and drop tabs and newlines, so the host checked here would not be
+# the host they open.
+MALFORMED_URL_RE = re.compile(r"[\s\\\x00-\x20\x7f\ufffd#]")
 
 # Producer-specific family names folded into one published family.
 FAMILY_ALIASES = {
@@ -169,6 +180,8 @@ ENVIRONMENT_MAP = {
 # old value. Keys: position [lng, lat], coordinates_quality, name, scene_type,
 # attribution, drop (reason).
 CORRECTIONS_PATH = Path(__file__).with_name("corrections.json")
+CORRECTION_KEYS = {"url", "position", "coordinates_quality", "name", "scene_type", "attribution",
+                   "drop", "source", "reason", "note"}
 
 QUERY = """
     SELECT url, title, display_name, lat, lng, country_code, source,
@@ -193,7 +206,13 @@ def host_matches(host, suffixes):
 
 def url_exclusion(url, family):
     """Return a reason string if the URL must not be published, else None."""
-    parts = urllib.parse.urlsplit(url)
+    if MALFORMED_URL_RE.search(url):
+        return "malformed_url"
+    try:
+        parts = urllib.parse.urlsplit(url)
+        parts.port  # raises ValueError if it is not a number
+    except ValueError:
+        return "malformed_url"
     if parts.scheme not in ("http", "https"):
         return "non_http_url"
     if parts.username or parts.password:
@@ -215,8 +234,10 @@ def url_exclusion(url, family):
     for key, _ in urllib.parse.parse_qsl(parts.query, keep_blank_values=True):
         if key.lower() not in SAFE_QUERY_KEYS:
             return "query_param"
-    if AUTH_PATH_RE.search(parts.path):
+    if AUTH_PATH_RE.search(urllib.parse.unquote(parts.path)):
         return "session_or_bearer_path"
+    if re.search(r"\.(jpe?g|png|gif|webp|mpd|webm|html?)$", parts.path, re.IGNORECASE):
+        return "not_hls_mjpeg_or_mp4"
     return None
 
 
@@ -244,8 +265,12 @@ def iso_utc(value):
     if epoch is not None:
         if epoch > 1e12:  # milliseconds
             epoch /= 1000.0
+        if not 1e9 < epoch < 1e10:  # e.g. "20261101" is a date, not 20 million seconds
+            raise ValueError("not a Unix time")
         return datetime.fromtimestamp(epoch, tz=timezone.utc).isoformat(timespec="seconds")
-    dt = datetime.fromisoformat(str(value).strip().replace("Z", "+00:00"))
+    # Python 3.9 and 3.10 read only 3 or 6 decimals.
+    value = re.sub(r"\.(\d+)", lambda m: "." + m[1][:6].ljust(6, "0"), str(value).strip())
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc).isoformat(timespec="seconds")
@@ -261,12 +286,9 @@ def normalised_url_key(url):
     return (host, parts.path, parts.query)
 
 
-def us_label(name, label):
-    """US labels are the camera name plus "USA", but some lost words on the way ("... South of,
-    USA"). Rebuild those from the name; leave a label that has every word of the name alone."""
-    words = [Counter(re.findall(r"[^\W_]+", s.lower())) for s in (re.sub(r"^US - ", "", name), label)]
-    if not words[0] - words[1]:
-        return label
+def us_label(name):
+    """US cameras are labelled by name. The database's own short labels lose words and slashes
+    ("N/O Kansas Ave" became "N O Kansas Ave"), so they are not used."""
     return re.sub(r"^US - ([^-]+?) - ", r"\1 ", name) + ", USA"
 
 
@@ -283,20 +305,32 @@ def load_corrections(path=CORRECTIONS_PATH):
     """{url: correction} from corrections.json."""
     entries = json.loads(Path(path).read_text(encoding="utf-8"))["corrections"]
     by_url = {e["url"]: e for e in entries}
-    if len(by_url) != len(entries):
+    for e in entries:
+        lng, lat = e.get("position", (0, 0))
+        if set(e) - CORRECTION_KEYS or not (-90 <= lat <= 90 and -180 <= lng <= 180):
+            raise ValueError(f"{path}: unknown key or bad position for {e['url']}")
+    if len({normalised_url_key(u) for u in by_url}) != len(entries):
         raise ValueError(f"{path}: two corrections for the same url")
     return by_url
 
 
 def build(db_path, now_epoch, corrections=None):
     corrections = load_corrections() if corrections is None else corrections
-    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    # Matched like duplicates are, so a fix still applies when only the scheme, the case of the
+    # host or a default port changes.
+    corrections = {normalised_url_key(u): fix for u, fix in corrections.items()}
+    # as_uri() escapes "?", "#" and "%", which would otherwise cut off mode=ro.
+    conn = sqlite3.connect(Path(db_path).resolve().as_uri() + "?mode=ro", uri=True)
+    conn.text_factory = lambda b: b.decode("utf-8", "replace")
     try:
         rows = conn.execute(QUERY).fetchall()
     finally:
         conn.close()
 
+    # Of an http/https pair, keep https.
+    rows.sort(key=lambda r: not str(r[0] or "").strip().lower().startswith("https:"))
     excluded = Counter()
+    used = set()
     candidates = []
     seen_urls = set()
     for (url, title, display_name, lat, lng, cc, source, category, scene_type,
@@ -313,16 +347,18 @@ def build(db_path, now_epoch, corrections=None):
             # Allowlist: a family nobody has reviewed is never published.
             excluded[f"not_reviewed:{family}"] += 1
             continue
-        fix = corrections.get(url, {})
-        if "drop" in fix:
-            excluded["dropped_by_correction"] += 1
-            continue
         reason = url_exclusion(url, family)
         if reason:
             excluded[reason] += 1
             continue
+        key = normalised_url_key(url)
+        if key in corrections:
+            used.add(key)
+            if "drop" in corrections[key]:
+                excluded["dropped_by_correction"] += 1
+                continue
         try:
-            quarantined = bool(quarantine_until) and float(quarantine_until) > now_epoch
+            quarantined = bool(quarantine_until) and not float(quarantine_until) <= now_epoch
         except (TypeError, ValueError):
             quarantined = True  # unreadable state fails closed
         if quarantined:
@@ -330,7 +366,7 @@ def build(db_path, now_epoch, corrections=None):
             continue
         try:
             last_verified = iso_utc(last_validated)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError, OSError):
             excluded["unparseable_last_validated"] += 1
             continue
         try:
@@ -341,7 +377,12 @@ def build(db_path, now_epoch, corrections=None):
         if not (-90 <= lat <= 90 and -180 <= lng <= 180) or (lat == 0 and lng == 0):
             excluded["bad_coordinates"] += 1
             continue
-        key = normalised_url_key(url)
+        try:
+            width, height = (int(float(x)) if x else None for x in (width, height))
+            geo_conf = None if geo_conf is None else float(geo_conf)
+        except (TypeError, ValueError, OverflowError):
+            excluded["bad_number"] += 1
+            continue
         if key in seen_urls:
             excluded["duplicate_url"] += 1
             continue
@@ -353,20 +394,20 @@ def build(db_path, now_epoch, corrections=None):
     # Count shared positions before the corrections: a camera left behind on a town centre is
     # still at town level after its neighbours have moved to their own positions.
     shared = Counter((round(c[3], 4), round(c[4], 4)) for c in candidates)
-    moved = Counter()
+    final = Counter()
     for c in candidates:
-        if "position" in corrections.get(c[0], {}):
-            lng, lat = corrections[c[0]]["position"]
-            moved[round(lat, 4), round(lng, 4)] += 1
+        lng, lat = corrections.get(normalised_url_key(c[0]), {}).get("position", (c[4], c[3]))
+        final[round(lat, 4), round(lng, 4)] += 1
     features = []
     for (url, title, display_name, lat, lng, cc, family, category, scene_type,
          width, height, last_verified, tier, source_kind, geo_conf) in candidates:
-        fix = corrections.get(url, {})
+        fix = corrections.get(normalised_url_key(url), {})
         if "position" in fix:
             lng, lat = fix["position"]
-            quality = coordinates_quality(None, moved[round(lat, 4), round(lng, 4)])
+            quality = coordinates_quality(None, final[round(lat, 4), round(lng, 4)])
         else:
-            quality = coordinates_quality(geo_conf, shared[round(lat, 4), round(lng, 4)])
+            quality = coordinates_quality(geo_conf, max(shared[round(lat, 4), round(lng, 4)],
+                                                        final[round(lat, 4), round(lng, 4)]))
         quality = fix.get("coordinates_quality", quality)
         if "scene_type" in fix:
             scene_type = category = fix["scene_type"]
@@ -375,13 +416,13 @@ def build(db_path, now_epoch, corrections=None):
         scene = (scene_type or category or "").strip().lower() or "traffic"
         environment = ENVIRONMENT_MAP.get(scene) or ENVIRONMENT_MAP.get(
             (category or "").strip().lower(), "urban")
-        name = (title or "").strip() or (display_name or "").strip() or family
+        name = " ".join((title or "").split()) or " ".join((display_name or "").split()) or family
         if family == "hessen_mobil":
             name = name.replace("Germany - NRW - ", "Germany - Hessen - ")
         country = (cc or "").strip().upper() or "XX"
-        label = (display_name or "").strip()
+        label = " ".join((display_name or "").split())
         if country == "US":
-            label = us_label(name, label)
+            label = us_label(name)
         features.append({
             "type": "Feature",
             "geometry": {"type": "Point", "coordinates": [round(lng, 6), round(lat, 6)]},
@@ -407,6 +448,9 @@ def build(db_path, now_epoch, corrections=None):
     features.sort(key=lambda f: (f["properties"]["country_code"],
                                  f["properties"]["source_family"],
                                  f["properties"]["name"], f["properties"]["url"]))
+    unused = len(corrections) - len(used)
+    if unused:
+        print(f"warning: {unused} corrections matched no row", file=sys.stderr)
     return {"type": "FeatureCollection", "features": features}, len(rows), excluded
 
 
@@ -417,19 +461,27 @@ def main():
     args = parser.parse_args()
 
     now = datetime.now(timezone.utc).timestamp()
-    data, total, excluded = build(args.db, now)
+    try:
+        data, total, excluded = build(args.db, now)
+    except sqlite3.Error as err:
+        sys.exit(f"cannot read {args.db}: {err}; {args.out} not written")
     if not data["features"]:
         sys.exit(f"no stream passed the policy ({total} rows read); {args.out} not written")
 
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
     if args.out == "-":
-        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stdout.reconfigure(encoding="utf-8", newline="\n")
         sys.stdout.write(text)
     else:
         out = Path(args.out).resolve()  # follow a symlink instead of replacing it
         tmp = out.with_name(out.name + ".tmp")
-        tmp.write_text(text, encoding="utf-8")
-        tmp.replace(out)
+        try:
+            with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            tmp.replace(out)
+        finally:
+            if tmp.exists():
+                tmp.unlink()
 
     print(f"rows selected: {total}", file=sys.stderr)
     print(f"features written: {len(data['features'])}", file=sys.stderr)

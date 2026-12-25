@@ -20,6 +20,10 @@ jobs:
           python-version: '3.12'
       - name: Published data and the totals in the docs
         run: python scripts/test_dataset.py
+      - name: Search script
+        run: python scripts/test_find.py
+      - name: The map is up to date
+        run: python scripts/make_map.py --check
       - name: Export script
         run: python scripts/test_export.py
       - name: Stream checker, against local mock servers

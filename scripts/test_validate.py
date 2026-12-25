@@ -67,6 +67,22 @@ class Handler(http.server.BaseHTTPRequestHandler):
                     time.sleep(0.2)
             except OSError:
                 pass
+        elif p == "/moved_dead.m3u8":
+            self.send_response(302)
+            self.send_header("Location", closed_port_url())
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+        elif p == "/second_try.m3u8":  # 503 once, then fine
+            Handler.tries = getattr(Handler, "tries", 0) + 1
+            self._send(200, b"#EXTM3U\n") if Handler.tries > 1 else self._send(503)
+        elif p == "/drip.mjpg":  # a header that never ends
+            try:
+                self.wfile.write(b"HTTP/1.1 200 OK\r\nX-A: ")
+                for _ in range(60):
+                    self.wfile.write(b"a")
+                    time.sleep(0.25)
+            except OSError:
+                pass
         elif p == "/clip.mp4":
             self._send(200, b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 4000, "video/mp4")
         elif p == "/notmp4.mp4":
@@ -193,6 +209,16 @@ class ProbeTests(unittest.TestCase):
 
     def test_hls_http000_garbage_us(self):
         self.check("hls", self.garbage + "/x.m3u8", "US", "unreachable", "no HTTP response")
+
+    def test_redirect_to_dead_host_is_not_a_server_answer(self):
+        for url_type in ("hls", "mjpeg"):
+            self.check(url_type, self.http + "/moved_dead.m3u8", "TH", "unreachable_from_runner")
+
+    def test_one_retry(self):
+        self.check("hls", self.http + "/second_try.m3u8", "US", "ok")
+
+    def test_endless_header_is_cut_off(self):
+        self.check("mjpeg", self.http + "/drip.mjpg", "US", "timeout", max_seconds=8)
 
     # TLS certificate errors are failed for every country, never unreachable_from_runner
     def tls_url(self):
