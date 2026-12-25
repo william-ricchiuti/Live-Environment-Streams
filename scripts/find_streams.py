@@ -5,7 +5,7 @@ Find cameras in streams.geojson. Offline: no camera is contacted.
 Usage:
     python scripts/find_streams.py --near 29.95,-90.07                 # the 10 nearest (lat,lon)
     python scripts/find_streams.py --near -7.8,110.4 --radius 25 --limit 0
-    python scripts/find_streams.py --country US --text "I-10" --min-height 720 --format m3u > i10.m3u
+    python scripts/find_streams.py --country US --text "I-10" --min-height 720 --limit 0 --format m3u > i10.m3u
 
 Exit code: 0 with matches, 1 with none, 2 on bad usage.
 """

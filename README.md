@@ -28,12 +28,12 @@ cameras come from the pool that feeds
 Python 3, nothing to install:
 
 ```python
-import json, urllib.request
+import json, random, urllib.request
 
 URL = "https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson"
 streams = json.load(urllib.request.urlopen(URL))["features"]
 
-for cam in streams[:3]:
+for cam in random.sample(streams, 3):
     p = cam["properties"]
     lon, lat = cam["geometry"]["coordinates"]
     print(p["name"], lat, lon, p["url"])
@@ -56,7 +56,7 @@ From a clone, with no packages and no network:
 ```bash
 python3 scripts/find_streams.py --near 29.95,-90.07              # the 10 nearest (latitude,longitude)
 python3 scripts/find_streams.py --near 47.6,-122.33 --radius 5 --limit 0
-python3 scripts/find_streams.py --country US --text "I-10" --min-height 720 --format m3u > i10.m3u
+python3 scripts/find_streams.py --country US --text "I-10" --min-height 720 --limit 0 --format m3u > i10.m3u
 ```
 
 It prints a table, JSON, GeoJSON, plain URLs or a playlist for VLC and similar players. `--help`
