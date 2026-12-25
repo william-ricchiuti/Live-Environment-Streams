@@ -13,7 +13,9 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
 - **Licence notes corrected.** The Taiwan link pointed to a railway dataset; it now points to
   Keelung City's camera dataset, and the credit follows the licence's own text for the 48 streams
   found there. The other 15 say "licence not confirmed". Iowa and
-  Norway cite the page that carries the licence. California is "public domain in general".
+  Norway cite the page that carries the licence, and their credits now hold the links that the licences
+  ask for. Seven Indonesian portals that could not be read before have been read: they show no terms.
+  Maryland's camera page says that its live cameras are for viewing only. California is "public domain in general".
   Virginia is marked unclear, because VDOT has used agreements for its video feeds. Sources
   whose own page we could not read now say so instead of "no terms found".
 - `sources.json` has `terms_result` and `terms_checked`, and `terms_url` is `null` where there is no
@@ -34,7 +36,14 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
 - `.github/workflows/validate.yml` checks one shard (all URL types) per manual run, has
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.
 
+- `display_name` for US cameras is always made from `name`. The old labels had lost every slash in 1,174
+  rows ("N/O Kansas Ave" had become "N O Kansas Ave"), and 713 had lost words.
+- The README is shorter and starts with a map. Maintainer notes are in the new `CONTRIBUTING.md`.
+
 ### Added
+- `scripts/find_streams.py`: find cameras by place, name, source, type or resolution, as a table, JSON,
+  GeoJSON, URLs or a playlist.
+- `docs/map.svg`, drawn from the data by `scripts/make_map.py`.
 - `scripts/test_dataset.py` and `scripts/test_export.py`, and `.github/workflows/test.yml`, which runs
   them and the checker's tests on every push to `main` and every pull request. No camera is contacted.
 - `PLAYBACK.md`: how to play the streams reliably (live HLS and MJPEG ffmpeg flags, frozen
@@ -44,9 +53,16 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
 ### Fixed
 - **28 Shreveport cameras had made-up positions and wrong names.** Streams named `shr-cam-…` were
   listed around Baton Rouge, Lake Charles, Lafayette and Hammond, more than 250 km away, and
-  marked `exact`. For 13 of them the longitude had been made from the camera number. They now carry
-  a neutral name, the Shreveport city point and `coordinates_quality: city`, because their own
-  positions are not known.
+  marked `exact`. For 13 of them the longitude had been made from the camera number. 26 now have the
+  operator's own name and position, from OpenTrafficCamMap's copy of 2023-10-03 (later copies don't list
+  them). The other two are in no list we found, so they keep a neutral name, the Shreveport city point
+  and `coordinates_quality: city`.
+- **178 Maryland names.** 177 cameras named only by a code ("Maryland 109001") now also have the
+  operator's road name, from the same 2023 copy. One carried the name of a camera over 60 km away.
+- **87 cameras change from `city` to `exact`.** They are three to five views of one named junction, so the
+  shared point is the junction. Nine change the other way: eight Indonesian cameras whose positions
+  contradict another camera at the same place, and one in California that the operator's own list puts
+  34 km off its road.
 - **224 California cameras moved to the operator's position.** They were more than 200 m off (119 of
   them more than 5 km, the worst 168 km), mostly because a name had been matched to a town or
   county centre. 222 positions come from the Caltrans camera list, read through OpenTrafficCamMap's
@@ -58,8 +74,7 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
   now `traffic`. The 8 `landmark` cameras in Magelang and 45 other Indonesian cameras labelled
   `traffic` are named for a square, park, clinic, market or office; they are now `urban`. This was
   judged from the names, not the pictures.
-- **Labels.** 713 US `display_name` values had lost part of the camera name ("… South of, USA");
-  they have all their words again. One Seattle camera had another camera's name, and seven
+- **Names.** One Seattle camera had another camera's name, and seven
   California names had the wrong county.
 - **Two URLs held a raw space.** One is now percent-encoded. The other was a second copy of
   SR-132 Chrisman (California) and is gone.
@@ -67,9 +82,16 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
   export keeps them.
 - `validate.py`: a malformed URL is `failed`, not a network problem; a filter that matches no stream
   and a `--limit` below 1 are errors; the documented `--source` example uses a real name.
+  It asks at most two cameras per host at a time and doesn't repeat a refused request. A redirect to a
+  dead server is no longer `failed`, a server that sends its headers slowly can't hold up the run, and
+  the report can't overwrite the dataset.
 - `export_from_sqlite.py`: an export with no streams stops instead of replacing the file; URLs with
-  `/token=…/`-style path segments are rejected.
-- `regenerate_country_files.py` builds every new file before it touches `data/`.
+  a token, signature or session id anywhere in the path, a backslash or a line break are rejected.
+  Corrections still apply when only the scheme, host case or port of a URL changes, and unused ones
+  are reported. One bad row no longer stops the export. `#`, `?` or `%` in the database's file name no
+  longer defeats read-only mode.
+- `regenerate_country_files.py` builds every new file before it touches `data/`, replaces each one
+  whole, and refuses an empty input.
 - Files are read and written as UTF-8 on every system.
 - `PLAYBACK.md`: every command has a timeout; the MJPEG section covers an ffmpeg bug that makes
   recordings too fast; the notes on `-re`, `-reconnect` and frozen pictures are corrected.
