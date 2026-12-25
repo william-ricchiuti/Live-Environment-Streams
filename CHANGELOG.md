@@ -36,7 +36,7 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
 - `.github/workflows/validate.yml` checks one shard (all URL types) per manual run, has
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.
 
-- `display_name` for US cameras is always made from `name`. 1,893 of the old labels had
+- `display_name` for US cameras is always made from `name`. About 1,900 of the old labels had
   lost words or slashes ("N/O Kansas Ave" had become "N O Kansas Ave").
 - The README is shorter and starts with a map. Maintainer notes are in the new `CONTRIBUTING.md`.
 

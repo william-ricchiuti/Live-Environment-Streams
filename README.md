@@ -13,15 +13,15 @@ AI agent something live to look at ([`llms.txt`](llms.txt) is the short version 
 cameras come from the list that feeds
 [twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive), a 24/7 stream.
 
-Every source had its terms reviewed, only reviewed sources can be exported, and offline tests check the
-data on every push.
+We looked for every operator's terms (five could not be read), only sources on the reviewed list can be
+exported, and offline tests check the data on every push.
 
 **Know before you use it**
 
 - **Coverage:** 5,700 streams are in the US, in eight states. The rest are in Indonesia,
   Thailand, Norway, Taiwan and Germany.
-- **Freshness:** exported on 2026-11-03; no camera has been checked since that export. 3,104 streams were checked on or after
-  2026-08-05, and 1,308 of the 6,619 have no recorded check date. Expect some to be offline.
+- **Freshness:** exported on 2026-11-03, with no checks recorded since. 3,104 streams were checked on
+  or after 2026-08-05, and 1,308 of the 6,619 have no recorded check date. Expect some to be offline.
 - **Permission:** 5 of the 24 sources (2,776 streams) publish a licence or open-data terms. The
   other 19 don't, or we couldn't confirm what they allow. Being listed here gives you no right to the
   video: see [Licence and credit](#licence-and-credit).

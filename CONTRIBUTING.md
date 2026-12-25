@@ -7,8 +7,8 @@ and what is wrong, or link the operator's camera page and its terms of use.
 
 `streams.geojson` is rebuilt from the maintainer's database, so an edit there is lost on the next export.
 Add the fix to `scripts/corrections.json` instead, with a `reason` and where you found the right value.
-Make the same change in `streams.geojson`. For a US camera's `name`, change its `display_name` too: the name
-without the leading `US - `, plus `, USA` (`us_label()` in the export script gives the exact form). Then run:
+Make the same change in `streams.geojson`. For a US camera's `name`, change its `display_name` too: it is
+the name plus `, USA`, and `US - Delaware - US 13` becomes `Delaware US 13, USA`. Then run:
 
 ```bash
 python3 scripts/regenerate_country_files.py   # rebuild data/
