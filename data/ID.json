@@ -4557,7 +4557,7 @@
         "scene_type": "traffic",
         "url_type": "hls",
         "resolution": null,
-        "coordinates_quality": "exact",
+        "coordinates_quality": "city",
         "status": "active",
         "last_verified": "2026-06-20T01:38:19+00:00",
         "source_url_requires": null,

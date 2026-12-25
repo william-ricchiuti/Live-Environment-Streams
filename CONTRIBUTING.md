@@ -7,12 +7,13 @@ and what is wrong, or link the operator's camera page and its terms of use.
 
 `streams.geojson` is rebuilt from the maintainer's database, so an edit there is lost on the next export.
 Add the fix to `scripts/corrections.json` instead, with a `reason` and where you found the right value.
-Make the same change in `streams.geojson`, then run:
+Make the same change in `streams.geojson`. For a US camera's `name`, change its `display_name` too: the name
+without the leading `US - `, plus `, USA` (`us_label()` in the export script gives the exact form). Then run:
 
 ```bash
 python3 scripts/regenerate_country_files.py   # rebuild data/
 python3 scripts/make_map.py                   # redraw docs/map.svg
-python3 scripts/test_dataset.py               # check everything against everything
+python3 scripts/test_dataset.py               # check the data, data/ and the main totals
 ```
 
 ## Add a source
@@ -24,9 +25,11 @@ python3 scripts/test_dataset.py               # check everything against everyth
 3. Add the streams to `streams.geojson`. Every property is required; `resolution` and `last_verified`
    may be `null`. Never add a URL with a token or signature. Say in the pull request that the streams
    need importing into the database.
-4. For a new country, add its box to `BOXES` in `scripts/test_dataset.py`.
+4. For a new country, add its box to `BOXES` in `scripts/test_dataset.py` and its name to `COUNTRIES` in
+   `scripts/make_map.py`.
 5. Run the three commands above, then `python3 scripts/stats.py`, and update the totals in `README.md`
-   and `llms.txt`. The test names the ones that are wrong.
+   and `llms.txt`. The test names most of the wrong ones, one table row per run. Check the country lists by
+   hand.
 
 ## Files
 

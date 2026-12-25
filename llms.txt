@@ -33,7 +33,7 @@ streams = json.load(urllib.request.urlopen(URL))["features"]
 usable = [f for f in streams
     if f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"]
-# 6,359 streams
+# 6,358 streams
 ```
 
 To find cameras near a place, from a clone: `python3 scripts/find_streams.py --near 29.95,-90.07 --limit 5 --format json` (latitude first; exit code 1 when nothing matches; `--help` lists the filters). Its `find()` and `distance_km()` can be imported.
@@ -57,9 +57,9 @@ Each Feature:
   - `source_family` (string): Data source identifier. See `sources.json`.
   - `quality_tier` (string): `premium`, `high`, `standard`, or `low`: the pool's own priority, not picture quality. Use `resolution` for that.
   - `scene_type` (string): Same as `environment`, except 17 cameras that say `highway`.
-  - `url_type` (string): `hls` = .m3u8 manifest (6,548). `mjpeg` = multipart JPEG stream (63; use `ffmpeg -f mpjpeg`). `mp4` = short clip the operator refreshes (8).
+  - `url_type` (string): `hls` = .m3u8 manifest (6,548). `mjpeg` = multipart JPEG stream (63; see `PLAYBACK.md`). `mp4` = short clip the operator refreshes (8).
   - `resolution` (string|null): Probed `WxH` where known; 949 streams are 720p+.
-  - `coordinates_quality` (string): `exact` = the camera's own position, or the junction that several views share (6,430). `city` = approximate: only the town is known, or the operator's data contradicts itself (189). `country_centroid` = country only (none at present).
+  - `coordinates_quality` (string): `exact` = the camera's own position, or the junction that several views share (6,429). `city` = approximate: only the town is known, or the operator's data contradicts itself (190). `country_centroid` = country only (none at present).
   - `status` (string): Always `active`.
   - `last_verified` (string|null): Last recorded validation.
   - `source_url_requires` (null): Kept for compatibility; always null.
@@ -87,7 +87,7 @@ Full metadata in `sources.json` (license, attribution, terms_url, terms_result, 
 
 ## Agent query patterns
 
-1. **Filter by `url_type`.** `hls` works directly with ffmpeg/ffprobe; `mjpeg` needs `-f mpjpeg`.
+1. **Filter by `url_type`.** `hls` and `mjpeg` both open in ffmpeg/ffprobe; for `mjpeg`, use the settings in `PLAYBACK.md`.
 2. **Coordinates are camera-level for 97% of streams.** Use `coordinates_quality == "exact"` for precise mapping; `city` can be a few kilometres off, or more.
 3. **Expect regional reachability limits.** Indonesian and Thai feeds often time out outside Asia.
 4. **Per-country files** in `data/` reduce token load (e.g. `data/NO.json`).

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       shard_count:
-        description: "Split the file into this many shards"
+        description: "Split the file into this many shards (fewer than 14 can exceed the time limit)"
         default: "14"
       shard:
         description: "Shard to check (0..count-1). Empty = run number mod count"

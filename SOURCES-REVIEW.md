@@ -53,7 +53,7 @@ iticfoundation.org, a private Cianjur host, and bare IP addresses.
 California positions were corrected with [OpenTrafficCamMap](https://github.com/AidanWelch/OpenTrafficCamMap)
 (MIT, © 2020 AidanWelch), which copies the Caltrans camera list every day. Some Caltrans rows were
 first found through that project too. The positions and names of 26 Shreveport cameras, and the names
-of 178 Maryland cameras, come from its copy of 3 October 2023.
+of 198 Maryland cameras, come from its copy of 3 October 2023.
 
 ## Excluded
 

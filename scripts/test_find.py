@@ -42,6 +42,15 @@ def names(matches):
     return [f["properties"]["name"][:9] for _, f in matches]
 
 
+class TextTests(unittest.TestCase):
+    def test_a_number_ends_where_the_text_ends(self):
+        roads = [camera(n, 1, 1) for n in ("I-10: Olympic", "I-105 : (844)", "South of I-10")]
+        self.assertEqual(len(fs.find(roads, text="i-10")), 2)
+        self.assertEqual(len(fs.find(roads, text="I-1")), 0)
+        self.assertEqual(len(fs.find(roads, text="")), 3)
+        self.assertEqual(len(fs.find(roads, text="(844")), 1)
+
+
 class DistanceTests(unittest.TestCase):
     def test_known_distances(self):
         degree = 6371.0088 * 3.141592653589793 / 180

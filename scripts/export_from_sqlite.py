@@ -133,7 +133,7 @@ PRIVATE_HOST_SUFFIXES = (".local", ".internal", ".lan", ".home", ".localdomain",
 # Matched against the percent-decoded path. No published URL has "=" in its path, so any
 # key=value segment is refused, whatever the key is called.
 AUTH_PATH_RE = re.compile(
-    r"(/(chunklist|media)[^/]*_w\d+|/(bearer|token)/|/eyJ[A-Za-z0-9_-]{10,}|/\(S\(|[=?;#])", re.IGNORECASE)
+    r"(/(chunklist|media)(_[^/]*)?_w\d+|/(bearer|token)/|/eyJ[A-Za-z0-9_-]{10,}|/\(S\(|[=?;#])", re.IGNORECASE)
 # Browsers read "\\" as "/" and drop tabs and newlines, so the host checked here would not be
 # the host they open.
 MALFORMED_URL_RE = re.compile(r"[\s\\\x00-\x20\x7f\ufffd#]")
@@ -416,7 +416,7 @@ def build(db_path, now_epoch, corrections=None):
         scene = (scene_type or category or "").strip().lower() or "traffic"
         environment = ENVIRONMENT_MAP.get(scene) or ENVIRONMENT_MAP.get(
             (category or "").strip().lower(), "urban")
-        name = " ".join((title or display_name or "").split()) or family
+        name = " ".join((title or "").split()) or " ".join((display_name or "").split()) or family
         if family == "hessen_mobil":
             name = name.replace("Germany - NRW - ", "Germany - Hessen - ")
         country = (cc or "").strip().upper() or "XX"

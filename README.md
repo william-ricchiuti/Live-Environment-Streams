@@ -4,24 +4,27 @@
 operator's credit and, where recorded, the date it was last checked. Almost all are traffic
 cameras run by road authorities and city transport offices.
 
-![Map of the camera positions by country, drawn from the dataset itself](docs/map.svg)
+![Map of the cameras: 5,700 in eight US states, 587 in Indonesia, 155 in Thailand, 106 in Norway, 63 in Keelung, Taiwan. The 8 in Germany are not drawn.](docs/map.svg)
 
 **6,619 streams · 6 countries · 24 sources · HLS, MJPEG and MP4 · no API key, no tokens in the URLs**
 
 Use it to find a camera near a place, to collect test video for computer vision, or to give an
 AI agent something live to look at ([`llms.txt`](llms.txt) is the short version for agents). The
-cameras come from the pool that feeds
-[twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive).
+cameras come from the list that feeds
+[twitch.tv/rainsomewherelive](https://www.twitch.tv/rainsomewherelive), a 24/7 stream.
+
+Every source had its terms reviewed, only reviewed sources can be exported, and offline tests check the
+data on every push.
 
 **Know before you use it**
 
 - **Coverage:** 5,700 streams are in the US, in eight states. The rest are in Indonesia,
   Thailand, Norway, Taiwan and Germany.
-- **Freshness:** exported on 2026-11-03 and corrected since. 3,104 streams were checked on or after
+- **Freshness:** exported on 2026-11-03; no camera has been checked since that export. 3,104 streams were checked on or after
   2026-08-05, and 1,308 of the 6,619 have no recorded check date. Expect some to be offline.
-- **Permission:** 5 of the 24 sources (2,776 streams) publish a licence or open-data terms. For the
-  others we found none, could not read them, or they are unclear. Being on this list gives you no
-  right to the video: see [Licence and credit](#licence-and-credit).
+- **Permission:** 5 of the 24 sources (2,776 streams) publish a licence or open-data terms. The
+  other 19 don't, or we couldn't confirm what they allow. Being listed here gives you no right to the
+  video: see [Licence and credit](#licence-and-credit).
 
 ## Quick start
 
@@ -72,7 +75,7 @@ usable = [
     if f["properties"]["url_type"] == "hls"
     and f["properties"]["coordinates_quality"] == "exact"
 ]
-# 6,359 streams
+# 6,358 streams
 ```
 
 Keep only cameras checked in the three months before the export:
@@ -125,19 +128,19 @@ picture moving, ways to tell a frozen camera from a slow one, and limits set by 
 
 | Property | What it tells you |
 |----------|-------------------|
-| `name` | The camera's name, usually its road and junction. 51 Maryland cameras have only a code |
+| `name` | The camera's name, usually its road and junction. 31 Maryland cameras have only a code |
 | `display_name` | A label to show people. US: the camera name. Norway and Taiwan: the region or city. Indonesia: the city's camera system, sometimes with the camera name. Thailand: the camera code. Germany: the country |
 | `url` | The stream itself |
 | `url_type` | `hls`, `mjpeg` or `mp4` (see below) |
 | `country_code` | ISO 3166-1 alpha-2 |
 | `coordinates_quality` | `exact`, `city` or `country_centroid` (see below) |
-| `last_verified` | When the pool last recorded a pass, in UTC, or `null`. Many cameras share one time, because passes are often recorded in batches |
+| `last_verified` | When the Twitch stream's system last recorded that the camera passed its check, in UTC, or `null`. Many cameras share one time, because passes are often recorded in batches |
 | `resolution` | Measured video size, such as `1280x720`, or `null` (1,689 streams) |
 | `attribution` | Credit for the operator. Keep it when you republish |
 | `source_family` | Which source it came from: a key in [`sources.json`](sources.json) |
 | `environment`, `scene_type` | What the camera looks at. They are the same except for 17 cameras whose `scene_type` is `highway` |
-| `quality_tier` | The pool's own priority: `premium`, `high`, `standard` or `low`. It is not picture quality; use `resolution` for that |
-| `status` | Always `active`: the camera was in the pool on the export date. It doesn't mean that it was checked that day |
+| `quality_tier` | The Twitch stream's own priority: `premium`, `high`, `standard` or `low`. It is not picture quality; use `resolution` for that |
+| `status` | Always `active`: the camera was in use on the export date. It doesn't mean that it was checked that day |
 | `source_url_requires` | Always `null`; kept so that older code doesn't break |
 
 | `url_type` | Count | How to use |
@@ -148,8 +151,8 @@ picture moving, ways to tell a frozen camera from a slow one, and limits set by 
 
 | `coordinates_quality` | Count | Meaning |
 |---------|------:|----------|
-| `exact` | 6,430 | The camera's own position, or the junction that several views share |
-| `city` | 189 | Approximate: only the town is known, or the operator's data contradicts itself |
+| `exact` | 6,429 | The camera's own position, or the junction that several views share |
+| `city` | 190 | Approximate: only the town is known, or the operator's data contradicts itself |
 | `country_centroid` | 0 | Country only; none at present |
 
 | `environment` | Count | Meaning |
@@ -192,11 +195,13 @@ permission, or their URLs need access tokens.
 
 - **The data** is [CC BY 4.0](LICENSE). Credit "Live Environment Streams (William Ricchiuti)" **and**
   keep each stream's `attribution`. The licence covers what this project adds: the selection,
-  structure and labels.
-- **The video** belongs to its operators, and nothing here grants a right to it. The licences of the
-  five sources that have one cover their data; none of them mentions live footage. Maryland says its
-  live cameras are for viewing current traffic only. Ask the operator before you record or
-  rebroadcast.
+  structure and labels. Camera names, positions and URLs come from the operators, most of whom publish
+  no reuse licence.
+- **The video** belongs to its operators, and nothing here grants a right to it. The licences and
+  open-data terms of the five sources that have them cover data; none of them mentions live footage.
+  Two camera pages add rules of their own: California forbids use that could degrade its streaming
+  service, and Maryland says that its live cameras are for viewing current traffic only. Ask the
+  operator before you record or rebroadcast.
 - **The scripts** are [MIT](scripts/LICENSE).
 - **To cite it,** use [CITATION.cff](CITATION.cff) or GitHub's "Cite this repository" button.
 
@@ -209,13 +214,13 @@ If you run one of these cameras and want it removed, open an issue and it will b
 
 - **Reach:** Indonesian and Thai cameras often time out from North America and Europe. Seattle ends
   every viewing session after about 190 seconds.
-- **Age:** the recorded check dates run from 2026-01-25 to 2026-11-04. Nearly all the missing ones
+- **Age:** the recorded check dates run from 2026-01-25 to 2026-11-04 (UTC). Nearly all the missing ones
   are in Virginia (1,052 of 1,174) and Maryland (254 of 404).
-- **Positions:** California was compared with the operator's list. 26 cameras in Shreveport,
+- **Positions:** 1,670 of the 1,675 California cameras were matched to the operator's list by URL. 26 cameras in Shreveport,
   Louisiana, are placed from a 2023 copy of theirs. Other sources were tested for contradictions,
   not camera by camera.
 - **Likely duplicates:** 25 cameras in Pekanbaru, Indonesia, seem to be listed twice under different
-  URLs.
+  URLs, and so do two in Shreveport.
 - **Browsers:** 18 cameras in Cirebon, Indonesia, are plain `http`, so a page served over `https` can't
   show them directly.
 
@@ -223,7 +228,7 @@ If you run one of these cameras and want it removed, open an issue and it will b
 
 An export script reads the camera database and publishes only sources on a reviewed list, only from
 each operator's own hosts, and never a URL with a token. Reviewed corrections are applied on every
-export. Offline tests check the data, the scripts, the map and the totals on this page on every push. A
+export. Offline tests check the data, the scripts, the map and the main totals on this page on every push. A
 separate checker probes streams when it is started by hand.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains the files, the checker, and how to add or correct a camera.

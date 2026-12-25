@@ -51,6 +51,8 @@ def problems(feature):
         fix = FIXES.get(ex.normalised_url_key(p["url"]), {})
         if p["attribution"] != fix.get("attribution", ex.PUBLISHED_FAMILIES[family][0]):
             out.append("attribution differs from the export script")
+    if (p["url_type"] == "hls") != p["url"].endswith(".m3u8"):
+        out.append(f"url_type={p['url_type']!r} for {p['url']}")
     if re.search(r"\s", p["url"]):
         out.append("whitespace in url")
     box = BOXES.get(p["country_code"])
@@ -103,7 +105,7 @@ class DatasetTests(unittest.TestCase):
     def test_us_labels_follow_the_names(self):
         bad = [p["name"] for p in self.props
                if p["country_code"] == "US" and p["display_name"] != ex.us_label(p["name"])]
-        self.assertEqual(bad, [])
+        self.assertEqual(bad, [], "display_name must be us_label(name)")
 
     def test_sources_json(self):
         counts = Counter(p["source_family"] for p in self.props)
@@ -157,7 +159,7 @@ class DatasetTests(unittest.TestCase):
         permits = {k for k, v in self.sources.items() if v["terms_result"] == "permits"}
         licensed = count(lambda p: p["source_family"] in permits and "not confirmed" not in p["attribution"])
         results = Counter(v["terms_result"] for v in self.sources.values())
-        says("README.md", readme, f"{total} public live camera streams", head, f"# {exact_hls} streams",
+        says("README.md", readme, f"{total} public live camera streams", f"{head} · {len(self.sources)} sources", f"# {exact_hls} streams",
              f"# {hd} streams", f"# {recent:,} streams", f"{undated} of the {total} have no",
              f"{len(fresh):,} streams were checked", f"{coded} Maryland cameras have only a code",
              f"`null` ({count(lambda p: p['resolution'] is None)} streams)",
@@ -166,6 +168,7 @@ class DatasetTests(unittest.TestCase):
              f"{hd} streams are 720p+", f"null for {undated} streams", f"{len(fresh):,} streams have a time",
              f"{len(permits)} of the {len(self.sources)} sources",
              *(f"`{k}` ({n})" for k, n in results.items() if k != "permits"))
+        says("SOURCES-REVIEW.md", read("SOURCES-REVIEW.md"), *(f"`{family}`" for family in self.sources))
         says("CONTRIBUTING.md", read("CONTRIBUTING.md"), f"All {total} streams")
         for key in ("country_code", "environment", "url_type", "coordinates_quality", "source_family"):
             for value, n in Counter(p[key] for p in self.props).items():

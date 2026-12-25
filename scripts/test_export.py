@@ -166,6 +166,10 @@ class ExportTests(unittest.TestCase):
         # b and c stay on the shared point, so they stay at town level after a has moved.
         self.assertEqual({out[x]["properties"]["coordinates_quality"] for x in (b, c)}, {"city"})
 
+    def test_blank_title_falls_back_to_the_label(self):
+        out, _ = self.build(row(MNDOT.format("a"), title="  ", display_name="Real  name"))
+        self.assertEqual(out[MNDOT.format("a")]["properties"]["name"], "Real name")
+
     def test_us_label(self):
         self.assertEqual(ex.us_label("US - Delaware - US 13 @ I-295"), "Delaware US 13 @ I-295, USA")
         self.assertEqual(ex.us_label("Virginia I-66 / MM 46.9"), "Virginia I-66 / MM 46.9, USA")

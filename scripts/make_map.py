@@ -74,13 +74,15 @@ def projection(area, box):
 
 
 def text(x, y, body, size, fill=INK, anchor="start", weight=400, halo=False):
+    if halo:  # drawn twice, outline first: not every renderer knows paint-order
+        return (text(x, y, body, size, GROUND, anchor, weight)
+                .replace(">", f' stroke="{GROUND}" stroke-width="4" stroke-linejoin="round" aria-hidden="true">', 1)
+                + text(x, y, body, size, fill, anchor, weight))
     out = f'<text x="{num(x)}" y="{num(y)}" font-size="{size}" fill="{fill}"'
     if anchor != "start":
         out += f' text-anchor="{anchor}"'
     if weight != 400:
         out += f' font-weight="{weight}"'
-    if halo:
-        out += f' stroke="{GROUND}" stroke-width="4" stroke-linejoin="round" paint-order="stroke"'
     return out + f">{body}</text>"
 
 
@@ -161,7 +163,7 @@ def draw(features):
     counts = ", ".join(f"{COUNTRIES.get(cc, cc)} {len(v):,}"
                        for cc, v in sorted(by_country.items(), key=lambda kv: (-len(kv[1]), kv[0])))
     desc = (f"Dots on a dark ground, one or more cameras each, with no coastlines or borders. {counts}. "
-            f"White dots: camera-level position ({exact:,}). Red dots: only the city is known "
+            f"White dots: camera-level position ({exact:,}). Red dots: approximate position "
             f"({len(features) - exact:,}). The panels have different scales.")
     if missing:
         desc += f" Not drawn: {'; '.join(missing)}."
@@ -187,7 +189,7 @@ def draw(features):
     y = HEIGHT - 13
     out += [f'<circle cx="35" cy="{y - 5}" r="4" fill="{HEADLIGHT}"/>', text(46, y, "exact position", 16, DIM),
             f'<circle cx="179" cy="{y - 5}" r="4" fill="{TAILLIGHT}"/>',
-            text(190, y, "only the city is known", 16, DIM)]
+            text(190, y, "approximate position", 16, DIM)]
     if missing:
         out.append(text(770, y, f"Not drawn: {'; '.join(missing)}", 16, DIM, "end"))
     out.append("</svg>")

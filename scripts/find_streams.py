@@ -55,12 +55,14 @@ def find(features, near=None, radius=None, country=None, source=None, url_type=N
     """
     want = {"country_code": country, "source_family": source, "url_type": url_type, "scene_type": scene}
     want = {k: v.lower() for k, v in want.items() if v is not None}
+    # A number must end where the text ends: I-10 is not I-105.
+    words = None if text is None else re.compile(re.escape(text) + r"(?!\d)" * text[-1:].isdigit(), re.I)
     found = []
     for f in features:
         p = f["properties"]
         if any((p.get(k) or "").lower() != v for k, v in want.items()):
             continue
-        if text is not None and text.lower() not in (p.get("name") or "").lower():
+        if words is not None and not words.search(p.get("name") or ""):
             continue
         if exact and p.get("coordinates_quality") != "exact":
             continue
@@ -185,7 +187,7 @@ def parse_args(argv):
     parser.add_argument("--scene", metavar="NAME", help="scene_type, e.g. traffic, highway or urban")
     parser.add_argument("--min-height", type=whole_number, metavar="PX",
                         help="video height, e.g. 720; streams with unknown resolution are left out")
-    parser.add_argument("--text", metavar="TEXT", help='in the camera name, any case, e.g. "I-10"')
+    parser.add_argument("--text", metavar="TEXT", help='in the camera name, any case; "I-10" does not match I-105')
     parser.add_argument("--exact", action="store_true",
                         help="only camera-level positions (coordinates_quality is exact)")
     parser.add_argument("--format", choices=sorted(FORMATS), default="table",
@@ -212,7 +214,7 @@ def run(args):
     filters = dict(near=args.near, radius=args.radius, country=args.country, source=args.source,
                    url_type=args.type, scene=args.scene, text=args.text, exact=args.exact)
     matches = find(features, min_height=args.min_height, **filters)
-    if args.min_height is not None:
+    if args.min_height:
         unknown = sum(1 for _, f in find(features, **filters) if height(f) is None)
         if unknown:
             note(f"{unknown:,} otherwise matching streams left out: resolution unknown")
@@ -225,7 +227,7 @@ def run(args):
     if len(shown) < len(matches):
         note(f"{len(shown):,} of {len(matches):,} matches shown (--limit 0 for all)")
     if args.format == "table" and args.near and any(is_approximate(f) for _, f in shown):
-        note("~ approximate: only the city is known, not the camera's position")
+        note("~ approximate: not the camera's own position")
     return 0
 
 

@@ -148,6 +148,9 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         resp = OPENER.open(req, timeout=timeout)
+        if time.monotonic() > deadline + 0.5:  # cut off by _with_deadline
+            resp.close()
+            return "timeout", "headers did not finish in time"
     except urllib.error.HTTPError as e:
         return "failed", f"HTTP {e.code}"
     except (socket.timeout, TimeoutError) as e:
@@ -161,6 +164,8 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
             return "timeout", f"no HTTP response ({e.reason})"
         return "unreachable", f"no HTTP response ({e.reason})"
     except (OSError, ValueError, http.client.HTTPException) as e:  # reset, garbled reply
+        if time.monotonic() > deadline + 0.5:
+            return "timeout", "headers did not finish in time"
         return "unreachable", f"no HTTP response ({type(e).__name__}: {e})"
 
     with resp:
@@ -211,12 +216,14 @@ def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     return "skipped", f"url_type {url_type!r} is not probed"
 
 
-def probe(props: dict, timeout: int, regional: set[str]) -> tuple[str, str]:
+def probe(props: dict, timeout: int, regional: set[str], stop=None) -> tuple[str, str]:
     """Probe with one retry at double the timeout, and map regional no-response cases."""
     url_type, url = props.get("url_type", ""), props.get("url", "")
     outcome, detail = probe_once(url_type, url, timeout)
     # A 4xx is an answer (403, 404, 429 ...): asking again at once only adds load.
-    if outcome in ("failed", "timeout", "unreachable") and not detail.startswith("HTTP 4"):
+    # Ctrl-C also kills curl, which looks like a network failure: don't retry after it.
+    if (outcome in ("failed", "timeout", "unreachable") and not detail.startswith("HTTP 4")
+            and not (stop and stop.is_set())):
         outcome, detail = probe_once(url_type, url, timeout * 2)
     if outcome in ("timeout", "unreachable") and props.get("country_code") in regional:
         return "unreachable_from_runner", detail
@@ -343,7 +350,9 @@ def main():
             print(f"  ... and {len(targets) - 20} more")
         return
 
-    hosts = [re.sub(r"^\w+://([^/?#]*).*", r"\1", t["properties"].get("url") or "") for t in targets]
+    # One slot per server, however its address is written (letter case, default port).
+    hosts = [re.sub(r"^\w+://([^/?#]*).*", r"\1", t["properties"].get("url") or "").lower() for t in targets]
+    hosts = [re.sub(r":(80|443)$", "", h) for h in hosts]
     slots = {h: threading.Semaphore(PER_HOST) for h in hosts}
     seen, order = Counter(), []  # round-robin over hosts, so workers rarely wait for a slot
     for h, t in zip(hosts, targets):
@@ -358,7 +367,7 @@ def main():
         with slots[item[2]]:
             if stop.is_set():
                 return "skipped", "interrupted"
-            return probe(item[3]["properties"], args.timeout, regional)
+            return probe(item[3]["properties"], args.timeout, regional, stop)
 
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:

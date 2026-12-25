@@ -76659,6 +76659,492 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          -77.09902,
+          38.977753
+        ]
+      },
+      "properties": {
+        "name": "Maryland Arlington Rd at Bradley Blvd (MD 191) (MC99)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/ae014520036f0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Arlington Rd at Bradley Blvd (MD 191) (MC99), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.01252,
+          39.14924
+        ]
+      },
+      "properties": {
+        "name": "Maryland Ashton Rd (MD 108) at New Hampshire Ave (MD 650) (MC147)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/27014de201200075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Ashton Rd (MD 108) at New Hampshire Ave (MD 650) (MC147), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.002365,
+          39.095657
+        ]
+      },
+      "properties": {
+        "name": "Maryland Bonifant Rd/Good Hope Rd at New Hampshire Ave (MD 650) (MC52)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/c7008d04025d0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Bonifant Rd/Good Hope Rd at New Hampshire Ave (MD 650) (MC52), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.077034,
+          38.97668
+        ]
+      },
+      "properties": {
+        "name": "Maryland Bradley Blvd (MD 191) at Connecticut Ave (MD 185) (MC112)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/a1008d3b00020075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Bradley Blvd (MD 191) at Connecticut Ave (MD 185) (MC112), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.18082,
+          39.001873
+        ]
+      },
+      "properties": {
+        "name": "Maryland Bradley Blvd (MD 191) at River Road (MD 190) (MC10)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/3101502603df0077004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Bradley Blvd (MD 191) at River Road (MD 190) (MC10), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.16054,
+          39.01187
+        ]
+      },
+      "properties": {
+        "name": "Maryland Bradley Blvd (MD 191) at Seven Locks Rd (MC20)",
+        "url": "https://strmr3.sha.maryland.gov/rtplive/3f01f568000b0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Bradley Blvd (MD 191) at Seven Locks Rd (MC20), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.28498,
+          39.231495
+        ]
+      },
+      "properties": {
+        "name": "Maryland Clarksburg Rd (MD 121) at I-270 (MC122)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/2d00cd8100080075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Clarksburg Rd (MD 121) at I-270 (MC122), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.275604,
+          39.158783
+        ]
+      },
+      "properties": {
+        "name": "Maryland Clopper Rd (MD 117) at Great Seneca Hwy (MD 119) (MC128)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/9d00e9d3000a0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Clopper Rd (MD 117) at Great Seneca Hwy (MD 119) (MC128), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.221405,
+          39.142384
+        ]
+      },
+      "properties": {
+        "name": "Maryland Clopper Rd (MD 117) at Quince Orchard Rd (MD 124) (MC129)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/ea00f117000b0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Clopper Rd (MD 117) at Quince Orchard Rd (MD 124) (MC129), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": "704x480",
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": "2026-10-15T21:38:32+00:00",
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.02323,
+          39.005165
+        ]
+      },
+      "properties": {
+        "name": "Maryland Colesville Rd (US 29) at Dale Dr (MD 391) (MC65)",
+        "url": "https://strmr3.sha.maryland.gov/rtplive/7b01c17e02630075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Colesville Rd (US 29) at Dale Dr (MD 391) (MC65), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.027275,
+          38.99754
+        ]
+      },
+      "properties": {
+        "name": "Maryland Colesville Rd (US 29) at Fenton St (MC24)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/13015dbd01210075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Colesville Rd (US 29) at Fenton St (MC24), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.95575,
+          39.073334
+        ]
+      },
+      "properties": {
+        "name": "Maryland Columbia Pk (US 29) at Fairland Rd (MC130)",
+        "url": "https://strmr3.sha.maryland.gov/rtplive/0701fd2100120075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Columbia Pk (US 29) at Fairland Rd (MC130), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.96277,
+          39.06251
+        ]
+      },
+      "properties": {
+        "name": "Maryland Columbia Pk (US 29) at Randolph Rd (MC46)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/790175d402570075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Columbia Pk (US 29) at Randolph Rd (MC46), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.98648,
+          39.046844
+        ]
+      },
+      "properties": {
+        "name": "Maryland Columbia Pk (US 29) at Stewart La (MC45)",
+        "url": "https://strmr3.sha.maryland.gov/rtplive/1102717002570075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Columbia Pk (US 29) at Stewart La (MC45), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.077736,
+          38.987637
+        ]
+      },
+      "properties": {
+        "name": "Maryland Connecticut Ave (MD 185) at East West Hwy (MD 410) (MC15)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/0b01b57900060075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Connecticut Ave (MD 185) at East West Hwy (MD 410) (MC15), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.07806,
+          39.08349
+        ]
+      },
+      "properties": {
+        "name": "Maryland Connecticut Ave (MD 185) at Georgia Ave (MD 97) (MC63)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/9500b9a102620075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Connecticut Ave (MD 185) at Georgia Ave (MD 97) (MC63), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.07722,
+          39.00511
+        ]
+      },
+      "properties": {
+        "name": "Maryland Connecticut Ave (MD 185) at I-495 (MC13)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/ac00a13000040075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Connecticut Ave (MD 185) at I-495 (MC13), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.07529,
+          39.031647
+        ]
+      },
+      "properties": {
+        "name": "Maryland Connecticut Ave (MD 185) at University Blvd (MD 193) (MC80)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/be00f98402680075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland Connecticut Ave (MD 185) at University Blvd (MD 193) (MC80), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           -77.09482,
           38.98458
         ]
@@ -77180,6 +77666,60 @@
         "name": "Maryland I-495 & River Rd (MD 190)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/c600bd2b00070075004d823633235daa/playlist.m3u8",
         "display_name": "Maryland I-495 & River Rd (MD 190), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.160995,
+          38.98351
+        ]
+      },
+      "properties": {
+        "name": "Maryland I-495 & Seven Locks Rd (MC93)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/a1011d3e036c0075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland I-495 & Seven Locks Rd (MC93), USA",
+        "country_code": "US",
+        "environment": "traffic",
+        "source_family": "mdsha",
+        "quality_tier": "low",
+        "scene_type": "traffic",
+        "url_type": "hls",
+        "resolution": null,
+        "coordinates_quality": "exact",
+        "status": "active",
+        "last_verified": null,
+        "source_url_requires": null,
+        "attribution": "State of Maryland (MDOT SHA CHART)"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.00511,
+          39.01509
+        ]
+      },
+      "properties": {
+        "name": "Maryland I-495 & University Blvd (MD 193) (MC110)",
+        "url": "https://strmr5.sha.maryland.gov/rtplive/e4ff858700010075004d823633235daa/playlist.m3u8",
+        "display_name": "Maryland I-495 & University Blvd (MD 193) (MC110), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -80714,9 +81254,9 @@
         ]
       },
       "properties": {
-        "name": "Maryland I-95 S of I-695 I-95 N of Kenwood Ave (MP 63.1) (C026)",
+        "name": "Maryland I-95 S of I-695, N of Kenwood Ave (MP 63.1) (C026)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/2f009e8a00e50039004606363d235daa/playlist.m3u8",
-        "display_name": "Maryland I-95 S of I-695 I-95 N of Kenwood Ave (MP 63.1) (C026), USA",
+        "display_name": "Maryland I-95 S of I-695, N of Kenwood Ave (MP 63.1) (C026), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -81065,9 +81605,9 @@
         ]
       },
       "properties": {
-        "name": "Maryland I-95 SB N of Eastern Ave. (C042B) (C-42b)",
+        "name": "Maryland I-95 SB N of Eastern Ave. (C042B)",
         "url": "https://strmr3.sha.maryland.gov/rtplive/2401ee34007900d8005bd336c4235c0a/playlist.m3u8",
-        "display_name": "Maryland I-95 SB N of Eastern Ave. (C042B) (C-42b), USA",
+        "display_name": "Maryland I-95 SB N of Eastern Ave. (C042B), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -81470,9 +82010,9 @@
         ]
       },
       "properties": {
-        "name": "Maryland I-97 AT MD 100 | (502018)",
+        "name": "Maryland I-97 AT MD 100 (502018)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/bb01295800f700d700437a45351f0214/playlist.m3u8",
-        "display_name": "Maryland I-97 AT MD 100 | (502018), USA",
+        "display_name": "Maryland I-97 AT MD 100 (502018), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -82229,546 +82769,6 @@
         "name": "Maryland ICC MD200W E of 650 MM 12.9 (C-219)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/a800b113002300bd004e3336c4235c0a/playlist.m3u8",
         "display_name": "Maryland ICC MD200W E of 650 MM 12.9 (C-219), USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.18082,
-          39.001873
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC10",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/3101502603df0077004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC10, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.00511,
-          39.01509
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC110",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/e4ff858700010075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC110, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.077034,
-          38.97668
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC112",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/a1008d3b00020075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC112, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.28498,
-          39.231495
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC122",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/2d00cd8100080075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC122, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.275604,
-          39.158783
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC128",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/9d00e9d3000a0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC128, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.221405,
-          39.142384
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC129",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/ea00f117000b0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC129, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": "704x480",
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": "2026-10-15T21:38:32+00:00",
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.07722,
-          39.00511
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC13",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/ac00a13000040075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC13, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -76.95575,
-          39.073334
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC130",
-        "url": "https://strmr3.sha.maryland.gov/rtplive/0701fd2100120075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC130, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.01252,
-          39.14924
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC147",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/27014de201200075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC147, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.077736,
-          38.987637
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC15",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/0b01b57900060075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC15, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.16054,
-          39.01187
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC20",
-        "url": "https://strmr3.sha.maryland.gov/rtplive/3f01f568000b0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC20, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.027275,
-          38.99754
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC24",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/13015dbd01210075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC24, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -76.98648,
-          39.046844
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC45",
-        "url": "https://strmr3.sha.maryland.gov/rtplive/1102717002570075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC45, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -76.96277,
-          39.06251
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC46",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/790175d402570075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC46, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.002365,
-          39.095657
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC52",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/c7008d04025d0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC52, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.07806,
-          39.08349
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC63",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/9500b9a102620075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC63, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.02323,
-          39.005165
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC65",
-        "url": "https://strmr3.sha.maryland.gov/rtplive/7b01c17e02630075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC65, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.07529,
-          39.031647
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC80",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/be00f98402680075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC80, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.160995,
-          38.98351
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC93",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/a1011d3e036c0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC93, USA",
-        "country_code": "US",
-        "environment": "traffic",
-        "source_family": "mdsha",
-        "quality_tier": "low",
-        "scene_type": "traffic",
-        "url_type": "hls",
-        "resolution": null,
-        "coordinates_quality": "exact",
-        "status": "active",
-        "last_verified": null,
-        "source_url_requires": null,
-        "attribution": "State of Maryland (MDOT SHA CHART)"
-      }
-    },
-    {
-      "type": "Feature",
-      "geometry": {
-        "type": "Point",
-        "coordinates": [
-          -77.09902,
-          38.977753
-        ]
-      },
-      "properties": {
-        "name": "Maryland MC99",
-        "url": "https://strmr5.sha.maryland.gov/rtplive/ae014520036f0075004d823633235daa/playlist.m3u8",
-        "display_name": "Maryland MC99, USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -85601,9 +85601,9 @@
         ]
       },
       "properties": {
-        "name": "Maryland US 50 AT I-97 | (502017)",
+        "name": "Maryland US 50 AT I-97 (502017)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/8301f15800f700d700437a45351f0214/playlist.m3u8",
-        "display_name": "Maryland US 50 AT I-97 | (502017), USA",
+        "display_name": "Maryland US 50 AT I-97 (502017), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",
@@ -85790,9 +85790,9 @@
         ]
       },
       "properties": {
-        "name": "Maryland US 50 AT MD 410 | US 50 AT MD 410 East/West Highway (316038)",
+        "name": "Maryland US 50 AT MD 410 East/West Highway (316038)",
         "url": "https://strmr5.sha.maryland.gov/rtplive/5eff09b3009600e9004ae33696235daa/playlist.m3u8",
-        "display_name": "Maryland US 50 AT MD 410 | US 50 AT MD 410 East/West Highway (316038), USA",
+        "display_name": "Maryland US 50 AT MD 410 East/West Highway (316038), USA",
         "country_code": "US",
         "environment": "traffic",
         "source_family": "mdsha",

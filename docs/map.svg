@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 738" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <title id="t">Map of 6,619 public live cameras in 6 countries</title>
-<desc id="d">Dots on a dark ground, one or more cameras each, with no coastlines or borders. United States 5,700, Indonesia 587, Thailand 155, Norway 106, Taiwan 63, Germany 8. White dots: camera-level position (6,430). Red dots: only the city is known (189). The panels have different scales. Not drawn: Germany 8.</desc>
+<desc id="d">Dots on a dark ground, one or more cameras each, with no coastlines or borders. United States 5,700, Indonesia 587, Thailand 155, Norway 106, Taiwan 63, Germany 8. White dots: camera-level position (6,429). Red dots: approximate position (190). The panels have different scales. Not drawn: Germany 8.</desc>
 <rect width="800" height="738" rx="14" fill="#0c0f16"/>
 <defs>
 <radialGradient id="amber"><stop stop-color="#ffb347" stop-opacity="0.4"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
@@ -2877,6 +2877,7 @@
 <circle cx="171" cy="642" r="9"/>
 <circle cx="187.2" cy="655.8" r="9.6"/>
 <circle cx="195" cy="652.8" r="10.7"/>
+<circle cx="267.6" cy="670.2" r="3.6"/>
 </g>
 <g fill="#fff3d6">
 <circle cx="36" cy="196.8" r="1.5"/>
@@ -5748,6 +5749,7 @@
 <circle cx="171" cy="642" r="2.2"/>
 <circle cx="187.2" cy="655.8" r="2.3"/>
 <circle cx="195" cy="652.8" r="2.6"/>
+<circle cx="267.6" cy="670.2" r="0.7"/>
 </g>
 <path d="M259 196v36M389 196v36" stroke="#4b505a" stroke-width="5"/>
 <rect x="214" y="106" width="220" height="92" rx="9" fill="#0b5a3c"/>
@@ -5757,21 +5759,21 @@
 <path d="M30 442v4h85v-4" fill="none" stroke="#a9a498"/>
 <text x="121" y="447" font-size="15" fill="#a9a498">500 km</text>
 <text x="30" y="42" font-size="22" fill="#f3ead9" font-weight="600">United States <tspan fill="#ffb347">5,700</tspan></text>
-<text x="78.8" y="73.6" font-size="17" fill="#f3ead9" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Seattle <tspan fill="#ffb347">341</tspan></text>
-<text x="121.8" y="257" font-size="17" fill="#f3ead9" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">California <tspan fill="#ffb347">1,675</tspan></text>
-<text x="524.3" y="113.3" font-size="17" fill="#f3ead9" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Minnesota <tspan fill="#ffb347">973</tspan></text>
-<text x="548" y="179.5" font-size="17" fill="#f3ead9" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Iowa <tspan fill="#ffb347">543</tspan></text>
-<text x="558.4" y="395.1" font-size="17" fill="#f3ead9" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Louisiana <tspan fill="#ffb347">330</tspan></text>
-<text x="706.4" y="300.5" font-size="17" fill="#f3ead9" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Virginia <tspan fill="#ffb347">1,174</tspan></text>
-<text x="693" y="224.9" font-size="17" fill="#f3ead9" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Maryland <tspan fill="#ffb347">404</tspan></text>
-<text x="770" y="202.2" font-size="17" fill="#f3ead9" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Delaware <tspan fill="#ffb347">260</tspan></text>
+<text x="78.8" y="73.6" font-size="17" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Seattle <tspan fill="#ffb347">341</tspan></text><text x="78.8" y="73.6" font-size="17" fill="#f3ead9" font-weight="600">Seattle <tspan fill="#ffb347">341</tspan></text>
+<text x="121.8" y="257" font-size="17" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">California <tspan fill="#ffb347">1,675</tspan></text><text x="121.8" y="257" font-size="17" fill="#f3ead9" font-weight="600">California <tspan fill="#ffb347">1,675</tspan></text>
+<text x="524.3" y="113.3" font-size="17" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Minnesota <tspan fill="#ffb347">973</tspan></text><text x="524.3" y="113.3" font-size="17" fill="#f3ead9" font-weight="600">Minnesota <tspan fill="#ffb347">973</tspan></text>
+<text x="548" y="179.5" font-size="17" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Iowa <tspan fill="#ffb347">543</tspan></text><text x="548" y="179.5" font-size="17" fill="#f3ead9" font-weight="600">Iowa <tspan fill="#ffb347">543</tspan></text>
+<text x="558.4" y="395.1" font-size="17" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Louisiana <tspan fill="#ffb347">330</tspan></text><text x="558.4" y="395.1" font-size="17" fill="#f3ead9" font-weight="600">Louisiana <tspan fill="#ffb347">330</tspan></text>
+<text x="706.4" y="300.5" font-size="17" fill="#0c0f16" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Virginia <tspan fill="#ffb347">1,174</tspan></text><text x="706.4" y="300.5" font-size="17" fill="#f3ead9" text-anchor="middle" font-weight="600">Virginia <tspan fill="#ffb347">1,174</tspan></text>
+<text x="693" y="224.9" font-size="17" fill="#0c0f16" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Maryland <tspan fill="#ffb347">404</tspan></text><text x="693" y="224.9" font-size="17" fill="#f3ead9" text-anchor="end" font-weight="600">Maryland <tspan fill="#ffb347">404</tspan></text>
+<text x="770" y="202.2" font-size="17" fill="#0c0f16" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Delaware <tspan fill="#ffb347">260</tspan></text><text x="770" y="202.2" font-size="17" fill="#f3ead9" text-anchor="end" font-weight="600">Delaware <tspan fill="#ffb347">260</tspan></text>
 <path d="M30 690v4h65.2v-4" fill="none" stroke="#a9a498"/>
 <text x="101.2" y="695" font-size="15" fill="#a9a498">500 km</text>
 <text x="30" y="494" font-size="20" fill="#f3ead9" font-weight="600">Indonesia</text>
 <text x="30" y="516" font-size="20" fill="#ffb347" font-weight="600">587</text>
-<text x="89.4" y="548.9" font-size="15" fill="#a9a498" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Sumatra</text>
-<text x="186.3" y="625.8" font-size="15" fill="#a9a498" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Java</text>
-<text x="267.4" y="650.4" font-size="15" fill="#a9a498" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Bali</text>
+<text x="89.4" y="548.9" font-size="15" fill="#0c0f16" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Sumatra</text><text x="89.4" y="548.9" font-size="15" fill="#a9a498" font-weight="600">Sumatra</text>
+<text x="186.3" y="625.8" font-size="15" fill="#0c0f16" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Java</text><text x="186.3" y="625.8" font-size="15" fill="#a9a498" text-anchor="middle" font-weight="600">Java</text>
+<text x="267.4" y="650.4" font-size="15" fill="#0c0f16" text-anchor="middle" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Bali</text><text x="267.4" y="650.4" font-size="15" fill="#a9a498" text-anchor="middle" font-weight="600">Bali</text>
 <path d="M330 690v4h49.3v-4" fill="none" stroke="#a9a498"/>
 <text x="385.3" y="695" font-size="15" fill="#a9a498">500 km</text>
 <text x="330" y="494" font-size="20" fill="#f3ead9" font-weight="600">Norway</text>
@@ -5784,10 +5786,10 @@
 <text x="675.3" y="695" font-size="15" fill="#a9a498">5 km</text>
 <text x="614" y="494" font-size="20" fill="#f3ead9" font-weight="600">Taiwan</text>
 <text x="614" y="516" font-size="20" fill="#ffb347" font-weight="600">63</text>
-<text x="767.8" y="639.1" font-size="15" fill="#a9a498" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Keelung</text>
+<text x="767.8" y="639.1" font-size="15" fill="#0c0f16" text-anchor="end" font-weight="600" stroke="#0c0f16" stroke-width="4" stroke-linejoin="round" aria-hidden="true">Keelung</text><text x="767.8" y="639.1" font-size="15" fill="#a9a498" text-anchor="end" font-weight="600">Keelung</text>
 <circle cx="35" cy="720" r="4" fill="#fff3d6"/>
 <text x="46" y="725" font-size="16" fill="#a9a498">exact position</text>
 <circle cx="179" cy="720" r="4" fill="#ff4d3d"/>
-<text x="190" y="725" font-size="16" fill="#a9a498">only the city is known</text>
+<text x="190" y="725" font-size="16" fill="#a9a498">approximate position</text>
 <text x="770" y="725" font-size="16" fill="#a9a498" text-anchor="end">Not drawn: Germany 8</text>
 </svg>

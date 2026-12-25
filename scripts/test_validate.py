@@ -218,7 +218,7 @@ class ProbeTests(unittest.TestCase):
         self.check("hls", self.http + "/second_try.m3u8", "US", "ok")
 
     def test_endless_header_is_cut_off(self):
-        self.check("mjpeg", self.http + "/drip.mjpg", "US", "failed", max_seconds=8)
+        self.check("mjpeg", self.http + "/drip.mjpg", "US", "timeout", max_seconds=8)
 
     # TLS certificate errors are failed for every country, never unreachable_from_runner
     def tls_url(self):

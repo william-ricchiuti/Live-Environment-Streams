@@ -36,8 +36,8 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
 - `.github/workflows/validate.yml` checks one shard (all URL types) per manual run, has
   read-only permissions and uploads the report as an artifact instead of pushing to `main`.
 
-- `display_name` for US cameras is always made from `name`. The old labels had lost every slash in 1,174
-  rows ("N/O Kansas Ave" had become "N O Kansas Ave"), and 713 had lost words.
+- `display_name` for US cameras is always made from `name`. 1,893 of the old labels had
+  lost words or slashes ("N/O Kansas Ave" had become "N O Kansas Ave").
 - The README is shorter and starts with a map. Maintainer notes are in the new `CONTRIBUTING.md`.
 
 ### Added
@@ -57,24 +57,24 @@ Stream count: 6,903 → 6,619. Sources: 26 → 24.
   operator's own name and position, from OpenTrafficCamMap's copy of 2023-10-03 (later copies don't list
   them). The other two are in no list we found, so they keep a neutral name, the Shreveport city point
   and `coordinates_quality: city`.
-- **178 Maryland names.** 177 cameras named only by a code ("Maryland 109001") now also have the
+- **198 Maryland names.** 197 cameras named only by a code ("Maryland 109001") now also have the
   operator's road name, from the same 2023 copy. One carried the name of a camera over 60 km away.
-- **87 cameras change from `city` to `exact`.** They are three to five views of one named junction, so the
+- **86 cameras change from `city` to `exact`.** They are views of one named junction, so the
   shared point is the junction. Nine change the other way: eight Indonesian cameras whose positions
-  contradict another camera at the same place, and one in California that the operator's own list puts
-  34 km off its road.
-- **224 California cameras moved to the operator's position.** They were more than 200 m off (119 of
+  contradict another camera at the same place, and the one in California that the
+  list puts off its road.
+- **225 California cameras moved, almost all to the operator's position.** They were more than 200 m off (120 of
   them more than 5 km, the worst 168 km), mostly because a name had been matched to a town or
   county centre. 222 positions come from the Caltrans camera list, read through OpenTrafficCamMap's
-  copy of 2026-12-21. Two cameras that are not in the list take the position of another camera at
-  the same place.
+  copy of 2026-12-21. Two cameras that are not in the list, and one that the list puts 34 km off
+  its road, take the position of another camera at the same place.
 - 156 California cameras change from `city` to `exact`, and so does the only `country_centroid` one,
   which was in the right place.
 - **Scene labels.** Both `lake` cameras were road cameras matched on the name Lake Charles; they are
   now `traffic`. The 8 `landmark` cameras in Magelang and 45 other Indonesian cameras labelled
   `traffic` are named for a square, park, clinic, market or office; they are now `urban`. This was
   judged from the names, not the pictures.
-- **Names.** One Seattle camera had another camera's name, and seven
+- **Names.** Double spaces are gone from 24 names, and one missing bracket is back. One Seattle camera had another camera's name, and seven
   California names had the wrong county.
 - **Two URLs held a raw space.** One is now percent-encoded. The other was a second copy of
   SR-132 Chrisman (California) and is gone.
