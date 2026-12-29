@@ -43,7 +43,7 @@ for cam in random.sample(streams, 3):
 ```
 
 That file is 5.8 MB. For one country, use `data/<code>.json` in its place, for example
-[`data/NO.json`](data/NO.json) (US, ID, TH, NO, TW, DE). To pin a version, put a commit hash in the
+[`data/NO.json`](data/NO.json) (US, ID, TH, NO, TW, DE). To pin a version, put its tag (`v4.1.0`) in the
 URL instead of `main`. Don't pin `v4.0.0`: it still lists 283 streams that have been removed since.
 
 Save one picture from a camera (needs ffmpeg):

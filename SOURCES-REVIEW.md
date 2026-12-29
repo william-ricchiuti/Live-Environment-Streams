@@ -1,4 +1,4 @@
-# Source licence review (v4.0.0, 2026-11-03; corrected 2026-12-22 and 2026-12-25)
+# Source licence review (v4.1.0, 2026-12-29)
 
 Which camera sources this dataset publishes, and why. The question for each
 source: may its public stream URL, camera name and coordinates be listed in a

@@ -14,7 +14,7 @@ Index of public live camera streams (HLS, MJPEG, MP4 clips), almost all traffic 
 - All streams: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/streams.geojson
 - One country: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/data/<ISO2>.json (US, ID, TH, NO, TW, DE)
 - Source metadata: https://raw.githubusercontent.com/william-ricchiuti/Live-Environment-Streams/main/sources.json
-- To pin a version, replace `main` with a commit hash. Don't use `v4.0.0`: it still lists 283 streams removed since for licence reasons.
+- To pin a version, replace `main` with its tag, `v4.1.0`. Don't use `v4.0.0`: it still lists 283 streams removed since for licence reasons.
 
 ## Playback
 Read `PLAYBACK.md` before playing streams: use `-readrate 1.0 -readrate_initial_burst 30` (not `-re`) for live HLS, always set `-rw_timeout`, use wall-clock timestamps for MJPEG, detect a frozen picture by comparing frames (not by counting them), and expect Seattle DOT (`seattle_sdot`) to cut each viewer session after ~190 s.
