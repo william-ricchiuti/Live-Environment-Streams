@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [4.1.0] - 2026-12-29
 
 Stream count: 6,903 → 6,619. Sources: 26 → 24.
 

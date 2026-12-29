@@ -140,6 +140,13 @@ class DatasetTests(unittest.TestCase):
                 if key in fix:
                     self.assertEqual(f["properties"][key], fix[key], url)
 
+    def test_version_is_the_same_everywhere(self):
+        version, date = re.search(r"(?m)^## \[(\d+\.\d+\.\d+)\] - (\S+)$", read("CHANGELOG.md")).groups()
+        citation = read("CITATION.cff")
+        self.assertIn(f"\nversion: {version}\ndate-released: {date}\n", citation)
+        for name in ("README.md", "llms.txt"):
+            self.assertIn(f"`v{version}`", read(name), name)
+
     def test_totals_in_the_docs(self):
         def count(test):
             return f"{sum(1 for p in self.props if test(p)):,}"
