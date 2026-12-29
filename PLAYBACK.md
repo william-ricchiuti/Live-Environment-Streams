@@ -19,9 +19,11 @@ ffmpeg -readrate 1.0 -readrate_initial_burst 30 \
 
 - **Always set a timeout.** Without `-rw_timeout` (in microseconds; this is 15 s), ffmpeg waits as
   long as a silent server does, with no error.
-- ffmpeg's `-reconnect…` options do not re-request HLS playlists or segments that fail. (`-seg_max_retry`
-  does, for segments.) When ffmpeg exits, start it again from your own loop, with a pause between
-  tries. Don't rely on the exit code: ffmpeg can end with 0 after a timeout.
+- ffmpeg's `-reconnect…` options do not re-request HLS playlists or segments that fail.
+  `-seg_max_retry N` does, for segments, but keep N at 1 or 2, or raise `-max_reload` (default 3)
+  with it. In ffmpeg 6.1.1, with N at 3 or more, one missing segment ended playback in our test.
+  Without the option it was skipped.
+- When ffmpeg exits, start it again from your own loop, with a pause between tries. Don't rely on the exit code: ffmpeg can end with 0 after a timeout.
 - `-readrate_initial_burst N` is not a startup budget. It lets ffmpeg read up to N seconds
   ahead of real time for the whole session. With 30 the reader is a segment or two ahead
   when the next segment fetch starts. With 5 it is not, and every fetch (2.7–6 s on the Thai
@@ -35,8 +37,8 @@ ffmpeg -readrate 1.0 -readrate_initial_burst 30 \
   ~0.96x. Use a rolling window of `out_time` against wall time instead.
 
 **Live or recording?** An `#EXT-X-ENDLIST` tag in the media playlist means a complete
-recording, not a live feed. Every stream in this dataset was live when exported; the check
-is cheap if you add your own sources.
+recording, not a live feed. The HLS and MJPEG streams here were in the production pool on the
+export date, but not all of them were checked that day, so test for it.
 
 ## MJPEG (`url_type: mjpeg`)
 

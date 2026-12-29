@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       shard_count:
-        description: "Split the file into this many shards"
+        description: "Split the file into this many shards (fewer than 14 can exceed the time limit)"
         default: "14"
       shard:
         description: "Shard to check (0..count-1). Empty = run number mod count"
@@ -43,6 +43,8 @@ jobs:
           SHARD: ${{ inputs.shard }}
           RUN: ${{ github.run_number }}
         run: |
+          # Checked first: $(( )) would run a command hidden in the input.
+          [[ "$COUNT" =~ ^[1-9][0-9]{0,3}$ ]] || { echo "shard_count must be 1 to 9999"; exit 1; }
           if [ -z "$SHARD" ]; then SHARD=$(( RUN % COUNT )); fi
           echo "value=$SHARD/$COUNT" >> "$GITHUB_OUTPUT"
           echo "Checking shard $SHARD/$COUNT"

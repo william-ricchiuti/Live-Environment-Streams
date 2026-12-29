@@ -6,8 +6,8 @@ abstract: >-
   GeoJSON dataset of public live camera streams (HLS, MJPEG, MP4) from road
   authorities, exported from a production 24/7 streaming pipeline, with a
   licence review per source. The CC BY 4.0 licence covers the selection,
-  structure and labels, not the operators' data or video. Built for AI agents, computer vision and
-  weather monitoring.
+  structure and labels, not the operators' data or video. Almost all
+  are traffic cameras.
 authors:
   - given-names: William
     family-names: Ricchiuti
@@ -23,4 +23,3 @@ keywords:
   - hls
   - open data
   - computer vision
-  - weather

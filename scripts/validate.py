@@ -44,6 +44,7 @@ import socket
 import ssl
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -64,12 +65,13 @@ CURL_TIMEOUT = 28
 # 91 bad certificate status (OCSP). A server-side fault, not a reachability problem.
 # (58 and 77 are about our own client cert / CA bundle, so they are not listed.)
 CURL_CERT_ERRORS = {51, 60, 83, 91}
+PER_HOST = 2  # simultaneous probes per server
 USER_AGENT = "Live-Environment-Streams-validate/1.0"  # plain and honest, as PLAYBACK.md asks
 
 
 def curl(url: str, timeout: int, want_body: bool) -> tuple[int, str, bytes]:
     """Run curl once. Returns (exit_code, http_code, first bytes of body)."""
-    cmd = ["curl", "-s", "-L", "-A", USER_AGENT, "--max-time", str(timeout),
+    cmd = ["curl", "-q", "-g", "-s", "-L", "-A", USER_AGENT, "--max-time", str(timeout),
            "-w", "%{http_code}"]
     if want_body:
         # Playlists are small; cap the read so a misconfigured URL cannot stream forever.
@@ -94,13 +96,14 @@ def probe_hls(url: str, timeout: int) -> tuple[str, str]:
     # (timeout, refused, TLS failure, garbled reply). Classify that before HTTP status.
     if code in CURL_CERT_ERRORS:
         return "failed", f"TLS certificate error (curl exit {code})"
-    if http == "000" or not http.isdigit():
+    # After a redirect curl reports the 3xx even when the redirect target never answered.
+    if http == "000" or not http.isdigit() or (code and http.startswith("3") and code != 47):
         return no_response(code), f"no HTTP response (curl exit {code})"
     if not http.startswith("2"):
         return "failed", f"HTTP {http}"
     if not body:
         return "failed", f"HTTP {http} with empty body"
-    if b"#EXTM3U" not in body[:1024]:
+    if not body.lstrip(b"\xef\xbb\xbf \t\r\n").startswith(b"#EXTM3U"):
         return "failed", f"HTTP {http} but body is not an HLS playlist"
     return "ok", f"HTTP {http}"
 
@@ -108,12 +111,46 @@ def probe_hls(url: str, timeout: int) -> tuple[str, str]:
 STREAM_READ_LIMIT = 256 * 1024  # stop after this many bytes even without a marker
 
 
+def _cut(sock):
+    try:
+        sock.shutdown(socket.SHUT_RDWR)
+    except OSError:
+        pass
+
+
+def _with_deadline(base):
+    """The socket timeout restarts at every byte; this ends the connection for good."""
+    class Conn(base):
+        def connect(self):
+            super().connect()
+            t = threading.Timer(self.timeout + 1, _cut, [self.sock])
+            t.daemon = True
+            t.start()
+    return Conn
+
+
+class _HTTP(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(_with_deadline(http.client.HTTPConnection), req)
+
+
+class _HTTPS(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(_with_deadline(http.client.HTTPSConnection), req)
+
+
+OPENER = urllib.request.build_opener(_HTTP, _HTTPS)
+
+
 def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     """MJPEG/MP4: read a bounded amount and stop. Never waits for an endless stream to end."""
     deadline = time.monotonic() + timeout
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        resp = urllib.request.urlopen(req, timeout=timeout)
+        resp = OPENER.open(req, timeout=timeout)
+        if time.monotonic() > deadline + 0.5:  # cut off by _with_deadline
+            resp.close()
+            return "timeout", "headers did not finish in time"
     except urllib.error.HTTPError as e:
         return "failed", f"HTTP {e.code}"
     except (socket.timeout, TimeoutError) as e:
@@ -127,6 +164,8 @@ def probe_stream(url_type: str, url: str, timeout: int) -> tuple[str, str]:
             return "timeout", f"no HTTP response ({e.reason})"
         return "unreachable", f"no HTTP response ({e.reason})"
     except (OSError, ValueError, http.client.HTTPException) as e:  # reset, garbled reply
+        if time.monotonic() > deadline + 0.5:
+            return "timeout", "headers did not finish in time"
         return "unreachable", f"no HTTP response ({type(e).__name__}: {e})"
 
     with resp:
@@ -162,7 +201,8 @@ def malformed(url: str) -> bool:
         parts.port  # raises ValueError on a bad port
     except ValueError:
         return True
-    return parts.scheme not in ("http", "https") or not parts.hostname or bool(re.search(r"\s", url))
+    return (parts.scheme not in ("http", "https") or not parts.hostname or not url.isascii()
+            or bool(re.search(r"[\s\x00-\x1f\x7f]", url)))
 
 
 def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
@@ -176,11 +216,14 @@ def probe_once(url_type: str, url: str, timeout: int) -> tuple[str, str]:
     return "skipped", f"url_type {url_type!r} is not probed"
 
 
-def probe(props: dict, timeout: int, regional: set[str]) -> tuple[str, str]:
+def probe(props: dict, timeout: int, regional: set[str], stop=None) -> tuple[str, str]:
     """Probe with one retry at double the timeout, and map regional no-response cases."""
     url_type, url = props.get("url_type", ""), props.get("url", "")
     outcome, detail = probe_once(url_type, url, timeout)
-    if outcome in ("failed", "timeout", "unreachable"):
+    # A 4xx is an answer (403, 404, 429 ...): asking again at once only adds load.
+    # Ctrl-C also kills curl, which looks like a network failure: don't retry after it.
+    if (outcome in ("failed", "timeout", "unreachable") and not detail.startswith("HTTP 4")
+            and not (stop and stop.is_set())):
         outcome, detail = probe_once(url_type, url, timeout * 2)
     if outcome in ("timeout", "unreachable") and props.get("country_code") in regional:
         return "unreachable_from_runner", detail
@@ -224,7 +267,7 @@ def summary_markdown(meta: dict, counts: Counter, by_type: dict, problems: list)
     lines += [f"| {k} | {v} |" for k, v in counts.most_common()]
     lines += ["", "| url_type | " + " | ".join(sorted(counts)) + " |",
               "|---|" + "---|" * len(counts)]
-    for t, c in sorted(by_type.items()):
+    for t, c in sorted(by_type.items(), key=lambda x: str(x[0])):
         lines.append(f"| {t} | " + " | ".join(str(c.get(k, 0)) for k in sorted(counts)) + " |")
     if problems:
         lines += ["", f"First {min(len(problems), 50)} non-ok streams:", ""]
@@ -244,8 +287,8 @@ def main():
     parser.add_argument("--shard", type=parse_shard, metavar="I/N",
                         help="Only validate shard I of N (stable split by URL hash)")
     parser.add_argument("--limit", type=positive_int, help="Max streams to validate (after filters)")
-    parser.add_argument("--workers", type=int, default=8, help="Parallel probes (default 8)")
-    parser.add_argument("--timeout", type=int, default=10, help="Per-probe timeout in seconds (retry uses double)")
+    parser.add_argument("--workers", type=positive_int, default=8, help="Parallel probes (default 8)")
+    parser.add_argument("--timeout", type=positive_int, default=10, help="Per-probe timeout in seconds (retry uses double)")
     parser.add_argument("--regional", default=DEFAULT_REGIONAL,
                         help="Country codes whose timeouts count as unreachable_from_runner "
                              f"(default {DEFAULT_REGIONAL}; empty string for none)")
@@ -253,6 +296,11 @@ def main():
                         help="Where to write the per-stream report")
     parser.add_argument("--dry-run", action="store_true", help="Show plan without probing")
     args = parser.parse_args()
+
+    if args.report.resolve() == args.input.resolve():
+        parser.error("--report must not be the input file")
+    if not args.report.resolve().parent.is_dir():
+        parser.error(f"no such directory: {args.report.parent}")
 
     regional = {c.strip().upper() for c in args.regional.split(",") if c.strip()}
 
@@ -302,10 +350,32 @@ def main():
             print(f"  ... and {len(targets) - 20} more")
         return
 
+    # One slot per server, however its address is written (letter case, default port).
+    hosts = [re.sub(r"^\w+://([^/?#]*).*", r"\1", t["properties"].get("url") or "").lower() for t in targets]
+    hosts = [re.sub(r":(80|443)$", "", h) for h in hosts]
+    slots = {h: threading.Semaphore(PER_HOST) for h in hosts}
+    seen, order = Counter(), []  # round-robin over hosts, so workers rarely wait for a slot
+    for h, t in zip(hosts, targets):
+        order.append((seen[h], len(order), h, t))
+        seen[h] += 1
+    order.sort(key=lambda x: x[:2])
+    targets = [x[3] for x in order]
+
+    stop = threading.Event()
+
+    def polite(item):
+        with slots[item[2]]:
+            if stop.is_set():
+                return "skipped", "interrupted"
+            return probe(item[3]["properties"], args.timeout, regional, stop)
+
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
-        results = list(pool.map(lambda f: probe(f["properties"], args.timeout, regional),
-                                targets))
+        try:
+            results = list(pool.map(polite, order))
+        except KeyboardInterrupt:
+            stop.set()  # queued probes return at once; those in flight finish
+            raise
 
     counts, by_type, rows = Counter(), {}, []
     for feat, (outcome, detail) in zip(targets, results):

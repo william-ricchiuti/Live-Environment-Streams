@@ -6,6 +6,7 @@ Usage:
     python scripts/stats.py
 """
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -14,11 +15,14 @@ GEOJSON_PATH = Path(__file__).parent.parent / "streams.geojson"
 
 
 def main():
+    argparse.ArgumentParser(description="Print dataset statistics from streams.geojson.").parse_args()
     with open(GEOJSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
 
     features = data["features"]
     total = len(features)
+    if not total:
+        raise SystemExit(f"no streams in {GEOJSON_PATH}")
 
     url_types = Counter(f["properties"]["url_type"] for f in features)
     coord_quality = Counter(f["properties"]["coordinates_quality"] for f in features)

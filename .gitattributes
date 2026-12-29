@@ -1,0 +1,4 @@
+# Same bytes on every system: make_map.py --check compares them.
+*.svg text eol=lf
+*.json text eol=lf
+*.geojson text eol=lf

@@ -6,9 +6,9 @@ Usage:
     python scripts/regenerate_country_files.py
 """
 
+import argparse
 import json
 import re
-import shutil
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -24,11 +24,12 @@ def write_files(by_country, folder):
             "features": features
         }
         outpath = folder / f"{cc}.json"
-        with open(outpath, "w", encoding="utf-8") as f:
+        with open(outpath, "w", encoding="utf-8", newline="\n") as f:
             json.dump(country_data, f, indent=2, ensure_ascii=False)
 
 
 def main():
+    argparse.ArgumentParser(description="Rebuild data/*.json from streams.geojson.").parse_args()
     with open(GEOJSON_PATH, encoding="utf-8") as f:
         data = json.load(f)
 
@@ -40,12 +41,16 @@ def main():
             raise SystemExit(f"bad country_code {cc!r} on {feat['properties'].get('name')!r}; data/ not changed")
         by_country[cc].append(feat)
 
-    # Build all the new files in a temporary folder first, so a failure leaves data/ as it was
-    with tempfile.TemporaryDirectory() as tmp:
+    if not by_country:
+        raise SystemExit(f"no streams in {GEOJSON_PATH}; data/ not changed")
+
+    # Build all the new files first, on the same disk, then rename them in one by one: a file
+    # in data/ is always whole, old or new.
+    with tempfile.TemporaryDirectory(dir=DATA_DIR.parent) as tmp:
         write_files(by_country, Path(tmp))
         DATA_DIR.mkdir(exist_ok=True)
-        for path in Path(tmp).iterdir():
-            shutil.copyfile(path, DATA_DIR / path.name)
+        for path in sorted(Path(tmp).iterdir()):
+            path.replace(DATA_DIR / path.name)
     for path in DATA_DIR.glob("*.json"):
         if path.stem not in by_country:
             path.unlink()
